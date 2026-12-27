@@ -102,7 +102,7 @@
       cursor: pointer;
       outline: none;
       flex-shrink: 0;
-      max-width: 148px;
+      max-width: 152px;
     }
 
     .motto-bar {
@@ -119,7 +119,7 @@
       word-break: keep-all;
     }
 
-    h2 { font-size: 16px; color: var(--gold); margin-bottom: 10px; }
+    h2 { font-size: 16px; color: var(--gold); margin-bottom: 10px; overflow-wrap: anywhere; }
 
     .table-wrap { width: 100%; overflow-x: auto; border-radius: 12px; }
     .info-table {
@@ -134,6 +134,7 @@
       padding: 8px 10px;
       border-bottom: 1px solid rgba(148, 163, 184, 0.22);
       width: 32%;
+      overflow-wrap: anywhere;
     }
     .info-table td {
       color: var(--text);
@@ -220,14 +221,10 @@
       border-radius: 12px;
       padding: 13px;
     }
-    .usage-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .usage-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; overflow-wrap: anywhere; }
     .usage-amt { font-size: 17px; font-weight: 900; color: var(--green); }
 
-    .hub-row {
-      display: flex;
-      gap: 8px;
-      width: 100%;
-    }
+    .hub-row { display: flex; gap: 8px; width: 100%; }
     .hub-btn {
       flex: 1 1 0;
       min-width: 0;
@@ -275,8 +272,8 @@
     }
     html[dir="rtl"] .drawer { left: auto; right: 0; border-right: none; border-left: 1px solid rgba(245, 197, 66, 0.45); transform: translateX(100%); }
     .drawer.open { transform: translateX(0); }
-    .drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-    .drawer-title { font-size: 16px; font-weight: 900; color: var(--gold); }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 8px; }
+    .drawer-title { font-size: 15.5px; font-weight: 900; color: var(--gold); overflow-wrap: anywhere; }
     .drawer-list { display: flex; flex-direction: column; gap: 8px; }
     .drawer-item {
       width: 100%;
@@ -289,6 +286,7 @@
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
+      overflow-wrap: anywhere;
     }
     html[dir="rtl"] .drawer-item { text-align: right; }
     .drawer-box {
@@ -323,7 +321,7 @@
       padding: 20px;
       text-align: center;
     }
-    .modal h3 { color: var(--gold); font-size: 17px; margin-bottom: 8px; }
+    .modal h3 { color: var(--gold); font-size: 17px; margin-bottom: 8px; overflow-wrap: anywhere; }
     .modal p { color: var(--muted); font-size: 13px; margin-bottom: 12px; overflow-wrap: anywhere; }
     .asi-log {
       background: #070a12;
@@ -334,7 +332,7 @@
       color: #e2e8f0;
       text-align: left;
       margin-bottom: 10px;
-      max-height: 150px;
+      max-height: 160px;
       overflow-y: auto;
       white-space: pre-line;
       overflow-wrap: anywhere;
@@ -375,7 +373,7 @@
     @media (max-width: 640px) {
       .robot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .fund-usage { grid-template-columns: 1fr; }
-      .lang-select { max-width: 118px; font-size: 11.5px; }
+      .lang-select { max-width: 122px; font-size: 11.5px; }
       .motto-bar { font-size: 12px; }
       .info-table { font-size: 12px; }
       .info-table th { width: 35%; }
@@ -414,7 +412,7 @@
           </tr>
           <tr>
             <td data-i18n="rowLang">지원 언어</td>
-            <td data-i18n="valLang">25개국어 (자동 번역 연동)</td>
+            <td data-i18n="valLang">25개국어 (뼈속까지 자동 번역)</td>
           </tr>
           <tr>
             <td data-i18n="rowSupport">고객 지원</td>
@@ -465,7 +463,7 @@
 
     <footer class="card">
       <div class="footer-line" data-i18n="footerCopy">© 2026 HK-WEB3 · 혜공(ljw2358) · 25개국어 마을 자치 플랫폼</div>
-      <div class="footer-wallet">POOL WALLET: GDDXKZGAX77BE4J3DELSOXNEPR6NUBCVRJSSYY5I2Q4SJXZ5TNUUPJQC</div>
+      <div class="footer-wallet" data-i18n="walletLabel">POOL WALLET: GDDXKZGAX77BE4J3DELSOXNEPR6NUBCVRJSSYY5I2Q4SJXZ5TNUUPJQC</div>
     </footer>
   </div>
 
@@ -484,7 +482,7 @@
       <button class="drawer-item" id="menuResetVotes" data-i18n="menuResetVotes">🔄 투표 상태 초기화</button>
     </div>
     <div class="drawer-box">
-      <strong>POOL WALLET</strong><br />
+      <strong data-i18n="walletBoxTitle">POOL WALLET</strong><br />
       GDDXKZGAX77BE4J3DELSOXNEPR6NUBCVRJSSYY5I2Q4SJXZ5TNUUPJQC
     </div>
   </aside>
@@ -513,7 +511,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "hk_web3_village_25_full_v2";
+    const STORAGE_KEY = "hk_web3_village_25_bone_deep_v3";
     const POOL_WALLET = "GDDXKZGAX77BE4J3DELSOXNEPR6NUBCVRJSSYY5I2Q4SJXZ5TNUUPJQC";
     const ROBOT_ICONS = ["🛒", "🧭", "👵", "💊", "🧹", "🏥", "💬", "🚨"];
 
@@ -552,7 +550,7 @@
       colItem: "구분", colDesc: "상세 정보",
       rowProject: "브랜드", valProject: "HK-WEB3 마을 자치 DAO",
       rowRole: "기능", valRole: "로봇 서비스 · 거버넌스 투표 · 채굴 순환",
-      rowLang: "지원 언어", valLang: "25개국어 (자동 번역 연동)",
+      rowLang: "지원 언어", valLang: "25개국어 (뼈속까지 자동 번역)",
       rowSupport: "고객 지원", valSupport: "ASI 삐니 · 유튜브 · 틱톡",
       robotSection: "🤖 마을 로봇 AI 서비스 (2×4 · 8종)",
       agendaSection: "📢 주민 거버넌스 회의 및 안건 투표",
@@ -563,18 +561,17 @@
       mineBtn: "단체 채굴 참여하기 (+10π)",
       robotCostLabel: "🤖 로봇 운영·정비 비용 (60%)",
       allowanceLabel: "👵 주민 공통 활동 용돈 (40%)",
-      asiBtn: "🎧 ASI 삐니",
-      ytBtn: "▶ 유튜브",
-      ttBtn: "♪ 틱톡",
+      asiBtn: "🎧 ASI 삐니", ytBtn: "▶ 유튜브", ttBtn: "♪ 틱톡",
       asiMenu: "🎧 ASI 삐니 고객센터 (A/S)",
       footerCopy: "© 2026 HK-WEB3 · 혜공(ljw2358) · 25개국어 마을 자치 플랫폼",
+      walletLabel: "유동성풀 지갑: " + POOL_WALLET,
+      walletBoxTitle: "유동성풀 지갑",
       asiTitle: "🎧 ASI 삐니 고객센터 (A/S)",
       asiDesc: "로봇 A/S, 투표 안내, 지갑·채굴 문의를 바로 남겨 주세요.",
       asiPlaceholder: "문의 입력...",
       asiGreeting: "삐니: 혜공 형님, 로봇 A/S나 채굴·지갑 문의 편하게 남겨 주세요.\n삐니와 스포츠, 언제나 도와줘!",
       asiReply: "삐니: 접수 완료했어요. 마을 로봇 정비팀과 연결해 둘게요.",
-      userPrefix: "형님",
-      sendBtn: "전송",
+      userPrefix: "형님", sendBtn: "전송",
       voteBtn: "찬성 투표", votedBtn: "투표 완료",
       menuTitle: "☰ HK-WEB3 메뉴", menuCopyWallet: "💳 유동성풀 지갑 복사",
       menuSeniorBank: "🏦 60대 뱅킹 팝업 열기", menuWhitepaper: "📘 백서 50선 요약",
@@ -605,7 +602,7 @@
       colItem: "Item", colDesc: "Details",
       rowProject: "Brand", valProject: "HK-WEB3 Village DAO",
       rowRole: "Function", valRole: "Robots · Governance · Mining",
-      rowLang: "Languages", valLang: "25 Languages (Auto Sync)",
+      rowLang: "Languages", valLang: "25 Languages (Full Sync)",
       rowSupport: "Support", valSupport: "ASI Bini · YouTube · TikTok",
       robotSection: "🤖 Village Robot AI Services (2×4 · 8 Types)",
       agendaSection: "📢 Resident Governance & Voting",
@@ -616,18 +613,17 @@
       mineBtn: "Join Collective Mining (+10π)",
       robotCostLabel: "🤖 Robot Operations (60%)",
       allowanceLabel: "👵 Resident Allowance (40%)",
-      asiBtn: "🎧 ASI Bini",
-      ytBtn: "▶ YouTube",
-      ttBtn: "♪ TikTok",
+      asiBtn: "🎧 ASI Bini", ytBtn: "▶ YouTube", ttBtn: "♪ TikTok",
       asiMenu: "🎧 ASI Bini Support (A/S)",
       footerCopy: "© 2026 HK-WEB3 · ljw2358 · 25-Language Village DAO",
+      walletLabel: "POOL WALLET: " + POOL_WALLET,
+      walletBoxTitle: "POOL WALLET",
       asiTitle: "🎧 ASI Bini Support (A/S)",
       asiDesc: "Send robot A/S, voting, wallet, or mining inquiries.",
       asiPlaceholder: "Type inquiry...",
       asiGreeting: "Bini: Ready for A/S or mining support.\nBini and sports, always ready to help!",
       asiReply: "Bini: Ticket logged for the robot ops team.",
-      userPrefix: "User",
-      sendBtn: "Send",
+      userPrefix: "User", sendBtn: "Send",
       voteBtn: "Vote Yes", votedBtn: "Voted",
       menuTitle: "☰ HK-WEB3 Menu", menuCopyWallet: "💳 Copy Pool Wallet",
       menuSeniorBank: "🏦 Open 60+ Banking Popup", menuWhitepaper: "📘 Whitepaper Top 50",
@@ -651,187 +647,186 @@
       ]
     };
 
-    const DICT_25 = {
-      ko: KO,
-      en: EN,
-      "en-NG": { ...EN, motto: "HK-WEB3 Nigeria Community DAO" },
-      "en-ZA": { ...EN, motto: "HK-WEB3 South Africa Community DAO" },
+    const OVERRIDES = {
       zh: {
-        ...EN,
         motto: "共建共享数字村庄，居民当家作主的 HK-WEB3",
-        tableTitle: "📊 平台核心摘要",
-        colItem: "项目", colDesc: "详情",
+        tableTitle: "📊 平台核心摘要", colItem: "项目", colDesc: "详情",
         rowProject: "品牌", valProject: "HK-WEB3 村庄自治DAO",
         rowRole: "功能", valRole: "机器人 · 治理 · 挖矿循环",
-        rowLang: "支持语言", valLang: "25国语言自动翻译",
+        rowLang: "支持语言", valLang: "25国语言全量翻译",
         rowSupport: "客户支持", valSupport: "ASI Bini · YouTube · TikTok",
         robotSection: "🤖 村庄机器人AI服务（2×4·8类）", agendaSection: "📢 居民治理会议与投票",
         sendAgendaBtn: "发送结果至村庄机器人", miningSection: "⚡ 联合挖矿奖励与基金",
         poolLabel: "村庄共同挖矿池", poolSub: "每日累计。", mineBtn: "参与联合挖矿 (+10π)",
         robotCostLabel: "🤖 机器人运维 (60%)", allowanceLabel: "👵 居民津贴 (40%)",
         asiBtn: "🎧 ASI Bini", asiMenu: "🎧 ASI 客服 (A/S)",
+        footerCopy: "© 2026 HK-WEB3 · ljw2358 · 25国语言自治村",
         asiTitle: "🎧 ASI 客服 (A/S)", asiDesc: "提交机器人售后与挖矿咨询。", asiPlaceholder: "输入咨询...",
         asiGreeting: "Bini: 请问有什么可以帮您？\nBini与体育，随时准备提供帮助！",
         asiReply: "Bini: 已记录您的售后工单。", userPrefix: "用户", sendBtn: "发送",
-        voteBtn: "赞成", votedBtn: "已投票", menuTitle: "☰ 菜单", menuCopyWallet: "💳 复制钱包",
-        menuSeniorBank: "🏦 60+银行", menuWhitepaper: "📘 白皮书50", menuFaq: "❓ FAQ 20",
-        menuResetVotes: "🔄 重置", closeBtn: "关闭", voteToast: "已投票。", mineToast: "+10π已入账！",
-        sendToast: "已发送", copyToast: "已复制", resetToast: "已重置", robotExec: "启动",
+        voteBtn: "赞成", votedBtn: "已投票", menuTitle: "☰ HK-WEB3 菜单",
+        menuCopyWallet: "💳 复制钱包", menuSeniorBank: "🏦 60+银行", menuWhitepaper: "📘 白皮书50",
+        menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 重置投票", closeBtn: "关闭",
+        voteToast: "已投票。", mineToast: "+10π已入账！", sendToast: "已发送至 HK-ROBOT-01",
+        copyToast: "钱包已复制。", resetToast: "投票已重置。", robotExec: "启动",
         robots: [["采购AI","自动下单"],["导引","最优路线"],["照护","健康关怀"],["用药","定时提醒"],["清洁","卫生管理"],["陪诊","预约接送"],["陪伴","情感对话"],["救援","紧急告警"]],
         agendas: [["除雪机器人案","冬季预算"],["陪伴AI走访","每周5次"],["充电桩扩容","基建投票"]]
       },
       ja: {
-        ...EN,
         motto: "共に分かち合うデジタル村、住民が主役の HK-WEB3",
-        tableTitle: "📊 プラットフォーム概要",
-        colItem: "項目", colDesc: "詳細",
+        tableTitle: "📊 プラットフォーム概要", colItem: "項目", colDesc: "詳細",
         rowProject: "ブランド", valProject: "HK-WEB3 村自治DAO",
         rowRole: "機能", valRole: "ロボット · ガバナンス · 採掘",
-        rowLang: "対応言語", valLang: "25言語自動翻訳",
+        rowLang: "対応言語", valLang: "25言語完全翻訳",
         rowSupport: "サポート", valSupport: "ASI Bini · YouTube · TikTok",
         robotSection: "🤖 村ロボットAI（2×4・8種）", agendaSection: "📢 住民会議と投票",
         sendAgendaBtn: "ロボットへ送信", miningSection: "⚡ 共同採掘と基金",
         poolLabel: "村共同プール", poolSub: "毎日積立。", mineBtn: "共同採掘に参加 (+10π)",
         robotCostLabel: "🤖 ロボット整備 (60%)", allowanceLabel: "👵 住民手当 (40%)",
         asiBtn: "🎧 ASI Bini", asiMenu: "🎧 ASIサポート (A/S)",
+        footerCopy: "© 2026 HK-WEB3 · ljw2358 · 25言語村自治",
         asiTitle: "🎧 ASIサポート (A/S)", asiDesc: "ロボット修理や採掘の相談。", asiPlaceholder: "お問い合わせ...",
         asiGreeting: "Bini: ご用件をどうぞ。\nBiniとスポーツ、いつでもお手伝いします！",
         asiReply: "Bini: 受付しました。", userPrefix: "ユーザー", sendBtn: "送信",
-        voteBtn: "賛成", votedBtn: "投票済", menuTitle: "☰ メニュー", menuCopyWallet: "💳 ウォレット複製",
-        menuSeniorBank: "🏦 60代銀行", menuWhitepaper: "📘 白書50", menuFaq: "❓ FAQ 20",
-        menuResetVotes: "🔄 リセット", closeBtn: "閉じる", voteToast: "投票完了。", mineToast: "+10π反映！",
-        sendToast: "送信完了", copyToast: "コピー済", resetToast: "リセット済", robotExec: "起動",
+        voteBtn: "賛成", votedBtn: "投票済", menuTitle: "☰ HK-WEB3 メニュー",
+        menuCopyWallet: "💳 ウォレット複製", menuSeniorBank: "🏦 60代銀行", menuWhitepaper: "📘 白書50",
+        menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 投票リセット", closeBtn: "閉じる",
+        voteToast: "投票完了。", mineToast: "+10π反映！", sendToast: "HK-ROBOT-01へ送信完了",
+        copyToast: "コピー済。", resetToast: "リセット済。", robotExec: "起動",
         robots: [["買い物AI","自動注文"],["道案内","最適経路"],["見守り","健康ケア"],["服薬","定時通知"],["清掃","衛生管理"],["病院同行","予約移動"],["話し相手","対話支援"],["緊急救助","即通知"]],
         agendas: [["除雪案","冬予算承認"],["訪問AI","週5回ケア"],["EV増設","投票"]]
       },
       ru: {
-        ...EN,
         motto: "Цифровая деревня вместе — HK-WEB3",
-        asiTitle: "🎧 Поддержка ASI Bini (A/S)",
-        asiDesc: "Запросы по ремонту роботов, голосованию и майнингу.",
+        tableTitle: "📊 Сводка платформы", colItem: "Раздел", colDesc: "Детали",
+        valProject: "DAO деревни HK-WEB3", valRole: "Роботы · Голосование · Майнинг",
+        valLang: "25 языков", valSupport: "ASI Bini · YouTube · TikTok",
+        robotSection: "🤖 Роботы ИИ (2×4 · 8 видов)", agendaSection: "📢 Голосование жителей",
+        sendAgendaBtn: "Отправить роботу", miningSection: "⚡ Коллективный майнинг",
+        poolLabel: "Общий пул майнинга", poolSub: "Начисляется ежедневно.", mineBtn: "Майнить (+10π)",
+        robotCostLabel: "🤖 Обслуживание роботов (60%)", allowanceLabel: "👵 Выплаты жителям (40%)",
+        asiTitle: "🎧 Поддержка ASI Bini (A/S)", asiDesc: "Запросы по ремонту, голосованию и майнингу.",
         asiPlaceholder: "Введите вопрос...",
         asiGreeting: "Bini: Готовы помочь с ремонтом и майнингом.\nBini и спорт всегда помогут!",
-        asiReply: "Bini: Заявка передана команде роботов.",
-        mineBtn: "Майнить (+10π)", voteBtn: "За", votedBtn: "Голос учтён"
+        asiReply: "Bini: Заявка передана команде роботов.", sendBtn: "Отправить",
+        voteBtn: "За", votedBtn: "Голос учтён", menuTitle: "☰ Меню HK-WEB3",
+        menuCopyWallet: "💳 Копировать кошелёк", menuSeniorBank: "🏦 Банк 60+", menuWhitepaper: "📘 Белая книга 50",
+        menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 Сброс голосов", closeBtn: "Закрыть",
+        voteToast: "Голос учтён.", mineToast: "+10π начислено!", copyToast: "Кошелёк скопирован.",
+        resetToast: "Голоса сброшены.", robotExec: "запущено."
       },
       vi: {
-        ...EN,
         motto: "Làng số cùng chia sẻ — HK-WEB3",
+        tableTitle: "📊 Tóm tắt nền tảng", colItem: "Mục", colDesc: "Chi tiết",
+        valLang: "25 ngôn ngữ", miningSection: "⚡ Khai thác chung", mineBtn: "Đào chung (+10π)",
         asiGreeting: "Bini: Sẵn sàng hỗ trợ A/S và khai thác.\nBini và thể thao luôn giúp đỡ!",
-        asiReply: "Bini: Đã ghi nhận yêu cầu.",
-        mineBtn: "Đào Chung (+10π)", voteBtn: "Đồng Ý", votedBtn: "Đã Bỏ Phiếu"
+        asiReply: "Bini: Đã ghi nhận yêu cầu.", voteBtn: "Đồng ý", votedBtn: "Đã bỏ phiếu", closeBtn: "Đóng"
       },
       th: {
-        ...EN,
         motto: "ชุมชนดิจิทัลร่วมกัน — HK-WEB3",
+        tableTitle: "📊 สรุปแพลตฟอร์ม", colItem: "หัวข้อ", colDesc: "รายละเอียด",
+        valLang: "25 ภาษา", miningSection: "⚡ การขุดร่วมกัน", mineBtn: "ขุดรวม (+10π)",
         asiGreeting: "Bini: พร้อมดูแล A/S และการขุด\nBini และกีฬาพร้อมช่วยเสมอ!",
-        asiReply: "Bini: บันทึกคำขอแล้ว",
-        mineBtn: "ขุดรวม (+10π)", voteBtn: "เห็นด้วย", votedBtn: "โหวตแล้ว"
+        asiReply: "Bini: บันทึกคำขอแล้ว", voteBtn: "เห็นด้วย", votedBtn: "โหวตแล้ว", closeBtn: "ปิด"
       },
       id: {
-        ...EN,
         motto: "Desa digital bersama — HK-WEB3",
+        tableTitle: "📊 Ringkasan platform", colItem: "Bagian", colDesc: "Detail",
+        valLang: "25 bahasa", miningSection: "⚡ Mining bersama", mineBtn: "Mining (+10π)",
         asiGreeting: "Bini: Siap membantu A/S dan mining.\nBini dan olahraga selalu membantu!",
-        asiReply: "Bini: Tiket tercatat.",
-        mineBtn: "Mining (+10π)", voteBtn: "Setuju", votedBtn: "Sudah Vote"
+        asiReply: "Bini: Tiket tercatat.", voteBtn: "Setuju", votedBtn: "Sudah vote", closeBtn: "Tutup"
       },
       ar: {
-        ...EN,
         motto: "قرية رقمية مشتركة — HK-WEB3",
-        asiTitle: "🎧 دعم ASI Bini",
-        asiDesc: "أرسل استفسارات الصيانة والتصويت والتعدين.",
+        tableTitle: "📊 ملخص المنصة", colItem: "البند", colDesc: "التفاصيل",
+        valLang: "25 لغة", miningSection: "⚡ التعدين الجماعي", mineBtn: "تعدين جماعي (+10π)",
+        asiTitle: "🎧 دعم ASI Bini", asiDesc: "أرسل استفسارات الصيانة والتصويت والتعدين.",
         asiPlaceholder: "اكتب سؤالك...",
         asiGreeting: "Bini: جاهز للمساعدة في الصيانة والتعدين.\nBini والرياضة يساعدان دائمًا!",
-        asiReply: "Bini: تم تسجيل الطلب.",
-        mineBtn: "تعدين جماعي (+10π)", voteBtn: "نعم", votedBtn: "تم التصويت", closeBtn: "إغلاق"
+        asiReply: "Bini: تم تسجيل الطلب.", voteBtn: "نعم", votedBtn: "تم التصويت", closeBtn: "إغلاق"
       },
       "ar-PS": {
-        ...EN,
-        motto: "HK-WEB3 · فلسطين",
-        asiGreeting: "Bini: جاهز للمساعدة.\nBini والرياضة يساعدان دائمًا!",
-        asiReply: "Bini: تم تسجيل الطلب.",
-        mineBtn: "تعدين جماعي (+10π)", voteBtn: "نعم", votedBtn: "تم التصويت", closeBtn: "إغلاق"
+        motto: "HK-WEB3 · فلسطين", tableTitle: "📊 ملخص المنصة", valLang: "25 لغة",
+        asiGreeting: "Bini: جاهز للمساعدة.\nBini والرياضة يساعدان دائمًا!", asiReply: "Bini: تم تسجيل الطلب.",
+        voteBtn: "نعم", votedBtn: "تم التصويت", closeBtn: "إغلاق"
       },
       de: {
-        ...EN,
-        motto: "Gemeinsames Digitaldorf — HK-WEB3",
+        motto: "Gemeinsames Digitaldorf — HK-WEB3", tableTitle: "📊 Plattform-Übersicht",
+        valLang: "25 Sprachen", mineBtn: "Minen (+10π)",
         asiGreeting: "Bini: Bereit für A/S und Mining.\nBini und Sport helfen immer!",
-        asiReply: "Bini: Ticket erfasst.",
-        mineBtn: "Minen (+10π)", voteBtn: "Ja", votedBtn: "Abgestimmt"
+        asiReply: "Bini: Ticket erfasst.", voteBtn: "Ja", votedBtn: "Abgestimmt", closeBtn: "Schließen"
       },
       it: {
-        ...EN,
-        motto: "Borgo digitale condiviso — HK-WEB3",
+        motto: "Borgo digitale condiviso — HK-WEB3", tableTitle: "📊 Riepilogo piattaforma",
+        valLang: "25 lingue", mineBtn: "Minare (+10π)",
         asiGreeting: "Bini: Pronto per A/S e mining.\nBini e sport aiutano sempre!",
-        asiReply: "Bini: Ticket registrato.",
-        mineBtn: "Minare (+10π)", voteBtn: "Sì", votedBtn: "Votato"
+        asiReply: "Bini: Ticket registrato.", voteBtn: "Sì", votedBtn: "Votato", closeBtn: "Chiudi"
       },
       fr: {
-        ...EN,
-        motto: "Village numérique partagé — HK-WEB3",
+        motto: "Village numérique partagé — HK-WEB3", tableTitle: "📊 Résumé plateforme",
+        valLang: "25 langues", mineBtn: "Miner (+10π)",
         asiGreeting: "Bini: Prêt pour le SAV et le minage.\nBini et le sport aident toujours !",
-        asiReply: "Bini: Demande enregistrée.",
-        mineBtn: "Miner (+10π)", voteBtn: "Oui", votedBtn: "Voté"
+        asiReply: "Bini: Demande enregistrée.", voteBtn: "Oui", votedBtn: "Voté", closeBtn: "Fermer"
       },
-      "fr-CM": { ...EN, motto: "HK-WEB3 Cameroun", asiGreeting: "Bini: Prêt pour l'aide.\nBini et le sport aident toujours !", mineBtn: "Miner (+10π)", voteBtn: "Oui", votedBtn: "Voté" },
+      "en-NG": { motto: "HK-WEB3 Nigeria DAO", asiGreeting: "Bini: Ready to help.\nBini and sports, always ready to help!" },
+      "fr-CM": { motto: "HK-WEB3 Cameroun", asiGreeting: "Bini: Prêt pour l'aide.\nBini et le sport aident toujours !" },
+      "en-ZA": { motto: "HK-WEB3 South Africa DAO", asiGreeting: "Bini: Ready to help.\nBini and sports, always ready to help!" },
       hi: {
-        ...EN,
-        motto: "साझा डिजिटल ग्राम — HK-WEB3",
+        motto: "साझा डिजिटल ग्राम — HK-WEB3", tableTitle: "📊 प्लेटफ़ॉर्म सारांश",
+        valLang: "25 भाषाएं", mineBtn: "माइनिंग (+10π)",
         asiGreeting: "Bini: सहायता के लिए तैयार।\nBini और खेल हमेशा मदद करते हैं!",
-        asiReply: "Bini: अनुरोध दर्ज किया गया।",
-        mineBtn: "माइनिंग (+10π)", voteBtn: "हाँ", votedBtn: "मतदान पूर्ण"
+        asiReply: "Bini: अनुरोध दर्ज किया गया।", voteBtn: "हाँ", votedBtn: "मतदान पूर्ण", closeBtn: "बंद करें"
       },
       es: {
-        ...EN,
-        motto: "Aldea digital compartida — HK-WEB3",
+        motto: "Aldea digital compartida — HK-WEB3", tableTitle: "📊 Resumen de plataforma",
+        valLang: "25 idiomas", mineBtn: "Minar (+10π)",
         asiGreeting: "Bini: Listo para soporte y minería.\nBini y deportes siempre ayudan!",
-        asiReply: "Bini: Solicitud registrada.",
-        mineBtn: "Minar (+10π)", voteBtn: "Sí", votedBtn: "Votado"
+        asiReply: "Bini: Solicitud registrada.", voteBtn: "Sí", votedBtn: "Votado", closeBtn: "Cerrar"
       },
       "pt-BR": {
-        ...EN,
-        motto: "Vila digital compartilhada — HK-WEB3",
+        motto: "Vila digital compartilhada — HK-WEB3", tableTitle: "📊 Resumo da plataforma",
+        valLang: "25 idiomas", mineBtn: "Minerar (+10π)",
         asiGreeting: "Bini: Pronto para suporte e mineração.\nBini e esportes sempre ajudam!",
-        asiReply: "Bini: Chamado registrado.",
-        mineBtn: "Minerar (+10π)", voteBtn: "Sim", votedBtn: "Votado"
+        asiReply: "Bini: Chamado registrado.", voteBtn: "Sim", votedBtn: "Votado", closeBtn: "Fechar"
       },
       uk: {
-        ...EN,
-        motto: "Спільне цифрове село — HK-WEB3",
+        motto: "Спільне цифрове село — HK-WEB3", tableTitle: "📊 Звіт платформи",
+        valLang: "25 мов", mineBtn: "Майнити (+10π)",
         asiGreeting: "Bini: Готові до підтримки та майнінгу.\nBini і спорт завжди допомагають!",
-        asiReply: "Bini: Запит зареєстровано.",
-        mineBtn: "Майнити (+10π)", voteBtn: "За", votedBtn: "Проголосовано"
+        asiReply: "Bini: Запит зареєстровано.", voteBtn: "За", votedBtn: "Проголосовано", closeBtn: "Закрити"
       },
       "ur-PK": {
-        ...EN,
-        motto: "HK-WEB3 پاکستان",
+        motto: "HK-WEB3 پاکستان", tableTitle: "📊 پلیٹ فارم خلاصہ", valLang: "25 زبانیں",
         asiGreeting: "Bini: مدد کے لیے تیار۔\nBini اور کھیل ہمیشہ مدد کرتے ہیں!",
-        asiReply: "Bini: درخواست درج ہو گئی۔",
-        mineBtn: "مائننگ (+10π)", voteBtn: "ہاں", votedBtn: "ووٹ دیا"
+        asiReply: "Bini: درخواست درج ہو گئی۔", voteBtn: "ہاں", votedBtn: "ووٹ دیا", closeBtn: "بند کریں"
       },
       bn: {
-        ...EN,
-        motto: "HK-WEB3 বাংলা",
+        motto: "HK-WEB3 বাংলা", tableTitle: "📊 প্ল্যাটফর্ম সারসংক্ষেপ", valLang: "২৫টি ভাষা",
         asiGreeting: "Bini: সহায়তার জন্য প্রস্তুত।\nBini এবং খেলাধুলা সবসময় সাহায্য করে!",
-        asiReply: "Bini: অনুরোধ নথিভুক্ত হয়েছে।",
-        mineBtn: "মাইনিং (+10π)", voteBtn: "হ্যাঁ", votedBtn: "ভোট দেওয়া হয়েছে"
+        asiReply: "Bini: অনুরোধ নথিভুক্ত হয়েছে।", voteBtn: "হ্যাঁ", votedBtn: "ভোট দেওয়া হয়েছে", closeBtn: "বন্ধ করুন"
       },
-      "bn-BD": { ...EN, motto: "HK-WEB3 বাংলাদেশ", asiGreeting: "Bini: সহায়তার জন্য প্রস্তুত।\nBini এবং খেলাধুলা সবসময় সাহায্য করে!", mineBtn: "মাইনিং (+10π)", voteBtn: "হ্যাঁ", votedBtn: "ভোট দেওয়া হয়েছে" },
+      "bn-BD": {
+        motto: "HK-WEB3 বাংলাদেশ", tableTitle: "📊 প্ল্যাটফর্ম সারসংক্ষেপ", valLang: "২৫টি ভাষা",
+        asiGreeting: "Bini: সহায়তার জন্য প্রস্তুত।\nBini এবং খেলাধুলা সবসময় সাহায্য করে!",
+        asiReply: "Bini: অনুরোধ নথিভুক্ত হয়েছে।", voteBtn: "হ্যাঁ", votedBtn: "ভোট দেওয়া হয়েছে", closeBtn: "বন্ধ করুন"
+      },
       uz: {
-        ...EN,
-        motto: "HK-WEB3 Oʻzbekiston",
+        motto: "HK-WEB3 Oʻzbekiston", tableTitle: "📊 Platforma xulosasi", valLang: "25 til",
         asiGreeting: "Bini: Yordamga tayyor.\nBini va sport doim yordam beradi!",
-        asiReply: "Bini: Soʻrov qabul qilindi.",
-        mineBtn: "Mayning (+10π)", voteBtn: "Ha", votedBtn: "Ovoz berildi"
+        asiReply: "Bini: Soʻrov qabul qilindi.", voteBtn: "Ha", votedBtn: "Ovoz berildi", closeBtn: "Yopish"
       },
       fil: {
-        ...EN,
-        motto: "HK-WEB3 Pilipinas",
+        motto: "HK-WEB3 Pilipinas", tableTitle: "📊 Buod ng platform", valLang: "25 wika",
         asiGreeting: "Bini: Handang tumulong sa A/S at mining.\nBini at sports laging tumutulong!",
-        asiReply: "Bini: Naitala ang kahilingan.",
-        mineBtn: "Mining (+10π)", voteBtn: "Oo", votedBtn: "Nakaboto"
+        asiReply: "Bini: Naitala ang kahilingan.", voteBtn: "Oo", votedBtn: "Nakaboto", closeBtn: "Isara"
       }
     };
+
+    const DICT_25 = {};
+    LANGS_25.forEach(([code]) => {
+      if (code === "ko") DICT_25[code] = KO;
+      else DICT_25[code] = { ...EN, ...(OVERRIDES[code] || {}) };
+    });
 
     const defaultState = {
       lang: "ko",
@@ -1046,5 +1041,4 @@
   </script>
 </body>
 </html>
-
 
