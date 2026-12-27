@@ -47,67 +47,51 @@
       min-width: 0;
     }
 
-    /* 손폰에서 절대 깨지지 않는 헤더 (햄버거 없음) */
     header.card {
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
       gap: 10px;
       position: sticky;
       top: 8px;
       z-index: 40;
       backdrop-filter: blur(12px);
-      padding: 14px;
-    }
-    .header-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      min-width: 0;
+      padding: 12px 14px;
     }
     .header-text { min-width: 0; flex: 1; }
     header h1 {
-      font-size: 17px;
+      font-size: 16.5px;
       color: var(--gold);
       line-height: 1.25;
-      word-break: break-word;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     header p {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--muted);
-      line-height: 1.35;
+      line-height: 1.3;
       margin-top: 2px;
-      word-break: break-word;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .lang-wrap {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      width: 100%;
-    }
-    .lang-badge {
-      font-size: 11px;
-      color: var(--cyan);
-      font-weight: 800;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
+    .lang-wrap { display: flex; align-items: center; justify-content: flex-end; flex-shrink: 0; }
     .lang-select {
-      flex: 1;
-      min-width: 0;
+      width: 118px;
+      max-width: 132px;
       background: #070a12;
       color: #ffe48f;
       border: 1px solid rgba(245, 197, 66, 0.55);
-      border-radius: 12px;
-      padding: 8px 10px;
-      font-size: 12.5px;
+      border-radius: 10px;
+      padding: 7px 8px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
       outline: none;
     }
 
-    /* 표어 배너 */
     .motto-banner {
       background: linear-gradient(135deg, rgba(245, 197, 66, 0.16), rgba(56, 189, 248, 0.14), rgba(167, 139, 250, 0.14));
       border: 1px solid rgba(245, 197, 66, 0.55);
@@ -217,38 +201,20 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
-      margin-bottom: 10px;
-    }
-    .tool-bar {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
     }
     .hub-btn {
       width: 100%;
-      padding: 12px 10px;
+      padding: 13px 10px;
       border-radius: 14px;
       background: rgba(7, 10, 18, 0.78);
       border: 1px solid rgba(245, 197, 66, 0.42);
       color: var(--text);
       font-weight: 800;
-      font-size: 12.5px;
+      font-size: 13px;
     }
     .hub-btn.asi { border-color: rgba(52, 211, 153, 0.65); color: #a7f3d0; }
     .hub-btn.yt { border-color: rgba(248, 113, 113, 0.65); color: #fecaca; }
     .hub-btn.tt { border-color: rgba(56, 189, 248, 0.65); color: #bae6fd; }
-
-    .wallet-box {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: rgba(7, 10, 18, 0.78);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      font-size: 11px;
-      color: var(--muted);
-      word-break: break-all;
-      text-align: center;
-    }
 
     .modal-backdrop {
       position: fixed;
@@ -321,21 +287,17 @@
       .robot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .fund-usage { grid-template-columns: 1fr; }
       .hub-bar { grid-template-columns: 1fr; }
-      .tool-bar { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header class="card">
-      <div class="header-top">
-        <div class="header-text">
-          <h1 data-i18n="appTitle">HK-WEB3 마을 자치 플랫폼</h1>
-          <p data-i18n="appSubtitle">2×4 로봇 서비스 · 주민 거버넌스 회의 · 단체 채굴 기금 순환</p>
-        </div>
+      <div class="header-text">
+        <h1 data-i18n="appTitle">HK-WEB3 마을 자치 플랫폼</h1>
+        <p data-i18n="appSubtitle">2×4 로봇 서비스 · 주민 거버넌스 회의 · 단체 채굴 기금 순환</p>
       </div>
       <div class="lang-wrap">
-        <span class="lang-badge" data-i18n="langBadge">25개국어</span>
         <select class="lang-select" id="langSelect" aria-label="Language"></select>
       </div>
     </header>
@@ -383,23 +345,6 @@
         <a class="social-btn hub-btn yt" href="https://youtube.com/shorts/jo_kImzFUGI?si=SAvRo02t20Zb8gig" target="_blank" rel="noopener noreferrer" data-i18n="ytBtn">▶ 유튜브 채널</a>
         <a class="social-btn hub-btn tt" href="https://www.tiktok.com/@ljw2358" target="_blank" rel="noopener noreferrer" data-i18n="ttBtn">♪ 틱톡 채널</a>
       </div>
-      <div class="tool-bar">
-        <button class="btn-ghost" id="btnCopyWallet" data-i18n="menuCopyWallet">💳 유동성풀 지갑 복사</button>
-        <button class="btn-ghost" id="btnSeniorBank" data-i18n="menuSeniorBank">🏦 60대 뱅킹 팝업</button>
-        <button class="btn-ghost" id="btnWhitepaper" data-i18n="menuWhitepaper">📘 백서 50선 요약</button>
-        <button class="btn-ghost" id="btnResetVotes" data-i18n="menuResetVotes">🔄 투표 상태 초기화</button>
-      </div>
-      <div class="wallet-box">
-        <strong>POOL WALLET:</strong> GDDXKZGAX77BE4J3DELSOXNEPR6NUBCVRJSSYY5I2Q4SJXZ5TNUUPJQC
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="infoModal">
-    <div class="modal">
-      <h3 id="modalTitle">HK-WEB3</h3>
-      <p id="modalBody"></p>
-      <button class="btn-gold" style="width:100%;" id="closeModalBtn" data-i18n="closeBtn">닫기</button>
     </div>
   </div>
 
@@ -419,8 +364,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "hk_web3_village_25_deep_v2";
-    const POOL_WALLET = "GDDXKZGAX77BE4J3DELSOXNEPR6NUBCVRJSSYY5I2Q4SJXZ5TNUUPJQC";
+    const STORAGE_KEY = "hk_web3_village_25_full_v5";
     const ROBOT_ICONS = ["🛒", "🧭", "👵", "💊", "🧹", "🏥", "💬", "🚨"];
 
     const LANGS_25 = [
@@ -451,177 +395,423 @@
       ["fil", "필리핀어", "fil-PH", false]
     ];
 
-    const BASE_DICT = {
-      ko: {
-        langBadge: "25개국어",
-        mottoTag: "HK-WEB3 표어",
-        mottoText: "“로봇이 돌보고, 주민이 결정하며, 공동 채굴이 마을을 키운다”",
-        appTitle: "HK-WEB3 마을 자치 플랫폼",
-        appSubtitle: "2×4 로봇 서비스 · 주민 거버넌스 회의 · 단체 채굴 기금 순환",
-        robotSection: "🤖 마을 로봇 AI 서비스 (2×4 · 8종)",
-        agendaSection: "📢 주민 거버넌스 회의 및 안건 투표",
-        sendAgendaBtn: "안건 결과 마을 로봇 전송",
-        miningSection: "⚡ 단체 채굴 리워드 및 기금 현황",
-        poolLabel: "마을 공동 채굴 풀",
-        poolSub: "투표 참여 및 단체 채굴로 매일 적립됩니다.",
-        mineBtn: "단체 채굴 참여하기 (+10π)",
-        robotCostLabel: "🤖 로봇 운영·정비 비용 (60%)",
-        allowanceLabel: "👵 주민 공통 활동 용돈 (40%)",
-        hubSection: "🎧 ASI 삐니 고객센터 · 유튜브 · 틱톡",
-        asiBtn: "🎧 ASI 삐니 고객센터",
-        ytBtn: "▶ 유튜브 채널",
-        ttBtn: "♪ 틱톡 채널",
-        asiTitle: "🎧 ASI 삐니 고객센터 (A/S)",
-        asiDesc: "로봇 A/S, 투표 안내, 지갑·채굴 문의를 바로 남겨 주세요.",
-        asiPlaceholder: "문의 입력...",
-        asiGreeting: "삐니: 혜공 형님, 로봇 A/S나 채굴·지갑 문의 편하게 남겨 주세요.",
-        asiReply: "삐니: 접수 완료했어요. 마을 로봇 정비팀과 연결해 둘게요.",
-        sendBtn: "전송",
-        voteBtn: "찬성 투표", votedBtn: "투표 완료",
-        menuCopyWallet: "💳 유동성풀 지갑 복사",
-        menuSeniorBank: "🏦 60대 뱅킹 팝업",
-        menuWhitepaper: "📘 백서 50선 요약",
-        menuResetVotes: "🔄 투표 상태 초기화",
-        closeBtn: "닫기",
-        voteToast: "주민 투표에 참여하셨습니다.",
-        mineToast: "단체 채굴 +10π 적립 완료!",
-        sendToast: "HK-ROBOT-01에 결의안 전송 완료",
-        copyToast: "유동성풀 지갑이 복사되었습니다.",
-        resetToast: "투표 상태가 초기화되었습니다.",
-        robotExec: "기능을 실행합니다.",
-        seniorBankBody: "60대 전용 큰 글씨 뱅킹 팝업입니다. 병원 동행·약 복용 알림·UBI 용돈을 관리합니다.",
-        whitepaperBody: "백서 50선: 공동 채굴 풀에서 로봇 정비 60%, 주민 활동 용돈 40%가 순환합니다.",
-        robots: [
-          ["장보기 AI", "필요 물품 자동 주문"], ["길 안내", "최적 경로 안내"],
-          ["노인 돌봄", "어르신 건강 케어"], ["약 복용 알림", "정시 투약 체크"],
-          ["청소 정리", "공간 위생 관리"], ["병원 동행", "진료 예약·이동"],
-          ["말벗 서비스", "정서 교감 대화"], ["긴급 구조", "위급 상황 알림"]
-        ],
-        agendas: [
-          ["단독주택 단지 제설 로봇 운영 안건", "겨울철 로봇 투입 기금 승인"],
-          ["어르신 말벗 AI 주기적 방문 안건", "주 5회 AI 돌봄 유지 결의"],
-          ["마을 공용 전기차 충전소 증설 안건", "공용 인프라 확충 투표"]
-        ]
-      },
-      en: {
-        langBadge: "25 Langs",
-        mottoTag: "HK-WEB3 Motto",
-        mottoText: "“Robots care, residents decide, and collective mining grows the village.”",
-        appTitle: "HK-WEB3 Village Autonomy",
-        appSubtitle: "2×4 Robots · Resident Governance · Collective Mining",
-        robotSection: "🤖 Village Robot AI Services (2×4 · 8 Types)",
-        agendaSection: "📢 Resident Governance & Voting",
-        sendAgendaBtn: "Send Result to Village Robot",
-        miningSection: "⚡ Collective Mining & Treasury",
-        poolLabel: "Village Collective Mining Pool",
-        poolSub: "Accrued daily via voting and collective mining.",
-        mineBtn: "Join Collective Mining (+10π)",
-        robotCostLabel: "🤖 Robot Operations (60%)",
-        allowanceLabel: "👵 Resident Allowance (40%)",
-        hubSection: "🎧 ASI Bini Support · YouTube · TikTok",
-        asiBtn: "🎧 ASI Bini Support",
-        ytBtn: "▶ YouTube",
-        ttBtn: "♪ TikTok",
-        asiTitle: "🎧 ASI Bini Support (A/S)",
-        asiDesc: "Send robot A/S, voting, wallet, or mining inquiries.",
-        asiPlaceholder: "Enter inquiry...",
-        asiGreeting: "Bini: Ready for A/S or mining support.",
-        asiReply: "Bini: Ticket logged for the robot ops team.",
-        sendBtn: "Send",
-        voteBtn: "Vote Yes", votedBtn: "Voted",
-        menuCopyWallet: "💳 Copy Pool Wallet",
-        menuSeniorBank: "🏦 60+ Banking Popup",
-        menuWhitepaper: "📘 Whitepaper Top 50",
-        menuResetVotes: "🔄 Reset Votes",
-        closeBtn: "Close",
-        voteToast: "Vote recorded.",
-        mineToast: "+10π credited!",
-        sendToast: "Sent to HK-ROBOT-01",
-        copyToast: "Wallet copied.",
-        resetToast: "Votes reset.",
-        robotExec: "launched.",
-        seniorBankBody: "Large-print banking popup for 60+ residents: escort, meds, and allowance.",
-        whitepaperBody: "Top 50: 60% robot maintenance and 40% resident allowance circulate from the pool.",
-        robots: [
-          ["Grocery AI", "Auto-order"], ["Navigation", "Best route"],
-          ["Senior Care", "Health care"], ["Med Alert", "Dose check"],
-          ["Cleaning", "Hygiene"], ["Clinic Escort", "Booking & ride"],
-          ["Companion", "Empathy chat"], ["Emergency", "Alert"]
-        ],
-        agendas: [
-          ["Snow-Clearing Ops", "Approve winter budget"],
-          ["Senior AI Visits", "Keep 5x/week care"],
-          ["EV Charger Expansion", "Vote on infrastructure"]
-        ]
-      }
-    };
+    function makePack(o) {
+      return {
+        mottoTag: o.mottoTag,
+        mottoText: o.mottoText,
+        appTitle: o.appTitle,
+        appSubtitle: o.appSubtitle,
+        robotSection: o.robotSection,
+        agendaSection: o.agendaSection,
+        sendAgendaBtn: o.sendAgendaBtn,
+        miningSection: o.miningSection,
+        poolLabel: o.poolLabel,
+        poolSub: o.poolSub,
+        mineBtn: o.mineBtn,
+        robotCostLabel: o.robotCostLabel,
+        allowanceLabel: o.allowanceLabel,
+        hubSection: o.hubSection,
+        asiBtn: o.asiBtn,
+        ytBtn: o.ytBtn || "YouTube",
+        ttBtn: o.ttBtn || "TikTok",
+        asiTitle: o.asiTitle,
+        asiDesc: o.asiDesc,
+        asiPlaceholder: o.asiPlaceholder,
+        asiGreeting: o.asiGreeting,
+        asiReply: o.asiReply,
+        sendBtn: o.sendBtn,
+        voteBtn: o.voteBtn,
+        votedBtn: o.votedBtn,
+        closeBtn: o.closeBtn,
+        voteToast: o.voteToast,
+        mineToast: o.mineToast,
+        sendToast: o.sendToast,
+        robotExec: o.robotExec,
+        robots: o.robots,
+        agendas: o.agendas
+      };
+    }
 
-    const OVERRIDES = {
-      zh: {
-        langBadge: "25语种", mottoTag: "HK-WEB3 标语", mottoText: "“机器人照护，居民决策，共同挖矿壮大村庄。”",
+    const ROBOTS_EN = [
+      ["Grocery AI", "Auto-order"], ["Navigation", "Best route"],
+      ["Senior Care", "Health care"], ["Med Alert", "Dose check"],
+      ["Cleaning", "Hygiene"], ["Clinic Escort", "Booking & ride"],
+      ["Companion", "Empathy chat"], ["Emergency", "Alert"]
+    ];
+    const AGENDAS_EN = [
+      ["Snow-Clearing Ops", "Approve winter budget"],
+      ["Senior AI Visits", "Keep 5x/week care"],
+      ["EV Charger Expansion", "Vote on infrastructure"]
+    ];
+
+    const FULL_25_DICT = {
+      ko: makePack({
+        mottoTag: "HK-WEB3 표어", mottoText: "“로봇이 돌보고, 주민이 결정하며, 공동 채굴이 마을을 키운다”",
+        appTitle: "HK-WEB3 마을 자치 플랫폼", appSubtitle: "2×4 로봇 서비스 · 주민 거버넌스 회의 · 단체 채굴 기금 순환",
+        robotSection: "🤖 마을 로봇 AI 서비스 (2×4 · 8종)", agendaSection: "📢 주민 거버넌스 회의 및 안건 투표",
+        sendAgendaBtn: "안건 결과 마을 로봇 전송", miningSection: "⚡ 단체 채굴 리워드 및 기금 현황",
+        poolLabel: "마을 공동 채굴 풀", poolSub: "투표 참여 및 단체 채굴로 매일 적립됩니다.", mineBtn: "단체 채굴 참여하기 (+10π)",
+        robotCostLabel: "🤖 로봇 운영·정비 비용 (60%)", allowanceLabel: "👵 주민 공통 활동 용돈 (40%)",
+        hubSection: "🎧 ASI 삐니 고객센터 · 유튜브 · 틱톡", asiBtn: "🎧 ASI 삐니 고객센터", ytBtn: "▶ 유튜브 채널", ttBtn: "♪ 틱톡 채널",
+        asiTitle: "🎧 ASI 삐니 고객센터 (A/S)", asiDesc: "로봇 A/S, 투표 안내, 지갑·채굴 문의를 바로 남겨 주세요.", asiPlaceholder: "문의 입력...",
+        asiGreeting: "삐니: 혜공 형님, 로봇 A/S나 채굴·지갑 문의 편하게 남겨 주세요.", asiReply: "삐니: 접수 완료했어요. 마을 로봇 정비팀과 연결해 둘게요.",
+        sendBtn: "전송", voteBtn: "찬성 투표", votedBtn: "투표 완료", closeBtn: "닫기",
+        voteToast: "주민 투표에 참여하셨습니다.", mineToast: "단체 채굴 +10π 적립 완료!", sendToast: "HK-ROBOT-01에 결의안 전송 완료", robotExec: "기능을 실행합니다.",
+        robots: [["장보기 AI","필요 물품 자동 주문"],["길 안내","최적 경로 안내"],["노인 돌봄","어르신 건강 케어"],["약 복용 알림","정시 투약 체크"],["청소 정리","공간 위생 관리"],["병원 동행","진료 예약·이동"],["말벗 서비스","정서 교감 대화"],["긴급 구조","위급 상황 알림"]],
+        agendas: [["단독주택 단지 제설 로봇 운영 안건","겨울철 로봇 투입 기금 승인"],["어르신 말벗 AI 주기적 방문 안건","주 5회 AI 돌봄 유지 결의"],["마을 공용 전기차 충전소 증설 안건","공용 인프라 확충 투표"]]
+      }),
+      en: makePack({
+        mottoTag: "HK-WEB3 Motto", mottoText: "“Robots care, residents decide, and collective mining grows the village.”",
+        appTitle: "HK-WEB3 Village Autonomy", appSubtitle: "2×4 Robots · Resident Governance · Collective Mining",
+        robotSection: "🤖 Village Robot AI Services (2×4 · 8 Types)", agendaSection: "📢 Resident Governance & Voting",
+        sendAgendaBtn: "Send Result to Village Robot", miningSection: "⚡ Collective Mining & Treasury",
+        poolLabel: "Village Collective Mining Pool", poolSub: "Accrued daily via voting and collective mining.", mineBtn: "Join Collective Mining (+10π)",
+        robotCostLabel: "🤖 Robot Operations (60%)", allowanceLabel: "👵 Resident Allowance (40%)",
+        hubSection: "🎧 ASI Bini Support · YouTube · TikTok", asiBtn: "🎧 ASI Bini Support", ytBtn: "▶ YouTube", ttBtn: "♪ TikTok",
+        asiTitle: "🎧 ASI Bini Support (A/S)", asiDesc: "Send robot A/S, voting, wallet, or mining inquiries.", asiPlaceholder: "Enter inquiry...",
+        asiGreeting: "Bini: Ready for A/S or mining support.", asiReply: "Bini: Ticket logged for the robot ops team.",
+        sendBtn: "Send", voteBtn: "Vote Yes", votedBtn: "Voted", closeBtn: "Close",
+        voteToast: "Vote recorded.", mineToast: "+10π credited!", sendToast: "Sent to HK-ROBOT-01", robotExec: "launched.",
+        robots: ROBOTS_EN, agendas: AGENDAS_EN
+      }),
+      zh: makePack({
+        mottoTag: "HK-WEB3 标语", mottoText: "“机器人照护，居民决策，共同挖矿壮大村庄。”",
         appTitle: "HK-WEB3 村庄自治平台", appSubtitle: "2×4机器人 · 居民治理 · 联合挖矿",
         robotSection: "🤖 村庄机器人AI服务（2×4·8类）", agendaSection: "📢 居民治理会议与投票",
         sendAgendaBtn: "发送结果至村庄机器人", miningSection: "⚡ 联合挖矿奖励与基金",
-        poolLabel: "村庄共同挖矿池", poolSub: "每日累计。", mineBtn: "参与联合挖矿 (+10π)",
-        robotCostLabel: "🤖 机器人运维 (60%)", allowanceLabel: "👵 居民津贴 (40%)",
-        hubSection: "🎧 ASI 客服 · YouTube · TikTok", asiBtn: "🎧 ASI 客服",
-        asiTitle: "🎧 ASI 客服 (A/S)", asiDesc: "提交机器人售后与挖矿咨询。", asiPlaceholder: "输入咨询...",
-        asiGreeting: "Bini: 请问有什么可以帮您？", asiReply: "Bini: 已记录您的售后工单。",
-        sendBtn: "发送", voteBtn: "赞成", votedBtn: "已投票",
-        menuCopyWallet: "💳 复制钱包", menuSeniorBank: "🏦 60+银行", menuWhitepaper: "📘 白皮书50", menuResetVotes: "🔄 重置",
-        closeBtn: "关闭", voteToast: "已投票。", mineToast: "+10π已入账！", sendToast: "已发送", copyToast: "已复制", resetToast: "已重置", robotExec: "启动",
+        poolLabel: "村庄共同挖矿池", poolSub: "投票与联合挖矿每日累计。", mineBtn: "参与联合挖矿 (+10π)",
+        robotCostLabel: "🤖 机器人运维成本 (60%)", allowanceLabel: "👵 居民共同津贴 (40%)",
+        hubSection: "🎧 ASI 客服 · YouTube · TikTok", asiBtn: "🎧 ASI 客服", ytBtn: "▶ YouTube", ttBtn: "♪ TikTok",
+        asiTitle: "🎧 ASI 客服 (A/S)", asiDesc: "提交机器人售后、投票与挖矿咨询。", asiPlaceholder: "输入咨询...",
+        asiGreeting: "Bini: 售后或挖矿问题请随时留言。", asiReply: "Bini: 已记录并转交运维团队。",
+        sendBtn: "发送", voteBtn: "赞成", votedBtn: "已投票", closeBtn: "关闭",
+        voteToast: "已记录投票。", mineToast: "+10π 已入账！", sendToast: "已发送至 HK-ROBOT-01", robotExec: "已启动。",
         robots: [["采购AI","自动下单"],["导引","最优路线"],["照护","健康关怀"],["用药","定时提醒"],["清洁","卫生管理"],["陪诊","预约接送"],["陪伴","情感对话"],["救援","紧急告警"]],
-        agendas: [["除雪机器人案","冬季预算"],["陪伴AI走访","每周5次"],["充电桩扩容","基建投票"]]
-      },
-      ja: {
-        langBadge: "25言語", mottoTag: "HK-WEB3 スローガン", mottoText: "「ロボットが守り、住民が決め、共同採掘が村を育てる」",
+        agendas: [["除雪机器人案","批准冬季预算"],["陪伴AI走访","每周5次照护"],["充电桩扩容","基建扩充投票"]]
+      }),
+      ja: makePack({
+        mottoTag: "HK-WEB3 スローガン", mottoText: "「ロボットが守り、住民が決め、共同採掘が村を育てる」",
         appTitle: "HK-WEB3 村自治プラットフォーム", appSubtitle: "2×4ロボット・住民会議・共同採掘",
         robotSection: "🤖 村ロボットAI（2×4・8種）", agendaSection: "📢 住民会議と投票",
         sendAgendaBtn: "ロボットへ送信", miningSection: "⚡ 共同採掘と基金",
-        poolLabel: "村共同プール", poolSub: "毎日積立。", mineBtn: "共同採掘に参加 (+10π)",
-        robotCostLabel: "🤖 ロボット整備 (60%)", allowanceLabel: "👵 住民手当 (40%)",
-        hubSection: "🎧 ASIサポート・YouTube・TikTok", asiBtn: "🎧 ASIサポート",
-        asiTitle: "🎧 ASIサポート (A/S)", asiDesc: "ロボット修理や採掘の相談。", asiPlaceholder: "お問い合わせ...",
-        asiGreeting: "Bini: ご用件をどうぞ。", asiReply: "Bini: 受付しました。",
-        sendBtn: "送信", voteBtn: "賛成", votedBtn: "投票済",
-        menuCopyWallet: "💳 ウォレット複製", menuSeniorBank: "🏦 60代銀行", menuWhitepaper: "📘 白書50", menuResetVotes: "🔄 リセット",
-        closeBtn: "閉じる", voteToast: "投票完了。", mineToast: "+10π反映！", sendToast: "送信完了", copyToast: "コピー済", resetToast: "リセット済", robotExec: "起動",
+        poolLabel: "村共同プール", poolSub: "投票と共同採掘で毎日積立。", mineBtn: "共同採掘に参加 (+10π)",
+        robotCostLabel: "🤖 ロボット整備費 (60%)", allowanceLabel: "👵 住民共通手当 (40%)",
+        hubSection: "🎧 ASIサポート・YouTube・TikTok", asiBtn: "🎧 ASIサポート", ytBtn: "▶ YouTube", ttBtn: "♪ TikTok",
+        asiTitle: "🎧 ASIサポート (A/S)", asiDesc: "ロボット修理・投票・採掘の相談。", asiPlaceholder: "お問い合わせ...",
+        asiGreeting: "Bini: 修理や採掘のご相談をどうぞ。", asiReply: "Bini: 整備チームへ連携しました。",
+        sendBtn: "送信", voteBtn: "賛成", votedBtn: "投票済", closeBtn: "閉じる",
+        voteToast: "投票完了。", mineToast: "+10π 反映！", sendToast: "HK-ROBOT-01へ送信完了", robotExec: "起動しました。",
         robots: [["買い物AI","自動注文"],["道案内","最適経路"],["見守り","健康ケア"],["服薬","定時通知"],["清掃","衛生管理"],["病院同行","予約移動"],["話し相手","対話支援"],["緊急救助","即通知"]],
-        agendas: [["除雪案","冬予算承認"],["訪問AI","週5回ケア"],["EV増設","投票"]]
-      },
-      ru: { mottoTag: "Девиз HK-WEB3", mottoText: "«Роботы заботятся, жители решают, майнинг растит село.»", appTitle: "HK-WEB3 Сельская Автономия", appSubtitle: "Роботы 2×4 · Совет · Майнинг", mineBtn: "Майнить (+10π)", voteBtn: "За", votedBtn: "Голос учтён", sendBtn: "Отправить", closeBtn: "Закрыть" },
-      vi: { mottoTag: "Khẩu hiệu HK-WEB3", mottoText: "“Robot chăm sóc, cư dân quyết định, đào chung phát triển làng.”", appTitle: "HK-WEB3 Làng Tự Trị", appSubtitle: "Robot 2×4 · Quản Trị · Đào π", mineBtn: "Đào Chung (+10π)", voteBtn: "Đồng Ý", votedBtn: "Đã Bỏ Phiếu", sendBtn: "Gửi", closeBtn: "Đóng" },
-      th: { mottoTag: "คำขวัญ HK-WEB3", mottoText: "“หุ่นยนต์ดูแล ชุมชนตัดสินใจ ขุดรวมสร้างหมู่บ้าน”", appTitle: "HK-WEB3 ชุมชน", appSubtitle: "หุ่นยนต์ 2×4 · ธรรมาภิบาล · ขุด", mineBtn: "ขุดรวม (+10π)", voteBtn: "เห็นด้วย", votedBtn: "โหวตแล้ว", sendBtn: "ส่ง", closeBtn: "ปิด" },
-      id: { mottoTag: "Moto HK-WEB3", mottoText: "“Robot merawat, warga memutuskan, mining bersama memajukan desa.”", appTitle: "HK-WEB3 Desa", appSubtitle: "Robot 2×4 · Tata Kelola · Mining", mineBtn: "Mining (+10π)", voteBtn: "Setuju", votedBtn: "Sudah Vote", sendBtn: "Kirim", closeBtn: "Tutup" },
-      ar: { mottoTag: "شعار HK-WEB3", mottoText: "«الروبوتات ترعى، والسكان يقررون، والتعدين الجماعي يبني القرية.»", appTitle: "منصة HK-WEB3 للقرية", appSubtitle: "روبوت 2×4 · حوكمة · تعدين جماعي", mineBtn: "تعدين جماعي (+10π)", voteBtn: "نعم", votedBtn: "تم التصويت", sendBtn: "إرسال", closeBtn: "إغلاق" },
-      "ar-PS": { mottoTag: "شعار HK-WEB3", mottoText: "«الروبوتات ترعى، والسكان يقررون، والتعدين الجماعي يبني القرية.»", appTitle: "منصة HK-WEB3 · فلسطين", appSubtitle: "روبوت 2×4 · حوكمة · تعدين جماعي", mineBtn: "تعدين جماعي (+10π)", voteBtn: "نعم", votedBtn: "تم التصويت", sendBtn: "إرسال", closeBtn: "إغلاق" },
-      de: { mottoTag: "HK-WEB3 Motto", mottoText: "„Roboter pflegen, Bewohner entscheiden, Mining stärkt das Dorf.“", appTitle: "HK-WEB3 Dorf-Autonomie", appSubtitle: "2×4 Roboter · Governance · Mining", mineBtn: "Minen (+10π)", voteBtn: "Ja", votedBtn: "Abgestimmt", sendBtn: "Senden", closeBtn: "Schließen" },
-      it: { mottoTag: "Motto HK-WEB3", mottoText: "«I robot assistono, i residenti decidono, il mining fa crescere il borgo.»", appTitle: "HK-WEB3 Borgo Autonomo", appSubtitle: "Robot 2×4 · Governance · Mining", mineBtn: "Minare (+10π)", voteBtn: "Sì", votedBtn: "Votato", sendBtn: "Invia", closeBtn: "Chiudi" },
-      fr: { mottoTag: "Devise HK-WEB3", mottoText: "« Les robots veillent, les habitants décident, le minage élève le village. »", appTitle: "HK-WEB3 Village Autonome", appSubtitle: "Robots 2×4 · Gouvernance · Minage", mineBtn: "Miner (+10π)", voteBtn: "Oui", votedBtn: "Voté", sendBtn: "Envoyer", closeBtn: "Fermer" },
-      "fr-CM": { mottoTag: "Devise HK-WEB3", mottoText: "« Les robots veillent, les habitants décident, le minage élève le village. »", appTitle: "HK-WEB3 Cameroun", appSubtitle: "Robots 2×4 · Gouvernance · Minage", mineBtn: "Miner (+10π)", voteBtn: "Oui", votedBtn: "Voté", sendBtn: "Envoyer", closeBtn: "Fermer" },
-      "en-NG": { mottoTag: "HK-WEB3 Motto", mottoText: "“Robots care, residents decide, collective mining grows Nigeria villages.”", appTitle: "HK-WEB3 Nigeria Village", appSubtitle: "2×4 Robots · Community DAO · π Pool" },
-      "en-ZA": { mottoTag: "HK-WEB3 Motto", mottoText: "“Robots care, residents decide, collective mining grows Mzansi villages.”", appTitle: "HK-WEB3 South Africa Village", appSubtitle: "2×4 Robots · Community DAO · π Pool" },
-      hi: { mottoTag: "HK-WEB3 नारा", mottoText: "“रोबोट सेवा करें, निवासी तय करें, सामूहिक माइनिंग गाँव बढ़ाए।”", appTitle: "HK-WEB3 ग्राम मंच", appSubtitle: "2×4 रोबोट · शासन · माइनिंग", mineBtn: "माइनिंग (+10π)", voteBtn: "हाँ", votedBtn: "मतदान पूर्ण", sendBtn: "भेजें", closeBtn: "बंद करें" },
-      es: { mottoTag: "Lema HK-WEB3", mottoText: "“Robots cuidan, vecinos deciden, la minería colectiva hace crecer el pueblo.”", appTitle: "HK-WEB3 Aldea Autónoma", appSubtitle: "Robots 2×4 · Gobernanza · Minería", mineBtn: "Minar (+10π)", voteBtn: "Sí", votedBtn: "Votado", sendBtn: "Enviar", closeBtn: "Cerrar" },
-      "pt-BR": { mottoTag: "Lema HK-WEB3", mottoText: "“Robôs cuidam, moradores decidem, mineração coletiva fortalece a vila.”", appTitle: "HK-WEB3 Vila Brasil", appSubtitle: "Robôs 2×4 · Governança · Mineração", mineBtn: "Minerar (+10π)", voteBtn: "Sim", votedBtn: "Votado", sendBtn: "Enviar", closeBtn: "Fechar" },
-      uk: { mottoTag: "Гасло HK-WEB3", mottoText: "«Роботи дбають, жителі вирішують, майнінг розвиває село.»", appTitle: "HK-WEB3 Сільська Автономія", appSubtitle: "Роботи 2×4 · Врядування · Майнінг", mineBtn: "Майнити (+10π)", voteBtn: "За", votedBtn: "Проголосовано", sendBtn: "Надіслати", closeBtn: "Закрити" },
-      "ur-PK": { mottoTag: "HK-WEB3 نعرہ", mottoText: "“روبوٹ دیکھ بھال کریں، رہائشی فیصلہ کریں، اجتماعی مائننگ گاؤں بڑھائے۔”", appTitle: "HK-WEB3 پاکستان", appSubtitle: "2×4 روبوٹ · گورننس · مائننگ", mineBtn: "مائننگ (+10π)", voteBtn: "ہاں", votedBtn: "ووٹ دیا", sendBtn: "بھیجیں", closeBtn: "بند کریں" },
-      bn: { mottoTag: "HK-WEB3 স্লোগান", mottoText: "“রোবট সেবা দেয়, বাসিন্দারা সিদ্ধান্ত নেয়, যৌথ মাইনিং গ্রাম গড়ে।”", appTitle: "HK-WEB3 বাংলা", appSubtitle: "2×4 রোবট · শাসন · মাইনিং", mineBtn: "মাইনিং (+10π)", voteBtn: "হ্যাঁ", votedBtn: "ভোট দেওয়া হয়েছে", sendBtn: "পাঠান", closeBtn: "বন্ধ করুন" },
-      "bn-BD": { mottoTag: "HK-WEB3 স্লোগান", mottoText: "“রোবট সেবা দেয়, বাসিন্দারা সিদ্ধান্ত নেয়, যৌথ মাইনিং গ্রাম গড়ে।”", appTitle: "HK-WEB3 বাংলাদেশ", appSubtitle: "2×4 রোবট · শাসন · মাইনিং", mineBtn: "মাইনিং (+10π)", voteBtn: "হ্যাঁ", votedBtn: "ভোট দেওয়া হয়েছে", sendBtn: "পাঠান", closeBtn: "বন্ধ করুন" },
-      uz: { mottoTag: "HK-WEB3 shiori", mottoText: "“Robotlar gʻamxoʻrlik qiladi, aholi qaror qiladi, mayning qishloqni oʻstiradi.”", appTitle: "HK-WEB3 Oʻzbekiston", appSubtitle: "2×4 Robot · Boshqaruv · Mayning", mineBtn: "Mayning (+10π)", voteBtn: "Ha", votedBtn: "Ovoz berildi", sendBtn: "Yuborish", closeBtn: "Yopish" },
-      fil: { mottoTag: "HK-WEB3 Motto", mottoText: "“Nag-aalaga ang robot, nagpapasya ang residente, pinapalago ng mining ang nayon.”", appTitle: "HK-WEB3 Pilipinas", appSubtitle: "2×4 Robot · Pamamahala · Mining", mineBtn: "Mining (+10π)", voteBtn: "Oo", votedBtn: "Nakaboto", sendBtn: "Ipadala", closeBtn: "Isara" }
+        agendas: [["除雪案","冬予算承認"],["訪問AI","週5回ケア"],["EV増設","インフラ投票"]]
+      }),
+      ru: makePack({
+        mottoTag: "Девиз HK-WEB3", mottoText: "«Роботы заботятся, жители решают, майнинг растит село.»",
+        appTitle: "HK-WEB3 Сельская Автономия", appSubtitle: "Роботы 2×4 · Совет · Майнинг",
+        robotSection: "🤖 ИИ-роботы села (2×4 · 8 видов)", agendaSection: "📢 Собрание и голосование",
+        sendAgendaBtn: "Отправить итог роботу", miningSection: "⚡ Коллективный майнинг и фонд",
+        poolLabel: "Общий пул майнинга", poolSub: "Начисляется ежедневно.", mineBtn: "Участвовать (+10π)",
+        robotCostLabel: "🤖 Обслуживание роботов (60%)", allowanceLabel: "👵 Выплаты жителям (40%)",
+        hubSection: "🎧 Поддержка ASI · YouTube · TikTok", asiBtn: "🎧 Поддержка ASI", ytBtn: "▶ YouTube", ttBtn: "♪ TikTok",
+        asiTitle: "🎧 Поддержка ASI (A/S)", asiDesc: "Запросы по ремонту, голосованию и пулу.", asiPlaceholder: "Введите запрос...",
+        asiGreeting: "Bini: Готов помочь с ремонтом и пулом.", asiReply: "Bini: Заявка передана команде.",
+        sendBtn: "Отправить", voteBtn: "За", votedBtn: "Голос учтён", closeBtn: "Закрыть",
+        voteToast: "Голос учтён.", mineToast: "+10π начислено!", sendToast: "Отправлено в HK-ROBOT-01", robotExec: "запущено.",
+        robots: [["Продукты ИИ","Автозаказ"],["Навигация","Маршрут"],["Уход","Здоровье"],["Лекарства","Напоминание"],["Уборка","Чистота"],["Врач","Поездка"],["Беседа","Общение"],["Тревога","Сигнал"]],
+        agendas: [["Уборка снега","Зимний бюджет"],["Визиты ИИ","5 раз в неделю"],["Зарядки ЭМ","Голосование"]]
+      }),
+      vi: makePack({
+        mottoTag: "Khẩu hiệu HK-WEB3", mottoText: "“Robot chăm sóc, cư dân quyết định, đào chung phát triển làng.”",
+        appTitle: "HK-WEB3 Làng Tự Trị", appSubtitle: "Robot 2×4 · Quản Trị · Đào π",
+        robotSection: "🤖 Robot AI làng (2×4 · 8 loại)", agendaSection: "📢 Họp dân & Biểu quyết",
+        sendAgendaBtn: "Gửi kết quả cho Robot", miningSection: "⚡ Đào chung & Quỹ",
+        poolLabel: "Bể đào chung", poolSub: "Tích lũy mỗi ngày.", mineBtn: "Tham gia đào (+10π)",
+        robotCostLabel: "🤖 Bảo trì robot (60%)", allowanceLabel: "👵 Phụ cấp cư dân (40%)",
+        hubSection: "🎧 Hỗ trợ ASI · YouTube · TikTok", asiBtn: "🎧 Hỗ trợ ASI", ytBtn: "▶ YouTube", ttBtn: "♪ TikTok",
+        asiTitle: "🎧 Hỗ trợ ASI (A/S)", asiDesc: "Gửi yêu cầu sửa chữa, bỏ phiếu hoặc ví.", asiPlaceholder: "Nhập câu hỏi...",
+        asiGreeting: "Bini: Sẵn sàng hỗ trợ robot và ví.", asiReply: "Bini: Đã ghi nhận yêu cầu.",
+        sendBtn: "Gửi", voteBtn: "Đồng Ý", votedBtn: "Đã Bỏ Phiếu", closeBtn: "Đóng",
+        voteToast: "Đã ghi nhận phiếu.", mineToast: "+10π thành công!", sendToast: "Đã gửi HK-ROBOT-01", robotExec: "đang chạy.",
+        robots: [["Đi chợ AI","Tự đặt hàng"],["Dẫn đường","Lộ trình"],["Chăm sóc","Sức khỏe"],["Thuốc","Nhắc uống"],["Dọn dẹp","Vệ sinh"],["Đi khám","Đặt lịch"],["Trò chuyện","Tâm sự"],["Khẩn cấp","Cảnh báo"]],
+        agendas: [["Robot dọn tuyết","Ngân sách đông"],["AI thăm hỏi","5 lần/tuần"],["Trạm sạc EV","Biểu quyết"]]
+      }),
+      th: makePack({
+        mottoTag: "คำขวัญ HK-WEB3", mottoText: "“หุ่นยนต์ดูแล ชุมชนตัดสินใจ ขุดรวมสร้างหมู่บ้าน”",
+        appTitle: "HK-WEB3 ชุมชนพึ่งตนเอง", appSubtitle: "หุ่นยนต์ 2×4 · ธรรมาภิบาล · ขุดรวม",
+        robotSection: "🤖 หุ่นยนต์ AI หมู่บ้าน (2×4 · 8 แบบ)", agendaSection: "📢 ประชุมและลงคะแนน",
+        sendAgendaBtn: "ส่งผลให้หุ่นยนต์", miningSection: "⚡ ขุดรวมและกองทุน",
+        poolLabel: "พูลขุดรวมหมู่บ้าน", poolSub: "สะสมทุกวัน.", mineBtn: "ร่วมขุด (+10π)",
+        robotCostLabel: "🤖 ซ่อมบำรุงหุ่นยนต์ (60%)", allowanceLabel: "👵 เงินกิจกรรมชาวบ้าน (40%)",
+        hubSection: "🎧 ศูนย์ ASI · YouTube · TikTok", asiBtn: "🎧 ศูนย์ ASI", ytBtn: "▶ YouTube", ttBtn: "♪ TikTok",
+        asiTitle: "🎧 ศูนย์ ASI (A/S)", asiDesc: "แจ้งซ่อมหุ่นยนต์ การโหวต หรือกระเป๋า.", asiPlaceholder: "พิมพ์ข้อความ...",
+        asiGreeting: "Bini: ยินดีให้บริการครับ.", asiReply: "Bini: บันทึกเรื่องให้ทีมแล้ว.",
+        sendBtn: "ส่ง", voteBtn: "เห็นด้วย", votedBtn: "โหวตแล้ว", closeBtn: "ปิด",
+        voteToast: "บันทึกคะแนนแล้ว.", mineToast: "+10π เรียบร้อย!", sendToast: "ส่งไป HK-ROBOT-01 แล้ว", robotExec: "กำลังทำงาน.",
+        robots: [["ช้อป AI","สั่งอัตโนมัติ"],["นำทาง","เส้นทางดี"],["ดูแลผู้สูงอายุ","สุขภาพ"],["เตือนกินยา","ตรงเวลา"],["ทำความสะอาด","สุขอนามัย"],["ไปโรงพยาบาล","จองนัด"],["เพื่อนคุย","พูดคุย"],["ฉุกเฉิน","แจ้งเตือน"]],
+        agendas: [["หุ่นยนต์กวาดหิมะ","งบฤดูหนาว"],["AI เยี่ยมบ้าน","5 วัน/สัปดาห์"],["สถานีชาร์จ EV","ลงคะแนน"]]
+      }),
+      id: makePack({
+        mottoTag: "Moto HK-WEB3", mottoText: "“Robot merawat, warga memutuskan, mining bersama memajukan desa.”",
+        appTitle: "HK-WEB3 Desa Mandiri", appSubtitle: "Robot 2×4 · Tata Kelola · Mining",
+        robotSection: "🤖 Layanan Robot AI Desa (2×4 · 8 Jenis)", agendaSection: "📢 Rapat & Pemungutan Suara",
+        sendAgendaBtn: "Kirim Hasil ke Robot", miningSection: "⚡ Mining Kolektif & Dana",
+        poolLabel: "Pool Mining Desa", poolSub: "Terakumulasi harian.", mineBtn: "Ikut Mining (+10π)",
+        robotCostLabel: "🤖 Perawatan Robot (60%)", allowanceLabel: "👵 Tunjangan Warga (40%)",
+        hubSection: "🎧 Bantuan ASI · YouTube · TikTok", asiBtn: "🎧 Bantuan ASI", ytBtn: "▶ YouTube", ttBtn: "♪ TikTok",
+        asiTitle: "🎧 Bantuan ASI (A/S)", asiDesc: "Tanya servis robot, voting, atau pool.", asiPlaceholder: "Tulis pesan...",
+        asiGreeting: "Bini: Siap bantu servis dan mining.", asiReply: "Bini: Tiket sudah dicatat.",
+        sendBtn: "Kirim", voteBtn: "Setuju", votedBtn: "Sudah Vote", closeBtn: "Tutup",
+        voteToast: "Suara tercatat.", mineToast: "+10π masuk!", sendToast: "Terkirim ke HK-ROBOT-01", robotExec: "dijalankan.",
+        robots: [["Belanja AI","Pesan otomatis"],["Panduan","Rute terbaik"],["Lansia","Kesehatan"],["Obat","Pengingat"],["Bersih","Kebersihan"],["Klinik","Jadwal antar"],["Teman","Obrolan"],["Darurat","Peringatan"]],
+        agendas: [["Robot Salju","Anggaran musim"],["AI Lansia","5x/minggu"],["Charger EV","Voting"]]
+      }),
+      ar: makePack({
+        mottoTag: "شعار HK-WEB3", mottoText: "«الروبوتات ترعى، والسكان يقررون، والتعدين الجماعي يبني القرية.»",
+        appTitle: "منصة HK-WEB3 للقرية", appSubtitle: "روبوت 2×4 · حوكمة · تعدين جماعي",
+        robotSection: "🤖 خدمات روبوت القرية (2×4 · 8 أنواع)", agendaSection: "📢 اجتماع السكان والتصويت",
+        sendAgendaBtn: "إرسال النتيجة للروبوت", miningSection: "⚡ التعدين الجماعي والصندوق",
+        poolLabel: "مجمع التعدين المشترك", poolSub: "يتراكم يومياً.", mineBtn: "انضم للتعدين (+10π)",
+        robotCostLabel: "🤖 صيانة الروبوتات (60%)", allowanceLabel: "👵 مخصص السكان (40%)",
+        hubSection: "🎧 دعم ASI · يوتيوب · تيك توك", asiBtn: "🎧 دعم ASI", ytBtn: "▶ يوتيوب", ttBtn: "♪ تيك توك",
+        asiTitle: "🎧 دعم ASI (A/S)", asiDesc: "أرسل استفسارات الصيانة والتصويت.", asiPlaceholder: "اكتب استفسارك...",
+        asiGreeting: "Bini: جاهز لخدمة الصيانة والتعدين.", asiReply: "Bini: تم تسجيل طلبك.",
+        sendBtn: "إرسال", voteBtn: "نعم", votedBtn: "تم التصويت", closeBtn: "إغلاق",
+        voteToast: "تم تسجيل صوتك.", mineToast: "تمت إضافة +10π!", sendToast: "أُرسل إلى HK-ROBOT-01", robotExec: "قيد التشغيل.",
+        robots: [["تسوق AI","طلب تلقائي"],["إرشاد","أفضل مسار"],["كبار السن","صحة"],["الدواء","تنبيه"],["تنظيف","نظافة"],["العيادة","مواعيد"],["رفيق","حوار"],["طوارئ","إنذار"]],
+        agendas: [["إزالة الثلوج","ميزانية الشتاء"],["زيارات AI","5 مرات أسبوعياً"],["شواحن EV","تصويت"]]
+      }),
+      "ar-PS": makePack({
+        mottoTag: "شعار HK-WEB3 · فلسطين", mottoText: "«الروبوتات ترعى، والسكان يقررون، والتعدين الجماعي يبني القرية.»",
+        appTitle: "HK-WEB3 · الحكم الذاتي للقرية", appSubtitle: "روبوت 2×4 · حوكمة · تعدين جماعي",
+        robotSection: "🤖 روبوتات القرية (2×4 · 8 أنواع)", agendaSection: "📢 مجلس الأهالي والتصويت",
+        sendAgendaBtn: "إرسال القرار للروبوت", miningSection: "⚡ التعدين الجماعي والصندوق",
+        poolLabel: "صندوق التعدين المشترك", poolSub: "تراكم يومي.", mineBtn: "شارك بالتعدين (+10π)",
+        robotCostLabel: "🤖 تشغيل وصيانة (60%)", allowanceLabel: "👵 مخصص الأهالي (40%)",
+        hubSection: "🎧 دعم ASI · يوتيوب · تيك توك", asiBtn: "🎧 دعم ASI", ytBtn: "▶ يوتيوب", ttBtn: "♪ تيك توك",
+        asiTitle: "🎧 دعم ASI (A/S)", asiDesc: "تواصل للدعم والصيانة والتصويت.", asiPlaceholder: "اكتب رسالتك...",
+        asiGreeting: "Bini: أهلاً بك، كيف أساعدك؟", asiReply: "Bini: تم استلام رسالتك.",
+        sendBtn: "إرسال", voteBtn: "موافق", votedBtn: "تم التصويت", closeBtn: "إغلاق",
+        voteToast: "تم التصويت.", mineToast: "+10π أُضيفت!", sendToast: "تم الإرسال للروبوت", robotExec: "يعمل الآن.",
+        robots: [["تسوق AI","طلب تلقائي"],["إرشاد","مسار"],["رعاية","صحة"],["دواء","تذكير"],["تنظيف","صيانة"],["عيادة","مرافقة"],["مؤانسة","حديث"],["طوارئ","نداء"]],
+        agendas: [["جرف الثلوج","موازنة الشتاء"],["زيارة AI","5 أيام/أسبوع"],["شحن EV","تصويت"]]
+      }),
+      de: makePack({
+        mottoTag: "HK-WEB3 Motto", mottoText: "„Roboter pflegen, Bewohner entscheiden, Mining stärkt das Dorf.“",
+        appTitle: "HK-WEB3 Dorf-Autonomie", appSubtitle: "2×4 Roboter · Governance · Mining",
+        robotSection: "🤖 Dorf-Roboter KI (2×4 · 8 Arten)", agendaSection: "📢 Bürgerversammlung & Wahl",
+        sendAgendaBtn: "Ergebnis an Roboter senden", miningSection: "⚡ Gemeinschafts-Mining & Fonds",
+        poolLabel: "Gemeinsamer Mining-Pool", poolSub: "Tägliche Gutschrift.", mineBtn: "Mining starten (+10π)",
+        robotCostLabel: "🤖 Roboter-Wartung (60%)", allowanceLabel: "👵 Bürger-Budget (40%)",
+        hubSection: "🎧 ASI Support · YouTube · TikTok", asiBtn: "🎧 ASI Support", ytBtn: "▶ YouTube", ttBtn: "♪ TikTok",
+        asiTitle: "🎧 ASI Support (A/S)", asiDesc: "Wartung, Wahl und Mining-Fragen.", asiPlaceholder: "Anfrage eingeben...",
+        asiGreeting: "Bini: Bereit für Support.", asiReply: "Bini: Ticket wurde erstellt.",
+        sendBtn: "Senden", voteBtn: "Dafür", votedBtn: "Abgestimmt", closeBtn: "Schließen",
+        voteToast: "Stimme erfasst.", mineToast: "+10π gutgeschrieben!", sendToast: "An HK-ROBOT-01 gesendet", robotExec: "gestartet.",
+        robots: [["Einkauf KI","Auto-Order"],["Route","Bester Weg"],["Senioren","Gesundheit"],["Medikamente","Check"],["Reinigung","Hygiene"],["Klinik","Begleitung"],["Gespräch","Dialog"],["Notruf","Alarm"]],
+        agendas: [["Schneeräumung","Winterbudget"],["KI-Besuche","5x/Woche"],["EV-Ladung","Abstimmung"]]
+      }),
+      it: makePack({
+        mottoTag: "Motto HK-WEB3", mottoText: "«I robot assistono, i residenti decidono, il mining fa crescere il borgo.»",
+        appTitle: "HK-WEB3 Borgo Autonomo", appSubtitle: "Robot 2×4 · Governance · Mining",
+        robotSection: "🤖 Robot AI del Borgo (2×4 · 8 Tipi)", agendaSection: "📢 Assemblea & Voto",
+        sendAgendaBtn: "Invia esito al Robot", miningSection: "⚡ Mining Collettivo & Fondi",
+        poolLabel: "Pool Mining Comune", poolSub: "Accumulo giornaliero.", mineBtn: "Partecipa (+10π)",
+        robotCostLabel: "🤖 Manutenzione Robot (60%)", allowanceLabel: "👵 Fondo Residenti (40%)",
+        hubSection: "🎧 Supporto ASI · YouTube · TikTok", asiBtn: "🎧 Supporto ASI", ytBtn: "▶ YouTube", ttBtn: "♪ TikTok",
+        asiTitle: "🎧 Supporto ASI (A/S)", asiDesc: "Assistenza robot, voto e pool.", asiPlaceholder: "Scrivi qui...",
+        asiGreeting: "Bini: Pronto per l'assistenza.", asiReply: "Bini: Richiesta registrata.",
+        sendBtn: "Invia", voteBtn: "Favorevole", votedBtn: "Votato", closeBtn: "Chiudi",
+        voteToast: "Voto salvato.", mineToast: "+10π accreditati!", sendToast: "Inviato a HK-ROBOT-01", robotExec: "avviato.",
+        robots: [["Spesa AI","Ordine auto"],["Percorso","Strada"],["Anziani","Salute"],["Farmaci","Avviso"],["Pulizia","Igiene"],["Clinica","Accompagno"],["Compagnia","Chat"],["Emergenza","Allarme"]],
+        agendas: [["Sgombero neve","Budget inverno"],["Visite AI","5x/settimana"],["Ricarica EV","Voto"]]
+      }),
+      fr: makePack({
+        mottoTag: "Devise HK-WEB3", mottoText: "« Les robots veillent, les habitants décident, le minage élève le village. »",
+        appTitle: "HK-WEB3 Village Autonome", appSubtitle: "Robots 2×4 · Gouvernance · Minage",
+        robotSection: "🤖 Robots IA du Village (2×4 · 8 Types)", agendaSection: "📢 Assemblée & Vote",
+        sendAgendaBtn: "Envoyer au Robot", miningSection: "⚡ Minage Collectif & Fonds",
+        poolLabel: "Pool Minage Commun", poolSub: "Cumul quotidien.", mineBtn: "Miner (+10π)",
+        robotCostLabel: "🤖 Entretien Robots (60%)", allowanceLabel: "👵 Allocation Résidents (40%)",
+        hubSection: "🎧 Support ASI · YouTube · TikTok", asiBtn: "🎧 Support ASI", ytBtn: "▶ YouTube", ttBtn: "♪ TikTok",
+        asiTitle: "🎧 Support ASI (A/S)", asiDesc: "SAV robot, votes et minage.", asiPlaceholder: "Votre message...",
+        asiGreeting: "Bini: Prêt pour le support.", asiReply: "Bini: Ticket enregistré.",
+        sendBtn: "Envoyer", voteBtn: "Pour", votedBtn: "Voté", closeBtn: "Fermer",
+        voteToast: "Vote enregistré.", mineToast: "+10π crédités !", sendToast: "Envoyé à HK-ROBOT-01", robotExec: "lancé.",
+        robots: [["Courses IA","Auto"],["Itinéraire","Route"],["Seniors","Santé"],["Médicaments","Rappel"],["Nettoyage","Hygiène"],["Clinique","Trajet"],["Échange","Dialogue"],["Urgence","Alerte"]],
+        agendas: [["Déneigement","Budget hiver"],["Visites IA","5x/semaine"],["Bornes EV","Vote"]]
+      }),
+      "en-NG": makePack({
+        mottoTag: "HK-WEB3 Motto · Nigeria", mottoText: "“Robots care, residents decide, collective mining grows Nigeria villages.”",
+        appTitle: "HK-WEB3 Nigeria Village", appSubtitle: "2×4 Robots · Community DAO · π Pool",
+        robotSection: "🤖 Village Robot AI (2×4 · 8 Types)", agendaSection: "📢 Town Hall & Voting",
+        sendAgendaBtn: "Send Result to Robot", miningSection: "⚡ Group Mining & Treasury",
+        poolLabel: "Village Mining Pool", poolSub: "Daily rewards.", mineBtn: "Join Mining (+10π)",
+        robotCostLabel: "🤖 Robot Ops (60%)", allowanceLabel: "👵 Residents Fund (40%)",
+        hubSection: "🎧 ASI Support · YouTube · TikTok", asiBtn: "🎧 ASI Support", ytBtn: "▶ YouTube", ttBtn: "♪ TikTok",
+        asiTitle: "🎧 ASI Support (A/S)", asiDesc: "Robot A/S, votes & pool help.", asiPlaceholder: "Type message...",
+        asiGreeting: "Bini: Ready to assist.", asiReply: "Bini: Logged for ops.",
+        sendBtn: "Send", voteBtn: "Vote Yes", votedBtn: "Voted", closeBtn: "Close",
+        voteToast: "Vote recorded.", mineToast: "+10π added!", sendToast: "Sent to HK-ROBOT-01", robotExec: "started.",
+        robots: ROBOTS_EN, agendas: AGENDAS_EN
+      }),
+      "fr-CM": makePack({
+        mottoTag: "Devise HK-WEB3 · Cameroun", mottoText: "« Les robots veillent, les habitants décident, le minage élève le village. »",
+        appTitle: "HK-WEB3 Cameroun Village", appSubtitle: "Robots 2×4 · Gouvernance · Minage",
+        robotSection: "🤖 Robots IA (2×4 · 8 Types)", agendaSection: "📢 Conseil & Vote",
+        sendAgendaBtn: "Envoyer au Robot", miningSection: "⚡ Minage Collectif & Fonds",
+        poolLabel: "Pool Minage", poolSub: "Cumul quotidien.", mineBtn: "Miner (+10π)",
+        robotCostLabel: "🤖 Maintenance (60%)", allowanceLabel: "👵 Fonds Village (40%)",
+        hubSection: "🎧 Support ASI · YouTube · TikTok", asiBtn: "🎧 Support ASI", ytBtn: "▶ YouTube", ttBtn: "♪ TikTok",
+        asiTitle: "🎧 Support ASI (A/S)", asiDesc: "SAV robot et minage.", asiPlaceholder: "Message...",
+        asiGreeting: "Bini: Support actif.", asiReply: "Bini: Demande reçue.",
+        sendBtn: "Envoyer", voteBtn: "Pour", votedBtn: "Voté", closeBtn: "Fermer",
+        voteToast: "Vote enregistré.", mineToast: "+10π ajouté !", sendToast: "Envoyé", robotExec: "actif.",
+        robots: ROBOTS_EN, agendas: AGENDAS_EN
+      }),
+      "en-ZA": makePack({
+        mottoTag: "HK-WEB3 Motto · South Africa", mottoText: "“Robots care, residents decide, collective mining grows Mzansi villages.”",
+        appTitle: "HK-WEB3 Mzansi Village", appSubtitle: "2×4 Robots · Governance · π Pool",
+        robotSection: "🤖 Robot AI Services (2×4 · 8 Types)", agendaSection: "📢 Community Voting",
+        sendAgendaBtn: "Send to Robot", miningSection: "⚡ Collective Mining & Pool",
+        poolLabel: "Community Mining Pool", poolSub: "Daily accrual.", mineBtn: "Join Mining (+10π)",
+        robotCostLabel: "🤖 Robot Ops (60%)", allowanceLabel: "👵 Resident Stipend (40%)",
+        hubSection: "🎧 ASI Support · YouTube · TikTok", asiBtn: "🎧 ASI Support", ytBtn: "▶ YouTube", ttBtn: "♪ TikTok",
+        asiTitle: "🎧 ASI Support (A/S)", asiDesc: "Support & mining queries.", asiPlaceholder: "Enter query...",
+        asiGreeting: "Bini: Howzit, ready to help.", asiReply: "Bini: Ticket logged.",
+        sendBtn: "Send", voteBtn: "Vote Yes", votedBtn: "Voted", closeBtn: "Close",
+        voteToast: "Vote saved.", mineToast: "+10π credited!", sendToast: "Sent", robotExec: "running.",
+        robots: ROBOTS_EN, agendas: AGENDAS_EN
+      }),
+      hi: makePack({
+        mottoTag: "HK-WEB3 नारा", mottoText: "“रोबोट सेवा करें, निवासी तय करें, सामूहिक माइनिंग गाँव बढ़ाए।”",
+        appTitle: "HK-WEB3 ग्राम स्वराज", appSubtitle: "2×4 रोबोट · शासन · माइनिंग",
+        robotSection: "🤖 ग्राम रोबोट AI (2×4 · 8 प्रकार)", agendaSection: "📢 ग्राम सभा और मतदान",
+        sendAgendaBtn: "परिणाम रोबोट को भेजें", miningSection: "⚡ सामूहिक माइनिंग और कोष",
+        poolLabel: "साझा माइनिंग पूल", poolSub: "रोज़ाना जुड़ता है।", mineBtn: "माइनिंग करें (+10π)",
+        robotCostLabel: "🤖 रोबोट रखरखाव (60%)", allowanceLabel: "👵 निवासी भत्ता (40%)",
+        hubSection: "🎧 ASI सहायता · YouTube · TikTok", asiBtn: "🎧 ASI सहायता", ytBtn: "▶ YouTube", ttBtn: "♪ TikTok",
+        asiTitle: "🎧 ASI सहायता (A/S)", asiDesc: "रोबोट सेवा और मतदान सहायता।", asiPlaceholder: "संदेश लिखें...",
+        asiGreeting: "Bini: सहायता के लिए तैयार।", asiReply: "Bini: अनुरोध दर्ज हो गया।",
+        sendBtn: "भेजें", voteBtn: "हाँ", votedBtn: "मतदान पूर्ण", closeBtn: "बंद करें",
+        voteToast: "मत दर्ज हुआ।", mineToast: "+10π जुड़ा!", sendToast: "भेजा गया", robotExec: "शुरू हुआ।",
+        robots: [["किराना AI","ऑटो ऑर्डर"],["मार्ग","सही रास्ता"],["बुजुर्ग","स्वास्थ्य"],["दवा","रिमाइंडर"],["सफाई","स्वच्छता"],["अस्पताल","यात्रा"],["साथी","बातचीत"],["आपात","अलर्ट"]],
+        agendas: [["बर्फ़ हटाना","शीत बजट"],["AI भेंट","सप्ताह में 5 बार"],["EV चार्जिंग","मतदान"]]
+      }),
+      es: makePack({
+        mottoTag: "Lema HK-WEB3", mottoText: "“Robots cuidan, vecinos deciden, la minería colectiva hace crecer el pueblo.”",
+        appTitle: "HK-WEB3 Aldea Autónoma", appSubtitle: "Robots 2×4 · Gobernanza · Minería",
+        robotSection: "🤖 Robots IA del Pueblo (2×4 · 8 Tipos)", agendaSection: "📢 Asamblea y Votación",
+        sendAgendaBtn: "Enviar resultado al Robot", miningSection: "⚡ Minería Colectiva y Fondo",
+        poolLabel: "Fondo Común de Minería", poolSub: "Acumulación diaria.", mineBtn: "Minar (+10π)",
+        robotCostLabel: "🤖 Mantenimiento (60%)", allowanceLabel: "👵 Asignación Vecinal (40%)",
+        hubSection: "🎧 Soporte ASI · YouTube · TikTok", asiBtn: "🎧 Soporte ASI", ytBtn: "▶ YouTube", ttBtn: "♪ TikTok",
+        asiTitle: "🎧 Soporte ASI (A/S)", asiDesc: "Soporte técnico y votaciones.", asiPlaceholder: "Escribe tu consulta...",
+        asiGreeting: "Bini: Listo para ayudarte.", asiReply: "Bini: Ticket registrado.",
+        sendBtn: "Enviar", voteBtn: "A favor", votedBtn: "Votado", closeBtn: "Cerrar",
+        voteToast: "Voto registrado.", mineToast: "¡+10π acreditados!", sendToast: "Enviado a HK-ROBOT-01", robotExec: "iniciado.",
+        robots: [["Compra AI","Auto"],["Ruta","Camino"],["Mayores","Salud"],["Medicina","Aviso"],["Limpieza","Higiene"],["Clínica","Traslado"],["Charla","Diálogo"],["Emergencia","Alerta"]],
+        agendas: [["Nieve","Presupuesto"],["Visitas IA","5x/semana"],["Carga EV","Votación"]]
+      }),
+      "pt-BR": makePack({
+        mottoTag: "Lema HK-WEB3", mottoText: "“Robôs cuidam, moradores decidem, mineração coletiva fortalece a vila.”",
+        appTitle: "HK-WEB3 Vila Brasil", appSubtitle: "Robôs 2×4 · Governança · Mineração",
+        robotSection: "🤖 Robôs IA da Vila (2×4 · 8 Tipos)", agendaSection: "📢 Assembleia e Votação",
+        sendAgendaBtn: "Enviar ao Robô", miningSection: "⚡ Mineração Coletiva e Fundo",
+        poolLabel: "Pool de Mineração", poolSub: "Acumulado diário.", mineBtn: "Minerar (+10π)",
+        robotCostLabel: "🤖 Manutenção (60%)", allowanceLabel: "👵 Auxílio Moradores (40%)",
+        hubSection: "🎧 Suporte ASI · YouTube · TikTok", asiBtn: "🎧 Suporte ASI", ytBtn: "▶ YouTube", ttBtn: "♪ TikTok",
+        asiTitle: "🎧 Suporte ASI (A/S)", asiDesc: "Suporte de robôs e votos.", asiPlaceholder: "Digite sua dúvida...",
+        asiGreeting: "Bini: Pronto para ajudar.", asiReply: "Bini: Chamado aberto.",
+        sendBtn: "Enviar", voteBtn: "Sim", votedBtn: "Votado", closeBtn: "Fechar",
+        voteToast: "Voto computado.", mineToast: "+10π creditados!", sendToast: "Enviado ao HK-ROBOT-01", robotExec: "iniciado.",
+        robots: [["Compras IA","Auto"],["Rota","Caminho"],["Idosos","Saúde"],["Remédio","Alerta"],["Limpeza","Higiene"],["Clínica","Levar"],["Conversa","Papo"],["Emergência","Alerta"]],
+        agendas: [["Neve","Orçamento"],["Visitas IA","5x/semana"],["Recarga EV","Votação"]]
+      }),
+      uk: makePack({
+        mottoTag: "Гасло HK-WEB3", mottoText: "«Роботи дбають, жителі вирішують, майнінг розвиває село.»",
+        appTitle: "HK-WEB3 Сільська Автономія", appSubtitle: "Роботи 2×4 · Врядування · Майнінг",
+        robotSection: "🤖 ШІ-роботи села (2×4 · 8 видів)", agendaSection: "📢 Збори та голосування",
+        sendAgendaBtn: "Надіслати роботу", miningSection: "⚡ Спільний майнінг і фонд",
+        poolLabel: "Пул майнінгу", poolSub: "Нараховується щодня.", mineBtn: "Майнити (+10π)",
+        robotCostLabel: "🤖 Сервіс роботів (60%)", allowanceLabel: "👵 Виплати жителям (40%)",
+        hubSection: "🎧 Підтримка ASI · YouTube · TikTok", asiBtn: "🎧 Підтримка ASI", ytBtn: "▶ YouTube", ttBtn: "♪ TikTok",
+        asiTitle: "🎧 Підтримка ASI (A/S)", asiDesc: "Запити щодо сервісу та пулу.", asiPlaceholder: "Введіть запит...",
+        asiGreeting: "Bini: Готовий допомогти.", asiReply: "Bini: Заявку прийнято.",
+        sendBtn: "Надіслати", voteBtn: "За", votedBtn: "Проголосовано", closeBtn: "Закрити",
+        voteToast: "Голос зараховано.", mineToast: "+10π нараховано!", sendToast: "Надіслано", robotExec: "запущено.",
+        robots: [["Продукти ШІ","Авто"],["Маршрут","Шлях"],["Літні","Здоров'я"],["Ліки","Нагадування"],["Прибирання","Чистота"],["Клініка","Поїздка"],["Розмова","Чат"],["Тривога","Сигнал"]],
+        agendas: [["Сніг","Бюджет"],["Візити ШІ","5 разів/тиждень"],["Зарядки EV","Голосування"]]
+      }),
+      "ur-PK": makePack({
+        mottoTag: "HK-WEB3 نعرہ", mottoText: "“روبوٹ دیکھ بھال کریں، رہائشی فیصلہ کریں، اجتماعی مائننگ گاؤں بڑھائے۔”",
+        appTitle: "HK-WEB3 گاؤں خود مختاری", appSubtitle: "2×4 روبوٹ · گورننس · مائننگ",
+        robotSection: "🤖 گاؤں روبوٹ AI (2×4 · 8 اقسام)", agendaSection: "📢 اجلاس اور ووٹنگ",
+        sendAgendaBtn: "نتیجہ روبوٹ کو بھیجیں", miningSection: "⚡ اجتماعی مائننگ اور فنڈ",
+        poolLabel: "مشترکہ مائننگ پول", poolSub: "روزانہ اضافہ۔", mineBtn: "مائننگ کریں (+10π)",
+        robotCostLabel: "🤖 روبوٹ دیکھ بھال (60%)", allowanceLabel: "👵 رہائشی وظیفہ (40%)",
+        hubSection: "🎧 ASI سپورٹ · یوٹیوب · ٹک ٹاک", asiBtn: "🎧 ASI سپورٹ", ytBtn: "▶ یوٹیوب", ttBtn: "♪ ٹک ٹاک",
+        asiTitle: "🎧 ASI سپورٹ (A/S)", asiDesc: "مرمت اور ووٹنگ مدد۔", asiPlaceholder: "سوال لکھیں...",
+        asiGreeting: "Bini: مدد کے لیے تیار۔", asiReply: "Bini: درخواست درج ہو گئی۔",
+        sendBtn: "بھیجیں", voteBtn: "ہاں", votedBtn: "ووٹ دیا", closeBtn: "بند کریں",
+        voteToast: "ووٹ محفوظ ہوا۔", mineToast: "+10π شامل!", sendToast: "بھیج دیا گیا", robotExec: "شروع ہوا۔",
+        robots: ROBOTS_EN, agendas: AGENDAS_EN
+      }),
+      bn: makePack({
+        mottoTag: "HK-WEB3 স্লোগান", mottoText: "“রোবট সেবা দেয়, বাসিন্দারা সিদ্ধান্ত নেয়, যৌথ মাইনিং গ্রাম গড়ে।”",
+        appTitle: "HK-WEB3 গ্রাম স্বায়ত্তশাসন", appSubtitle: "2×4 রোবট · শাসন · মাইনিং",
+        robotSection: "🤖 গ্রাম রোবট AI (2×4 · 8 ধরন)", agendaSection: "📢 সভা ও ভোট",
+        sendAgendaBtn: "ফলাফল রোবটে পাঠান", miningSection: "⚡ যৌথ মাইনিং ও তহবিল",
+        poolLabel: "যৌথ মাইনিং পুল", poolSub: "প্রতিদিন জমা হয়।", mineBtn: "মাইনিং করুন (+10π)",
+        robotCostLabel: "🤖 রোবট রক্ষণাবেক্ষণ (60%)", allowanceLabel: "👵 বাসিন্দা ভাতা (40%)",
+        hubSection: "🎧 ASI সাপোর্ট · YouTube · TikTok", asiBtn: "🎧 ASI সাপোর্ট", ytBtn: "▶ YouTube", ttBtn: "♪ TikTok",
+        asiTitle: "🎧 ASI সাপোর্ট (A/S)", asiDesc: "মেরামত ও ভোট সহায়তা।", asiPlaceholder: "প্রশ্ন লিখুন...",
+        asiGreeting: "Bini: সহায়তায় প্রস্তুত।", asiReply: "Bini: অনুরোধ নথিভুক্ত হয়েছে।",
+        sendBtn: "পাঠান", voteBtn: "হ্যাঁ", votedBtn: "ভোট দেওয়া হয়েছে", closeBtn: "বন্ধ করুন",
+        voteToast: "ভোট গৃহীত।", mineToast: "+10π যুক্ত হয়েছে!", sendToast: "পাঠানো হয়েছে", robotExec: "চালু হয়েছে।",
+        robots: ROBOTS_EN, agendas: AGENDAS_EN
+      }),
+      "bn-BD": makePack({
+        mottoTag: "HK-WEB3 স্লোগান · বাংলাদেশ", mottoText: "“রোবট সেবা দেয়, বাসিন্দারা সিদ্ধান্ত নেয়, যৌথ মাইনিং গ্রাম গড়ে।”",
+        appTitle: "HK-WEB3 বাংলাদেশ গ্রাম", appSubtitle: "2×4 রোবট · শাসন · মাইনিং",
+        robotSection: "🤖 গ্রাম রোবট AI (2×4 · 8 ধরন)", agendaSection: "📢 সভা ও ভোট",
+        sendAgendaBtn: "রোবটে পাঠান", miningSection: "⚡ যৌথ মাইনিং ও তহবিল",
+        poolLabel: "যৌথ মাইনিং পুল", poolSub: "প্রতিদিন জমা হয়।", mineBtn: "মাইনিং করুন (+10π)",
+        robotCostLabel: "🤖 রোবট রক্ষণাবেক্ষণ (60%)", allowanceLabel: "👵 বাসিন্দা ভাতা (40%)",
+        hubSection: "🎧 ASI সাপোর্ট · YouTube · TikTok", asiBtn: "🎧 ASI সাপোর্ট", ytBtn: "▶ YouTube", ttBtn: "♪ TikTok",
+        asiTitle: "🎧 ASI সাপোর্ট (A/S)", asiDesc: "সাপোর্ট ও ভোট তথ্য।", asiPlaceholder: "লিখুন...",
+        asiGreeting: "Bini: প্রস্তুত।", asiReply: "Bini: জমা হয়েছে।",
+        sendBtn: "পাঠান", voteBtn: "হ্যাঁ", votedBtn: "ভোট সম্পন্ন", closeBtn: "বন্ধ করুন",
+        voteToast: "ভোট সম্পন্ন।", mineToast: "+10π যুক্ত!", sendToast: "পাঠানো হয়েছে", robotExec: "চালু।",
+        robots: ROBOTS_EN, agendas: AGENDAS_EN
+      }),
+      uz: makePack({
+        mottoTag: "HK-WEB3 shiori", mottoText: "“Robotlar gʻamxoʻrlik qiladi, aholi qaror qiladi, mayning qishloqni oʻstiradi.”",
+        appTitle: "HK-WEB3 Qishloq Avtonomiyasi", appSubtitle: "2×4 Robot · Boshqaruv · Mayning",
+        robotSection: "🤖 Qishloq Robot AI (2×4 · 8 tur)", agendaSection: "📢 Yigʻilish va ovoz berish",
+        sendAgendaBtn: "Robotga yuborish", miningSection: "⚡ Jamoaviy mayning va fond",
+        poolLabel: "Umumiy mayning puli", poolSub: "Har kuni qoʻshiladi.", mineBtn: "Mayning (+10π)",
+        robotCostLabel: "🤖 Robot xizmati (60%)", allowanceLabel: "👵 Aholi mablagʻi (40%)",
+        hubSection: "🎧 ASI yordam · YouTube · TikTok", asiBtn: "🎧 ASI yordam", ytBtn: "▶ YouTube", ttBtn: "♪ TikTok",
+        asiTitle: "🎧 ASI yordam (A/S)", asiDesc: "Servis va ovoz yordami.", asiPlaceholder: "Savol yozing...",
+        asiGreeting: "Bini: Yordamga tayyor.", asiReply: "Bini: Murojaat qabul qilindi.",
+        sendBtn: "Yuborish", voteBtn: "Ha", votedBtn: "Ovoz berildi", closeBtn: "Yopish",
+        voteToast: "Ovoz qabul qilindi.", mineToast: "+10π qoʻshildi!", sendToast: "Yuborildi", robotExec: "ishga tushdi.",
+        robots: ROBOTS_EN, agendas: AGENDAS_EN
+      }),
+      fil: makePack({
+        mottoTag: "HK-WEB3 Motto", mottoText: "“Nag-aalaga ang robot, nagpapasya ang residente, pinapalago ng mining ang nayon.”",
+        appTitle: "HK-WEB3 Nagsasariling Nayon", appSubtitle: "2×4 Robot · Pamamahala · Mining",
+        robotSection: "🤖 Robot AI ng Nayon (2×4 · 8 Uri)", agendaSection: "📢 Pulong at Botohan",
+        sendAgendaBtn: "Ipadala sa Robot", miningSection: "⚡ Sama-samang Mining at Pondo",
+        poolLabel: "Pool ng Mining", poolSub: "Araw-araw na dagdag.", mineBtn: "Sumali sa Mining (+10π)",
+        robotCostLabel: "🤖 Maint. ng Robot (60%)", allowanceLabel: "👵 Pondo ng Residente (40%)",
+        hubSection: "🎧 ASI Suporta · YouTube · TikTok", asiBtn: "🎧 ASI Suporta", ytBtn: "▶ YouTube", ttBtn: "♪ TikTok",
+        asiTitle: "🎧 ASI Suporta (A/S)", asiDesc: "Tanong sa robot at boto.", asiPlaceholder: "Magtanong...",
+        asiGreeting: "Bini: Handang tumulong.", asiReply: "Bini: Naitala na.",
+        sendBtn: "Ipadala", voteBtn: "Oo", votedBtn: "Nakaboto", closeBtn: "Isara",
+        voteToast: "Naitala ang boto.", mineToast: "+10π naidagdag!", sendToast: "Naipadala na", robotExec: "gumagana.",
+        robots: ROBOTS_EN, agendas: AGENDAS_EN
+      })
     };
-
-    function getDict() {
-      const base = state.lang === "ko" ? BASE_DICT.ko : BASE_DICT.en;
-      const ov = OVERRIDES[state.lang] || {};
-      return {
-        ...base,
-        ...ov,
-        robots: ov.robots || base.robots,
-        agendas: ov.agendas || base.agendas
-      };
-    }
 
     const defaultState = {
       lang: "ko",
@@ -650,10 +840,12 @@
       showToast._t = setTimeout(() => el.classList.remove("show"), 2300);
     }
 
-    function openModal(title, body) {
-      document.getElementById("modalTitle").textContent = title;
-      document.getElementById("modalBody").textContent = body;
-      document.getElementById("infoModal").classList.add("open");
+    function getMeta() {
+      return LANGS_25.find(([c]) => c === state.lang) || LANGS_25[0];
+    }
+
+    function getDict() {
+      return FULL_25_DICT[state.lang] || FULL_25_DICT.ko;
     }
 
     function renderAsiLog(dict) {
@@ -666,10 +858,6 @@
     function openAsiModal() {
       renderAsiLog(getDict());
       document.getElementById("asiModal").classList.add("open");
-    }
-
-    function getMeta() {
-      return LANGS_25.find(([c]) => c === state.lang) || LANGS_25[0];
     }
 
     function renderRobots(dict) {
@@ -765,32 +953,10 @@
       const text = input.value.trim();
       if (!text) return;
       const dict = getDict();
-      state.asiMessages.push(`형님: ${text}`, dict.asiReply);
+      state.asiMessages.push(text, dict.asiReply);
       input.value = "";
       save();
       renderAsiLog(dict);
-    };
-
-    document.getElementById("btnCopyWallet").onclick = async () => {
-      try { await navigator.clipboard.writeText(POOL_WALLET); } catch (_) {}
-      showToast(getDict().copyToast);
-    };
-    document.getElementById("btnSeniorBank").onclick = () => {
-      const d = getDict();
-      openModal(d.menuSeniorBank, d.seniorBankBody);
-    };
-    document.getElementById("btnWhitepaper").onclick = () => {
-      const d = getDict();
-      openModal(d.menuWhitepaper, d.whitepaperBody);
-    };
-    document.getElementById("btnResetVotes").onclick = () => {
-      state.agendas.forEach((a) => { a.voted = false; });
-      save();
-      renderAgendas(getDict());
-      showToast(getDict().resetToast);
-    };
-    document.getElementById("closeModalBtn").onclick = () => {
-      document.getElementById("infoModal").classList.remove("open");
     };
 
     document.getElementById("mineBtn").onclick = () => {
@@ -804,7 +970,7 @@
     };
 
     document.getElementById("sendAgendaBtn").onclick = () => {
-      showToast(`${getDict().sendToast} (${POOL_WALLET.slice(0, 8)}...)`);
+      showToast(getDict().sendToast);
     };
 
     try { if (window.Pi) Pi.init({ version: "2.0", sandbox: false }); } catch (_) {}
@@ -812,3 +978,4 @@
   </script>
 </body>
 </html>
+
