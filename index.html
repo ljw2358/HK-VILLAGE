@@ -1,1437 +1,871 @@
 <!DOCTYPE html>
-<html lang="ko" dir="ltr">
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>HK-WEB3 | 마을 로봇 · 거버넌스 · 공동 채굴</title>
+  <title>HKWB - Web3 디지털 뱅크</title>
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
     :root {
-      --bg: #070a12;
-      --card: #11192d;
+      --bg-dark: #090b12;
+      --bg-card: #131724;
+      --bg-card-hover: #1b2133;
       --gold: #f5c542;
-      --cyan: #38bdf8;
-      --green: #34d399;
-      --purple: #a78bfa;
-      --text: #f8fafc;
-      --muted: #94a3b8;
+      --gold-grad: linear-gradient(135deg, #f5c542 0%, #d49b1a 100%);
+      --cyan: #22d3ee;
+      --purple: #8b5cf6;
+      --green: #10b981;
+      --text-main: #f8fafc;
+      --text-sub: #94a3b8;
+      --border: rgba(245, 197, 66, 0.25);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-    @keyframes colorShift {
-      0% { border-color: rgba(245, 197, 66, 0.55); box-shadow: 0 0 22px rgba(245, 197, 66, 0.18); }
-      33% { border-color: rgba(56, 189, 248, 0.55); box-shadow: 0 0 22px rgba(56, 189, 248, 0.20); }
-      66% { border-color: rgba(167, 139, 250, 0.55); box-shadow: 0 0 22px rgba(167, 139, 250, 0.20); }
-      100% { border-color: rgba(245, 197, 66, 0.55); box-shadow: 0 0 22px rgba(245, 197, 66, 0.18); }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     }
 
     body {
-      background: radial-gradient(circle at 50% 0%, #131d36 0%, var(--bg) 68%);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      padding: 12px 12px 48px;
-      line-height: 1.55;
-      overflow-x: hidden;
+      background: radial-gradient(circle at top, #191d32 0%, #090b12 60%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 12px;
+      line-height: 1.5;
     }
 
-    .container { max-width: 820px; margin: 0 auto; width: 100%; }
-
-    .card {
-      background: var(--card);
-      border: 1px solid rgba(245, 197, 66, 0.35);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 12px;
-      animation: colorShift 15s infinite ease-in-out;
-      overflow: hidden;
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
     }
 
-    header.card {
-      position: sticky;
-      top: 8px;
-      z-index: 40;
-      backdrop-filter: blur(12px);
-      padding: 12px 14px;
-    }
-    .header-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      min-width: 0;
-    }
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-      flex: 1;
-    }
-    .hamburger-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      border: 1px solid rgba(245, 197, 66, 0.55);
-      background: #070a12;
-      color: var(--gold);
-      font-size: 20px;
-      font-weight: 900;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    header h1 {
-      font-size: 16.5px;
-      color: var(--gold);
-      line-height: 1.25;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .lang-select {
-      background: #070a12;
-      color: #ffe48f;
-      border: 1px solid rgba(245, 197, 66, 0.55);
-      border-radius: 12px;
-      padding: 8px 8px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      outline: none;
-      flex-shrink: 0;
-      max-width: 156px;
-    }
-
-    .motto-bar {
-      background: linear-gradient(90deg, rgba(245, 197, 66, 0.14), rgba(56, 189, 248, 0.14), rgba(167, 139, 250, 0.14));
-      border: 1px solid rgba(245, 197, 66, 0.42);
-      border-radius: 14px;
-      padding: 11px 14px;
-      margin-bottom: 12px;
-      text-align: center;
-      font-size: 13px;
-      font-weight: 800;
-      color: #ffe89e;
-      overflow-wrap: anywhere;
-      word-break: keep-all;
-    }
-
-    h2 { font-size: 16px; color: var(--gold); margin-bottom: 10px; overflow-wrap: anywhere; }
-
-    .table-wrap { width: 100%; overflow-x: auto; border-radius: 12px; }
-    .info-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12.5px;
-      table-layout: fixed;
-    }
-    .info-table th {
-      text-align: left;
-      color: var(--muted);
-      padding: 8px 10px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
-      width: 32%;
-      overflow-wrap: anywhere;
-    }
-    .info-table td {
-      color: var(--text);
-      padding: 8px 10px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-      font-weight: 700;
-      overflow-wrap: anywhere;
-      word-break: keep-all;
-    }
-    html[dir="rtl"] .info-table th,
-    html[dir="rtl"] .info-table td { text-align: right; }
-
-    .robot-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-    }
-    .robot-card {
-      background: rgba(7, 10, 18, 0.72);
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      border-radius: 14px;
-      padding: 12px 8px;
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.18s ease;
-      animation: colorShift 5s infinite ease-in-out;
-      min-width: 0;
-    }
-    .robot-card:active { transform: scale(0.97); }
-    .robot-icon { font-size: 22px; margin-bottom: 4px; }
-    .robot-name { font-size: 12.5px; font-weight: 800; margin-bottom: 2px; overflow-wrap: anywhere; }
-    .robot-desc { font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }
-
-    .agenda-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
-    .agenda-item {
-      background: rgba(7, 10, 18, 0.68);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 12px;
-      padding: 12px 14px;
+    /* 헤더 - 삼선 햄버거 완전 삭제 */
+    header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      padding: 14px 16px;
+      background: rgba(19, 23, 36, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 14px;
+      gap: 8px;
       flex-wrap: wrap;
     }
-    .agenda-text { flex: 1 1 200px; min-width: 0; }
-    .agenda-title { font-size: 13.5px; font-weight: 800; margin-bottom: 2px; overflow-wrap: anywhere; }
-    .agenda-desc { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
 
-    button, a.hub-btn {
-      padding: 10px 13px;
-      border-radius: 12px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--gold-grad);
+      color: #090b12;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      box-shadow: 0 0 14px rgba(245, 197, 66, 0.4);
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    select.lang-select {
+      background: #0d101a;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      outline: none;
+      max-width: 145px;
+    }
+
+    .btn-gold {
+      background: var(--gold-grad);
+      color: #090b12;
       border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
-      flex-shrink: 0;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      font-size: 12px;
-      white-space: nowrap;
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
-    .btn-gold { background: var(--gold); color: #070a12; }
-    .btn-cyan { background: var(--cyan); color: #070a12; }
-    .btn-ghost { background: rgba(255, 255, 255, 0.08); color: var(--text); border: 1px solid rgba(255, 255, 255, 0.18); }
 
-    .mining-pool {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(245, 197, 66, 0.12));
-      border: 1px solid var(--cyan);
-      border-radius: 16px;
-      padding: 16px;
-      text-align: center;
-      margin-bottom: 12px;
+    .btn-gold:active {
+      transform: scale(0.97);
     }
-    .pool-value { font-size: 28px; font-weight: 900; color: var(--gold); margin: 4px 0; }
-    .pool-sub { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
 
-    .fund-usage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .usage-item {
-      background: rgba(7, 10, 18, 0.62);
-      border: 1px solid rgba(245, 197, 66, 0.2);
-      border-radius: 12px;
-      padding: 13px;
+    /* 3개 핵심 지표 카드 (로봇 운영 정비 60%, 공동 활용률 40%, 기본 이자 2초 갱신) */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
     }
-    .usage-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; overflow-wrap: anywhere; }
-    .usage-amt { font-size: 17px; font-weight: 900; color: var(--green); }
 
-    .hub-row { display: flex; gap: 8px; width: 100%; }
-    .hub-btn {
-      flex: 1 1 0;
-      min-width: 0;
-      padding: 11px 8px;
-      background: rgba(7, 10, 18, 0.82);
-      border: 1px solid rgba(245, 197, 66, 0.42);
-      color: var(--text);
+    @media (max-width: 560px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      position: relative;
       overflow: hidden;
-      text-overflow: ellipsis;
     }
-    .hub-btn.asi { border-color: rgba(52, 211, 153, 0.68); color: #a7f3d0; }
-    .hub-btn.yt { border-color: rgba(248, 113, 113, 0.68); color: #fecaca; }
-    .hub-btn.tt { border-color: rgba(56, 189, 248, 0.68); color: #bae6fd; }
 
-    footer.card {
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-      padding: 15px;
-    }
-    .footer-line { margin-bottom: 4px; overflow-wrap: anywhere; }
-    .footer-wallet { color: #cbd5e1; word-break: break-all; font-size: 11px; }
-
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.78);
-      display: none;
-      z-index: 80;
-    }
-    .drawer-backdrop.open { display: block; }
-    .drawer {
-      position: fixed;
+    .metric-card::before {
+      content: "";
+      position: absolute;
       top: 0;
       left: 0;
-      bottom: 0;
-      width: min(330px, 86vw);
-      background: #0d1426;
-      border-right: 1px solid rgba(245, 197, 66, 0.45);
-      padding: 20px 16px;
-      overflow-y: auto;
-      z-index: 85;
-      transform: translateX(-100%);
-      transition: transform 0.22s ease;
-    }
-    html[dir="rtl"] .drawer { left: auto; right: 0; border-right: none; border-left: 1px solid rgba(245, 197, 66, 0.45); transform: translateX(100%); }
-    .drawer.open { transform: translateX(0); }
-    .drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 8px; }
-    .drawer-title { font-size: 15.5px; font-weight: 900; color: var(--gold); overflow-wrap: anywhere; }
-    .drawer-list { display: flex; flex-direction: column; gap: 8px; }
-    .drawer-item {
       width: 100%;
-      text-align: left;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      overflow-wrap: anywhere;
-    }
-    html[dir="rtl"] .drawer-item { text-align: right; }
-    .drawer-box {
-      margin-top: 14px;
-      padding: 12px;
-      border-radius: 12px;
-      background: rgba(7, 10, 18, 0.78);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.55;
-      word-break: break-all;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--cyan));
     }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.86);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 95;
+    .metric-label {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+      font-weight: 600;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal {
+
+    .metric-value {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: -0.5px;
+    }
+
+    .metric-sub {
+      font-size: 11px;
+      color: var(--green);
+      margin-top: 4px;
+    }
+
+    /* 자산 및 지갑 패널 */
+    .wallet-panel {
+      background: linear-gradient(135deg, #161c2e 0%, #101423 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .wallet-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .wallet-addr {
+      font-size: 11px;
+      color: var(--cyan);
+      word-break: break-all;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin-top: 8px;
+      border: 1px solid rgba(34, 211, 238, 0.25);
+    }
+
+    /* 아코디언 공통 (양파까듯이) */
+    .accordion-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .accordion-header {
       width: 100%;
-      max-width: 420px;
-      background: #11192d;
-      border: 1px solid rgba(245, 197, 66, 0.5);
-      border-radius: 20px;
-      padding: 20px;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .accordion-header:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .acc-icon {
+      color: var(--gold);
+      font-size: 18px;
+      font-weight: 900;
+      min-width: 22px;
       text-align: center;
     }
-    .modal h3 { color: var(--gold); font-size: 17px; margin-bottom: 8px; overflow-wrap: anywhere; }
-    .modal p { color: var(--muted); font-size: 13px; margin-bottom: 12px; overflow-wrap: anywhere; }
-    .asi-log {
-      background: #070a12;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 12.5px;
-      color: #e2e8f0;
-      text-align: left;
-      margin-bottom: 10px;
-      max-height: 160px;
-      overflow-y: auto;
-      white-space: pre-line;
-      overflow-wrap: anywhere;
-    }
-    html[dir="rtl"] .asi-log { text-align: right; }
-    .asi-row { display: flex; gap: 8px; margin-bottom: 10px; }
-    .asi-input {
-      flex: 1;
-      min-width: 0;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(245, 197, 66, 0.45);
-      background: #070a12;
-      color: var(--text);
+
+    .accordion-body {
+      display: none;
+      padding: 0 16px 16px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
       font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .accordion-item.open .accordion-body {
+      display: block;
+    }
+
+    /* QR 코드 & 패턴 잠금 나란히 한 줄 배치 */
+    .dual-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .qr-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding-top: 12px;
+    }
+
+    .qr-mock {
+      width: 110px;
+      height: 110px;
+      background: #fff;
+      border-radius: 10px;
+      padding: 8px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 3px;
+    }
+
+    .qr-cell {
+      background: #090b12;
+      border-radius: 2px;
+    }
+
+    .qr-cell.empty {
+      background: transparent;
+    }
+
+    /* 선 그리기 패턴 잠금 */
+    .pattern-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 12px;
+      gap: 8px;
+    }
+
+    #patternCanvas {
+      background: #090b12;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    /* 10대 분산 연동망 5x2 그리드 */
+    .node-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      padding-top: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .node-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .node-card {
+      background: #0c101a;
+      border: 1px solid rgba(245, 197, 66, 0.2);
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .node-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      margin-right: 4px;
+    }
+
+    /* 이율 테이블 */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+
+    th, td {
+      padding: 9px 6px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    th {
+      color: var(--gold);
+      background: rgba(245, 197, 66, 0.08);
+    }
+
+    /* 삐니 ASI 고객센터 */
+    .chat-box {
+      padding-top: 12px;
+    }
+
+    .chat-log {
+      background: #090b12;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      height: 110px;
+      overflow-y: auto;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .chat-input {
+      flex: 1;
+      background: #090b12;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: var(--text-main);
+      font-size: 12px;
       outline: none;
     }
 
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0f172a;
-      color: #ffe48f;
-      border: 1px solid var(--gold);
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 800;
-      display: none;
-      z-index: 100;
-      max-width: 92vw;
+    /* 하단 푸터 */
+    footer {
       text-align: center;
+      padding: 18px 10px;
+      font-size: 12px;
+      color: var(--text-sub);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: 16px;
     }
-    .toast.show { display: block; }
 
-    @media (max-width: 640px) {
-      .robot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .fund-usage { grid-template-columns: 1fr; }
-      .lang-select { max-width: 126px; font-size: 11.5px; }
-      .motto-bar { font-size: 12px; }
-      .info-table { font-size: 12px; }
-      .info-table th { width: 35%; }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <header class="card">
-      <div class="header-top">
-        <div class="header-left">
-          <button class="hamburger-btn" id="hamburgerBtn" aria-label="Menu">☰</button>
-          <h1 data-i18n="appTitle">HK-WEB3</h1>
+    <!-- 헤더 (삼선 햄버거 완전 제거됨) -->
+    <header>
+      <div class="brand">
+        <div class="logo-badge">HKWB</div>
+        <div>
+          <div class="brand-title" data-i18n="title">HKWB Web3 디지털 뱅크</div>
+          <div class="brand-sub" data-i18n="subtitle">Pi Network 분산 금융 허브 · hkwb.world</div>
         </div>
-        <select class="lang-select" id="langSelect" aria-label="Language"></select>
+      </div>
+      <div class="header-controls">
+        <select id="langSelect" class="lang-select" aria-label="Language"></select>
+        <button id="piAuthBtn" class="btn-gold" data-i18n="connectPi">Pi 지갑 연결</button>
       </div>
     </header>
 
-    <div class="motto-bar" data-i18n="motto">함께 나누는 디지털 마을, 주민이 주인 되는 HK-WEB3</div>
+    <!-- 3개 분리 지표 카드 -->
+    <section class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label" data-i18n="robotOpLabel">로봇 운영 정비</div>
+        <div class="metric-value">60%</div>
+        <div class="metric-sub" data-i18n="robotOpSub">정상 가동 · 자동 유지보수</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label" data-i18n="jointUseLabel">공동 활용률</div>
+        <div class="metric-value">40%</div>
+        <div class="metric-sub" data-i18n="jointUseSub">생태계 리소스 공유 중</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label" data-i18n="baseInterestLabel">기본 이자 (2초 자동 갱신)</div>
+        <div class="metric-value" id="liveInterestValue">1.000000 π</div>
+        <div class="metric-sub" id="liveInterestMeta" data-i18n="baseInterestSub">2초마다 실시간 누적 중</div>
+      </div>
+    </section>
 
-    <div class="card">
-      <h2 data-i18n="tableTitle">📊 플랫폼 핵심 요약 정보</h2>
-      <div class="table-wrap">
-        <table class="info-table">
-          <tr>
-            <th data-i18n="colItem">구분</th>
-            <th data-i18n="colDesc">상세 정보</th>
-          </tr>
-          <tr>
-            <td data-i18n="rowProject">브랜드</td>
-            <td data-i18n="valProject">HK-WEB3 마을 자치 DAO</td>
-          </tr>
-          <tr>
-            <td data-i18n="rowRole">기능</td>
-            <td data-i18n="valRole">로봇 서비스 · 거버넌스 투표 · 채굴 순환</td>
-          </tr>
-          <tr>
-            <td data-i18n="rowLang">지원 언어</td>
-            <td data-i18n="valLang">25개국어 (뼈속까지 자동 번역)</td>
-          </tr>
-          <tr>
-            <td data-i18n="rowSupport">고객 지원</td>
-            <td data-i18n="valSupport">ASI 삐니 · 유튜브 · 틱톡</td>
-          </tr>
+    <!-- 유동성풀 지갑 & Pi 결제 -->
+    <section class="wallet-panel">
+      <div class="wallet-row">
+        <div>
+          <div style="font-size:13px; color:var(--text-sub);" data-i18n="lpWalletTitle">유동성풀 지갑 (Liquidity Pool)</div>
+          <div style="font-size:16px; font-weight:800; color:var(--gold); margin-top:2px;" id="userStatus">미연결 (게스트 모드)</div>
+        </div>
+        <button id="piPayBtn" class="btn-gold" data-i18n="piPayBtn">1 π 예치 결제 테스트</button>
+      </div>
+      <div class="wallet-addr">GDDXKZGAX77BE4J3DELSOXNEPR6NUBCVRJSSYY5I2Q4SJXZ5TNUUPJQC</div>
+    </section>
+
+    <!-- QR 코드 & 패턴 잠금 한 줄 나란히 아코디언 -->
+    <div class="dual-row">
+      <div class="accordion-item" id="acc-qr">
+        <button class="accordion-header" onclick="toggleAcc('acc-qr')">
+          <span data-i18n="qrTitle">QR 코드</span>
+          <span class="acc-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <div class="qr-box">
+            <div class="qr-mock" id="qrMock"></div>
+            <div style="font-size:11px; color:var(--gold); text-align:center;" data-i18n="qrDesc">스캔하여 지갑 연결</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item" id="acc-pattern">
+        <button class="accordion-header" onclick="toggleAcc('acc-pattern')">
+          <span data-i18n="patternTitle">패턴 잠금</span>
+          <span class="acc-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <div class="pattern-wrap">
+            <canvas id="patternCanvas" width="135" height="135"></canvas>
+            <div style="font-size:11px; color:var(--cyan);" id="patternStatus">패턴을 그려 등록하세요 (2회)</div>
+            <button class="btn-gold" style="padding:4px 10px; font-size:11px;" onclick="resetPattern()">초기화</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10대 분산 연동망 -->
+    <div class="accordion-item open" id="acc-nodes">
+      <button class="accordion-header" onclick="toggleAcc('acc-nodes')">
+        <span data-i18n="nodesTitle">10대 분산 연동망 (5×2)</span>
+        <span class="acc-icon">-</span>
+      </button>
+      <div class="accordion-body">
+        <div class="node-grid">
+          <div class="node-card"><span class="node-dot"></span>NODE 01 · 서울</div>
+          <div class="node-card"><span class="node-dot"></span>NODE 02 · 울산</div>
+          <div class="node-card"><span class="node-dot"></span>NODE 03 · 도쿄</div>
+          <div class="node-card"><span class="node-dot"></span>NODE 04 · 싱가포르</div>
+          <div class="node-card"><span class="node-dot"></span>NODE 05 · 홍콩</div>
+          <div class="node-card"><span class="node-dot"></span>NODE 06 · 런던</div>
+          <div class="node-card"><span class="node-dot"></span>NODE 07 · 프랑크푸르트</div>
+          <div class="node-card"><span class="node-dot"></span>NODE 08 · 뉴욕</div>
+          <div class="node-card"><span class="node-dot"></span>NODE 09 · 실리콘밸리</div>
+          <div class="node-card"><span class="node-dot"></span>NODE 10 · 두바이</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 기간별 예치 이율 -->
+    <div class="accordion-item" id="acc-rates">
+      <button class="accordion-header" onclick="toggleAcc('acc-rates')">
+        <span data-i18n="ratesTitle">기간별 예치 이율표 (+2%p 우대)</span>
+        <span class="acc-icon">+</span>
+      </button>
+      <div class="accordion-body">
+        <table>
+          <thead>
+            <tr>
+              <th>예치 기간</th>
+              <th>기본 이율</th>
+              <th>우대 최고</th>
+              <th>중도 해지</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>6개월</td><td>6%</td><td>9%</td><td>2%</td></tr>
+            <tr><td>1년</td><td>8%</td><td>12%</td><td>2%</td></tr>
+            <tr><td>2년</td><td>10%</td><td>16%</td><td>2%</td></tr>
+            <tr><td>3년</td><td>12%</td><td>20%</td><td>2%</td></tr>
+            <tr><td>5년</td><td>17%</td><td>25%</td><td>2%</td></tr>
+          </tbody>
         </table>
       </div>
     </div>
 
-    <div class="card">
-      <h2 data-i18n="robotSection">🤖 마을 로봇 AI 서비스 (2×4 · 8종)</h2>
-      <div class="robot-grid" id="robotGrid"></div>
-    </div>
-
-    <div class="card">
-      <h2 data-i18n="agendaSection">📢 주민 거버넌스 회의 및 안건 투표</h2>
-      <div class="agenda-list" id="agendaList"></div>
-      <button class="btn-cyan" id="sendAgendaBtn" data-i18n="sendAgendaBtn">안건 결과 마을 로봇 전송</button>
-    </div>
-
-    <div class="card">
-      <h2 data-i18n="miningSection">⚡ 단체 채굴 리워드 및 기금 현황</h2>
-      <div class="mining-pool">
-        <div style="font-size:13px;color:var(--muted);" data-i18n="poolLabel">마을 공동 채굴 풀</div>
-        <div class="pool-value" id="poolBalance">1,450.20 π</div>
-        <div class="pool-sub" data-i18n="poolSub">투표 참여 및 단체 채굴로 매일 적립됩니다.</div>
-        <button class="btn-gold" id="mineBtn" data-i18n="mineBtn">단체 채굴 참여하기 (+10π)</button>
-      </div>
-      <div class="fund-usage">
-        <div class="usage-item">
-          <div class="usage-label" data-i18n="robotCostLabel">🤖 로봇 운영·정비 비용 (60%)</div>
-          <div class="usage-amt" id="robotCost">870.12 π</div>
-        </div>
-        <div class="usage-item">
-          <div class="usage-label" data-i18n="allowanceLabel">👵 주민 공통 활동 용돈 (40%)</div>
-          <div class="usage-amt" id="allowance">580.08 π</div>
+    <!-- ASI 삐니 고객센터 -->
+    <div class="accordion-item" id="acc-bini">
+      <button class="accordion-header" onclick="toggleAcc('acc-bini')">
+        <span data-i18n="biniTitle">ASI 삐니 고객센터</span>
+        <span class="acc-icon">+</span>
+      </button>
+      <div class="accordion-body">
+        <div class="chat-box">
+          <div class="chat-log" id="chatLog">
+            <div><strong style="color:var(--gold);">삐니:</strong> 안녕하세요 혜공 형님! HKWB 이용 중 궁금한 점을 물어보세요.</div>
+          </div>
+          <div class="chat-input-row">
+            <input type="text" id="chatInput" class="chat-input" placeholder="질문을 입력하세요..." />
+            <button class="btn-gold" onclick="sendChat()">전송</button>
+          </div>
         </div>
       </div>
     </div>
 
-    <div class="card">
-      <div class="hub-row">
-        <button class="hub-btn asi" id="openAsiBtn" data-i18n="asiBtn">🎧 ASI 삐니</button>
-        <a class="hub-btn yt" href="https://youtube.com/shorts/jo_kImzFUGI?si=SAvRo02t20Zb8gig" target="_blank" rel="noopener noreferrer" data-i18n="ytBtn">▶ 유튜브</a>
-        <a class="hub-btn tt" href="https://www.tiktok.com/@ljw2358" target="_blank" rel="noopener noreferrer" data-i18n="ttBtn">♪ 틱톡</a>
+    <!-- 푸터 -->
+    <footer>
+      <div class="footer-links">
+        <a href="https://youtube.com/shorts/jo_kImzFUGI" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a>
+        <a href="mailto:ljw2358@hkwb.world">ljw2358@hkwb.world</a>
       </div>
-    </div>
-
-    <footer class="card">
-      <div class="footer-line" data-i18n="footerCopy">© 2026 HK-WEB3 · 혜공(ljw2358) · 25개국어 마을 자치 플랫폼</div>
-      <div class="footer-wallet" data-i18n="walletLabel">유동성풀 지갑: GDDXKZGAX77BE4J3DELSOXNEPR6NUBCVRJSSYY5I2Q4SJXZ5TNUUPJQC</div>
+      <div>© 2026 HKWB (hkwb.world) · All Rights Reserved.</div>
     </footer>
   </div>
 
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="drawer" id="drawer">
-    <div class="drawer-head">
-      <span class="drawer-title" data-i18n="menuTitle">☰ HK-WEB3 메뉴</span>
-      <button class="btn-ghost" id="closeDrawerBtn">✕</button>
-    </div>
-    <div class="drawer-list">
-      <button class="drawer-item" id="menuAsi" data-i18n="asiMenu">🎧 ASI 삐니 고객센터 (A/S)</button>
-      <button class="drawer-item" id="menuCopyWallet" data-i18n="menuCopyWallet">💳 유동성풀 지갑 복사</button>
-      <button class="drawer-item" id="menuSeniorBank" data-i18n="menuSeniorBank">🏦 60대 뱅킹 팝업 열기</button>
-      <button class="drawer-item" id="menuWhitepaper" data-i18n="menuWhitepaper">📘 백서 50선 요약</button>
-      <button class="drawer-item" id="menuFaq" data-i18n="menuFaq">❓ FAQ 20선 안내</button>
-      <button class="drawer-item" id="menuResetVotes" data-i18n="menuResetVotes">🔄 투표 상태 초기화</button>
-    </div>
-    <div class="drawer-box">
-      <strong data-i18n="walletBoxTitle">유동성풀 지갑</strong><br />
-      GDDXKZGAX77BE4J3DELSOXNEPR6NUBCVRJSSYY5I2Q4SJXZ5TNUUPJQC
-    </div>
-  </aside>
-
-  <div class="modal-backdrop" id="infoModal">
-    <div class="modal">
-      <h3 id="modalTitle">HK-WEB3</h3>
-      <p id="modalBody"></p>
-      <button class="btn-gold" style="width:100%;" id="closeModalBtn" data-i18n="closeBtn">닫기</button>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="asiModal">
-    <div class="modal">
-      <h3 data-i18n="asiTitle">🎧 ASI 삐니 고객센터 (A/S)</h3>
-      <p data-i18n="asiDesc">로봇 A/S, 투표 안내, 지갑·채굴 문의를 바로 남겨 주세요.</p>
-      <div class="asi-log" id="asiLog"></div>
-      <div class="asi-row">
-        <input class="asi-input" id="asiInput" type="text" data-i18n-placeholder="asiPlaceholder" placeholder="문의 입력..." />
-        <button class="btn-cyan" id="asiSendBtn" data-i18n="sendBtn">전송</button>
-      </div>
-      <button class="btn-ghost" style="width:100%;" id="closeAsiBtn" data-i18n="closeBtn">닫기</button>
-    </div>
-  </div>
-
-  <div class="toast" id="toast"></div>
-
   <script>
-    const STORAGE_KEY = "hk_web3_village_25_all_full_v6";
-    const POOL_WALLET = "GDDXKZGAX77BE4J3DELSOXNEPR6NUBCVRJSSYY5I2Q4SJXZ5TNUUPJQC";
-    const ROBOT_ICONS = ["🛒", "🧭", "👵", "💊", "🧹", "🏥", "💬", "🚨"];
-
-    const LANGS_25 = [
-      ["ko", "한글", "ko-KR", false],
-      ["en", "영어", "en-US", false],
-      ["zh", "중국어", "zh-CN", false],
-      ["ja", "일본어", "ja-JP", false],
-      ["ru", "러시아어", "ru-RU", false],
-      ["vi", "베트남어", "vi-VN", false],
-      ["th", "태국어", "th-TH", false],
-      ["id", "인도네시아어", "id-ID", false],
-      ["ar", "아랍어", "ar-SA", true],
-      ["ar-PS", "팔레스타인어", "ar-PS", true],
-      ["de", "독일어", "de-DE", false],
-      ["it", "이태리어", "it-IT", false],
-      ["fr", "프랑스어", "fr-FR", false],
-      ["en-NG", "나이지리아", "en-NG", false],
-      ["fr-CM", "카메룬", "fr-CM", false],
-      ["en-ZA", "남아공", "en-ZA", false],
-      ["hi", "힌디어", "hi-IN", false],
-      ["es", "스페인어", "es-ES", false],
-      ["pt-BR", "브라질어", "pt-BR", false],
-      ["uk", "우크라이나어", "uk-UA", false],
-      ["ur-PK", "파키스탄어", "ur-PK", true],
-      ["bn", "뱅갈어", "bn-IN", false],
-      ["bn-BD", "방글라데시어", "bn-BD", false],
-      ["uz", "우즈베키스탄어", "uz-UZ", false],
-      ["fil", "필리핀어", "fil-PH", false]
+    /* =====================================================================
+       1. 29개국어 사전 (끊김 없는 즉시 전환)
+       ===================================================================== */
+    const LANG_LIST = [
+      ["ko","한국어"], ["en","English"], ["ja","日本語"], ["zh","中文(简体)"], ["zh-TW","中文(繁體)"],
+      ["vi","Tiếng Việt"], ["th","ไทย"], ["id","Bahasa Indonesia"], ["ms","Bahasa Melayu"], ["tl","Filipino"],
+      ["es","Español"], ["fr","Français"], ["de","Deutsch"], ["it","Italiano"], ["pt","Português"],
+      ["ru","Русский"], ["ar","العربية"], ["hi","हिन्दी"], ["bn","বাংলা"], ["ur","اردو"],
+      ["tr","Türkçe"], ["nl","Nederlands"], ["pl","Polski"], ["sv","Svenska"], ["no","Norsk"],
+      ["da","Dansk"], ["fi","Suomi"], ["cs","Čeština"], ["ro","Română"]
     ];
 
-    const BASE_ROBOTS = [
-      ["Grocery AI", "Auto-order"], ["Navigation", "Best route"],
-      ["Senior Care", "Health care"], ["Med Alert", "Dose check"],
-      ["Cleaning", "Hygiene"], ["Clinic Escort", "Booking & ride"],
-      ["Companion", "Empathy chat"], ["Emergency", "Alert"]
-    ];
-    const BASE_AGENDAS = [
-      ["Snow-Clearing Ops", "Approve winter budget"],
-      ["Senior AI Visits", "Keep 5x/week care"],
-      ["EV Charger Expansion", "Vote on infrastructure"]
-    ];
-
-    function makePack(p) {
-      return {
-        appTitle: "HK-WEB3",
-        motto: p.motto,
-        tableTitle: p.tableTitle,
-        colItem: p.colItem,
-        colDesc: p.colDesc,
-        rowProject: p.rowProject,
-        valProject: p.valProject,
-        rowRole: p.rowRole,
-        valRole: p.valRole,
-        rowLang: p.rowLang,
-        valLang: p.valLang,
-        rowSupport: p.rowSupport,
-        valSupport: p.valSupport,
-        robotSection: p.robotSection,
-        agendaSection: p.agendaSection,
-        sendAgendaBtn: p.sendAgendaBtn,
-        miningSection: p.miningSection,
-        poolLabel: p.poolLabel,
-        poolSub: p.poolSub,
-        mineBtn: p.mineBtn,
-        robotCostLabel: p.robotCostLabel,
-        allowanceLabel: p.allowanceLabel,
-        asiBtn: p.asiBtn || "🎧 ASI Bini",
-        ytBtn: p.ytBtn || "▶ YouTube",
-        ttBtn: p.ttBtn || "♪ TikTok",
-        asiMenu: p.asiMenu,
-        footerCopy: p.footerCopy,
-        walletLabel: p.walletLabel,
-        walletBoxTitle: p.walletBoxTitle,
-        asiTitle: p.asiTitle,
-        asiDesc: p.asiDesc,
-        asiPlaceholder: p.asiPlaceholder,
-        asiGreeting: p.asiGreeting,
-        asiReply: p.asiReply,
-        userPrefix: p.userPrefix,
-        sendBtn: p.sendBtn,
-        voteBtn: p.voteBtn,
-        votedBtn: p.votedBtn,
-        menuTitle: p.menuTitle,
-        menuCopyWallet: p.menuCopyWallet,
-        menuSeniorBank: p.menuSeniorBank,
-        menuWhitepaper: p.menuWhitepaper,
-        menuFaq: p.menuFaq,
-        menuResetVotes: p.menuResetVotes,
-        closeBtn: p.closeBtn,
-        voteToast: p.voteToast,
-        mineToast: p.mineToast,
-        sendToast: p.sendToast,
-        copyToast: p.copyToast,
-        resetToast: p.resetToast,
-        robotExec: p.robotExec,
-        seniorBankBody: p.seniorBankBody,
-        whitepaperBody: p.whitepaperBody,
-        faqBody: p.faqBody,
-        robots: p.robots || BASE_ROBOTS,
-        agendas: p.agendas || BASE_AGENDAS
-      };
-    }
-
-    const DICT_25 = {
-      ko: makePack({
-        motto: "함께 나누는 디지털 마을, 주민이 주인 되는 HK-WEB3",
-        tableTitle: "📊 플랫폼 핵심 요약 정보", colItem: "구분", colDesc: "상세 정보",
-        rowProject: "브랜드", valProject: "HK-WEB3 마을 자치 DAO",
-        rowRole: "기능", valRole: "로봇 서비스 · 거버넌스 투표 · 채굴 순환",
-        rowLang: "지원 언어", valLang: "25개국어 (뼈속까지 자동 번역)",
-        rowSupport: "고객 지원", valSupport: "ASI 삐니 · 유튜브 · 틱톡",
-        robotSection: "🤖 마을 로봇 AI 서비스 (2×4 · 8종)",
-        agendaSection: "📢 주민 거버넌스 회의 및 안건 투표",
-        sendAgendaBtn: "안건 결과 마을 로봇 전송",
-        miningSection: "⚡ 단체 채굴 리워드 및 기금 현황",
-        poolLabel: "마을 공동 채굴 풀", poolSub: "투표 참여 및 단체 채굴로 매일 적립됩니다.",
-        mineBtn: "단체 채굴 참여하기 (+10π)",
-        robotCostLabel: "🤖 로봇 운영·정비 비용 (60%)", allowanceLabel: "👵 주민 공통 활동 용돈 (40%)",
-        asiBtn: "🎧 ASI 삐니", ytBtn: "▶ 유튜브", ttBtn: "♪ 틱톡",
-        asiMenu: "🎧 ASI 삐니 고객센터 (A/S)",
-        footerCopy: "© 2026 HK-WEB3 · 혜공(ljw2358) · 25개국어 마을 자치 플랫폼",
-        walletLabel: "유동성풀 지갑: " + POOL_WALLET, walletBoxTitle: "유동성풀 지갑",
-        asiTitle: "🎧 ASI 삐니 고객센터 (A/S)", asiDesc: "로봇 A/S, 투표 안내, 지갑·채굴 문의를 바로 남겨 주세요.",
-        asiPlaceholder: "문의 입력...",
-        asiGreeting: "삐니: 혜공 형님, 로봇 A/S나 채굴·지갑 문의 편하게 남겨 주세요.\n삐니와 스포츠, 언제나 도와줘!",
-        asiReply: "삐니: 접수 완료했어요. 마을 로봇 정비팀과 연결해 둘게요.",
-        userPrefix: "형님", sendBtn: "전송", voteBtn: "찬성 투표", votedBtn: "투표 완료",
-        menuTitle: "☰ HK-WEB3 메뉴", menuCopyWallet: "💳 유동성풀 지갑 복사",
-        menuSeniorBank: "🏦 60대 뱅킹 팝업 열기", menuWhitepaper: "📘 백서 50선 요약",
-        menuFaq: "❓ FAQ 20선 안내", menuResetVotes: "🔄 투표 상태 초기화", closeBtn: "닫기",
-        voteToast: "주민 투표에 참여하셨습니다.", mineToast: "단체 채굴 +10π 적립 완료!",
-        sendToast: "HK-ROBOT-01에 결의안 전송 완료", copyToast: "유동성풀 지갑이 복사되었습니다.",
-        resetToast: "투표 상태가 초기화되었습니다.", robotExec: "기능을 실행합니다.",
-        seniorBankBody: "60대 전용 큰 글씨 뱅킹 팝업입니다. 병원 동행·약 복용 알림·UBI 용돈을 관리합니다.",
-        whitepaperBody: "백서 50선: 공동 채굴 풀에서 로봇 정비 60%, 주민 활동 용돈 40%가 순환합니다.",
-        faqBody: "FAQ 20선: Pi 브라우저에서 Pi SDK가 작동하며 투표 결과가 로봇으로 전송됩니다.",
-        robots: [
-          ["장보기 AI", "필요 물품 자동 주문"], ["길 안내", "최적 경로 안내"],
-          ["노인 돌봄", "어르신 건강 케어"], ["약 복용 알림", "정시 투약 체크"],
-          ["청소 정리", "공간 위생 관리"], ["병원 동행", "진료 예약·이동"],
-          ["말벗 서비스", "정서 교감 대화"], ["긴급 구조", "위급 상황 알림"]
-        ],
-        agendas: [
-          ["단독주택 단지 제설 로봇 운영 안건", "겨울철 로봇 투입 기금 승인"],
-          ["어르신 말벗 AI 주기적 방문 안건", "주 5회 AI 돌봄 유지 결의"],
-          ["마을 공용 전기차 충전소 증설 안건", "공용 인프라 확충 투표"]
-        ]
-      }),
-      en: makePack({
-        motto: "Digital village shared together, residents as owners — HK-WEB3",
-        tableTitle: "📊 Platform Core Summary", colItem: "Item", colDesc: "Details",
-        rowProject: "Brand", valProject: "HK-WEB3 Village DAO",
-        rowRole: "Function", valRole: "Robots · Governance · Mining",
-        rowLang: "Languages", valLang: "25 Languages (Full Sync)",
-        rowSupport: "Support", valSupport: "ASI Bini · YouTube · TikTok",
-        robotSection: "🤖 Village Robot AI Services (2×4 · 8 Types)",
-        agendaSection: "📢 Resident Governance & Voting",
-        sendAgendaBtn: "Send Result to Village Robot",
-        miningSection: "⚡ Collective Mining & Treasury",
-        poolLabel: "Village Collective Mining Pool", poolSub: "Accrued daily via voting and mining.",
-        mineBtn: "Join Collective Mining (+10π)",
-        robotCostLabel: "🤖 Robot Operations (60%)", allowanceLabel: "👵 Resident Allowance (40%)",
-        asiMenu: "🎧 ASI Bini Support (A/S)", footerCopy: "© 2026 HK-WEB3 · 25-Language Village DAO",
-        walletLabel: "POOL WALLET: " + POOL_WALLET, walletBoxTitle: "POOL WALLET",
-        asiTitle: "🎧 ASI Bini Support (A/S)", asiDesc: "Send robot A/S, voting, wallet, or mining inquiries.",
-        asiPlaceholder: "Type inquiry...",
-        asiGreeting: "Bini: Ready for A/S or mining support.\nBini and sports, always ready to help!",
-        asiReply: "Bini: Ticket logged for the robot ops team.",
-        userPrefix: "User", sendBtn: "Send", voteBtn: "Vote Yes", votedBtn: "Voted",
-        menuTitle: "☰ HK-WEB3 Menu", menuCopyWallet: "💳 Copy Pool Wallet",
-        menuSeniorBank: "🏦 Open 60+ Banking Popup", menuWhitepaper: "📘 Whitepaper Top 50",
-        menuFaq: "❓ FAQ Top 20", menuResetVotes: "🔄 Reset Votes", closeBtn: "Close",
-        voteToast: "Vote recorded.", mineToast: "+10π credited!",
-        sendToast: "Sent to HK-ROBOT-01", copyToast: "Wallet copied.",
-        resetToast: "Votes reset.", robotExec: "launched.",
-        seniorBankBody: "Large-print banking popup for 60+ residents.",
-        whitepaperBody: "60% robot maintenance, 40% resident allowance.", faqBody: "Pi SDK active."
-      }),
-      zh: makePack({
-        motto: "共建共享数字村庄，居民当家作主的 HK-WEB3",
-        tableTitle: "📊 平台核心摘要", colItem: "项目", colDesc: "详情",
-        rowProject: "品牌", valProject: "HK-WEB3 村庄自治DAO",
-        rowRole: "功能", valRole: "机器人 · 治理 · 挖矿循环",
-        rowLang: "支持语言", valLang: "25国语言全量翻译",
-        rowSupport: "客户支持", valSupport: "ASI Bini · YouTube · TikTok",
-        robotSection: "🤖 村庄机器人AI服务（2×4·8类）", agendaSection: "📢 居民治理会议与投票",
-        sendAgendaBtn: "发送结果至村庄机器人", miningSection: "⚡ 联合挖矿奖励与基金",
-        poolLabel: "村庄共同挖矿池", poolSub: "每日累计。", mineBtn: "参与联合挖矿 (+10π)",
-        robotCostLabel: "🤖 机器人运维 (60%)", allowanceLabel: "👵 居民津贴 (40%)",
-        asiMenu: "🎧 ASI 客服 (A/S)", footerCopy: "© 2026 HK-WEB3 · 25国语言自治村",
-        walletLabel: "流动性池钱包: " + POOL_WALLET, walletBoxTitle: "流动性池钱包",
-        asiTitle: "🎧 ASI 客服 (A/S)", asiDesc: "提交机器人售后与挖矿咨询。", asiPlaceholder: "输入咨询...",
-        asiGreeting: "Bini: 请问有什么可以帮您？\nBini与体育，随时准备提供帮助！",
-        asiReply: "Bini: 已记录您的售后工单。", userPrefix: "用户", sendBtn: "发送",
-        voteBtn: "赞成", votedBtn: "已投票", menuTitle: "☰ HK-WEB3 菜单",
-        menuCopyWallet: "💳 复制钱包", menuSeniorBank: "🏦 60+银行", menuWhitepaper: "📘 白皮书50",
-        menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 重置投票", closeBtn: "关闭",
-        voteToast: "已投票。", mineToast: "+10π已入账！", sendToast: "已发送至 HK-ROBOT-01",
-        copyToast: "钱包已复制。", resetToast: "投票已重置。", robotExec: "启动",
-        seniorBankBody: "60岁以上大字版银行弹窗。", whitepaperBody: "60%运维，40%津贴。", faqBody: "支持 Pi SDK。"
-      }),
-      ja: makePack({
-        motto: "共に分かち合うデジタル村、住民が主役の HK-WEB3",
-        tableTitle: "📊 プラットフォーム概要", colItem: "項目", colDesc: "詳細",
-        rowProject: "ブランド", valProject: "HK-WEB3 村自治DAO",
-        rowRole: "機能", valRole: "ロボット · ガバナンス · 採掘",
-        rowLang: "対応言語", valLang: "25言語完全翻訳",
-        rowSupport: "サポート", valSupport: "ASI Bini · YouTube · TikTok",
-        robotSection: "🤖 村ロボットAI（2×4・8種）", agendaSection: "📢 住民会議と投票",
-        sendAgendaBtn: "ロボットへ送信", miningSection: "⚡ 共同採掘と基金",
-        poolLabel: "村共同プール", poolSub: "毎日積立。", mineBtn: "共同採掘に参加 (+10π)",
-        robotCostLabel: "🤖 ロボット整備 (60%)", allowanceLabel: "👵 住民手当 (40%)",
-        asiMenu: "🎧 ASIサポート (A/S)", footerCopy: "© 2026 HK-WEB3 · 25言語村自治",
-        walletLabel: "プールウォレット: " + POOL_WALLET, walletBoxTitle: "プールウォレット",
-        asiTitle: "🎧 ASIサポート (A/S)", asiDesc: "ロボット修理や採掘の相談。", asiPlaceholder: "お問い合わせ...",
-        asiGreeting: "Bini: ご用件をどうぞ。\nBiniとスポーツ、いつでもお手伝いします！",
-        asiReply: "Bini: 受付しました。", userPrefix: "ユーザー", sendBtn: "送信",
-        voteBtn: "賛成", votedBtn: "投票済", menuTitle: "☰ HK-WEB3 メニュー",
-        menuCopyWallet: "💳 ウォレット複製", menuSeniorBank: "🏦 60代銀行", menuWhitepaper: "📘 白書50",
-        menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 投票リセット", closeBtn: "閉じる",
-        voteToast: "投票完了。", mineToast: "+10π反映！", sendToast: "HK-ROBOT-01へ送信完了",
-        copyToast: "コピー済。", resetToast: "リセット済。", robotExec: "起動",
-        seniorBankBody: "60代向け大文字バンキング。", whitepaperBody: "整備60%・手当40%。", faqBody: "Pi SDK対応。"
-      }),
-      ru: makePack({
-        motto: "Цифровая деревня вместе — HK-WEB3",
-        tableTitle: "📊 Сводка платформы", colItem: "Раздел", colDesc: "Детали",
-        rowProject: "Бренд", valProject: "DAO деревни HK-WEB3",
-        rowRole: "Функции", valRole: "Роботы · Голосование · Майнинг",
-        rowLang: "Языки", valLang: "25 языков", rowSupport: "Поддержка", valSupport: "ASI Bini · YouTube · TikTok",
-        robotSection: "🤖 Роботы ИИ (2×4 · 8 видов)", agendaSection: "📢 Голосование жителей",
-        sendAgendaBtn: "Отправить роботу", miningSection: "⚡ Коллективный майнинг",
-        poolLabel: "Общий пул майнинга", poolSub: "Начисляется ежедневно.", mineBtn: "Майнить (+10π)",
-        robotCostLabel: "🤖 Обслуживание роботов (60%)", allowanceLabel: "👵 Выплаты жителям (40%)",
-        asiMenu: "🎧 Поддержка ASI Bini (A/S)", footerCopy: "© 2026 HK-WEB3 · 25 языков",
-        walletLabel: "Кошелёк пула: " + POOL_WALLET, walletBoxTitle: "Кошелёк пула",
-        asiTitle: "🎧 Поддержка ASI Bini (A/S)", asiDesc: "Запросы по ремонту, голосованию и майнингу.",
-        asiPlaceholder: "Введите вопрос...",
-        asiGreeting: "Bini: Готовы помочь с ремонтом и майнингом.\nBini и спорт всегда помогут!",
-        asiReply: "Bini: Заявка передана команде роботов.", userPrefix: "Житель", sendBtn: "Отправить",
-        voteBtn: "За", votedBtn: "Голос учтён", menuTitle: "☰ Меню HK-WEB3",
-        menuCopyWallet: "💳 Копировать кошелёк", menuSeniorBank: "🏦 Банк 60+", menuWhitepaper: "📘 Белая книга 50",
-        menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 Сброс голосов", closeBtn: "Закрыть",
-        voteToast: "Голос учтён.", mineToast: "+10π начислено!", sendToast: "Отправлено в HK-ROBOT-01",
-        copyToast: "Кошелёк скопирован.", resetToast: "Голоса сброшены.", robotExec: "запущено.",
-        seniorBankBody: "Банкинг 60+.", whitepaperBody: "60% / 40%.", faqBody: "Pi SDK."
-      }),
-      vi: makePack({
-        motto: "Làng số cùng chia sẻ — HK-WEB3",
-        tableTitle: "📊 Tóm tắt nền tảng", colItem: "Mục", colDesc: "Chi tiết",
-        rowProject: "Thương hiệu", valProject: "DAO Làng HK-WEB3",
-        rowRole: "Chức năng", valRole: "Robot · Bỏ phiếu · Khai thác",
-        rowLang: "Ngôn ngữ", valLang: "25 ngôn ngữ", rowSupport: "Hỗ trợ", valSupport: "ASI Bini · YouTube · TikTok",
-        robotSection: "🤖 Robot AI làng (2×4 · 8 loại)", agendaSection: "📢 Họp dân & bỏ phiếu",
-        sendAgendaBtn: "Gửi kết quả cho Robot", miningSection: "⚡ Khai thác chung & quỹ",
-        poolLabel: "Quỹ khai thác chung", poolSub: "Tích lũy hằng ngày.", mineBtn: "Đào chung (+10π)",
-        robotCostLabel: "🤖 Bảo trì Robot (60%)", allowanceLabel: "👵 Phụ cấp cư dân (40%)",
-        asiMenu: "🎧 Hỗ trợ ASI Bini (A/S)", footerCopy: "© 2026 HK-WEB3 · 25 ngôn ngữ",
-        walletLabel: "Ví Pool: " + POOL_WALLET, walletBoxTitle: "Ví Pool",
-        asiTitle: "🎧 Hỗ trợ ASI Bini (A/S)", asiDesc: "Gửi yêu cầu bảo trì, bỏ phiếu và khai thác.",
-        asiPlaceholder: "Nhập câu hỏi...",
-        asiGreeting: "Bini: Sẵn sàng hỗ trợ A/S và khai thác.\nBini và thể thao luôn giúp đỡ!",
-        asiReply: "Bini: Đã ghi nhận yêu cầu.", userPrefix: "Cư dân", sendBtn: "Gửi",
-        voteBtn: "Đồng ý", votedBtn: "Đã bỏ phiếu", menuTitle: "☰ Menu HK-WEB3",
-        menuCopyWallet: "💳 Sao chép ví", menuSeniorBank: "🏦 Ngân hàng 60+", menuWhitepaper: "📘 Sách trắng 50",
-        menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 Đặt lại phiếu", closeBtn: "Đóng",
-        voteToast: "Đã ghi nhận phiếu.", mineToast: "+10π đã cộng!", sendToast: "Đã gửi HK-ROBOT-01",
-        copyToast: "Đã sao chép ví.", resetToast: "Đã đặt lại.", robotExec: "đã chạy.",
-        seniorBankBody: "Ngân hàng 60+.", whitepaperBody: "60% / 40%.", faqBody: "Pi SDK."
-      }),
-      th: makePack({
-        motto: "ชุมชนดิจิทัลร่วมกัน — HK-WEB3",
-        tableTitle: "📊 สรุปแพลตฟอร์ม", colItem: "หัวข้อ", colDesc: "รายละเอียด",
-        rowProject: "แบรนด์", valProject: "DAO หมู่บ้าน HK-WEB3",
-        rowRole: "ฟีเจอร์", valRole: "หุ่นยนต์ · โหวต · ขุดร่วม",
-        rowLang: "ภาษา", valLang: "25 ภาษา", rowSupport: "ซัพพอร์ต", valSupport: "ASI Bini · YouTube · TikTok",
-        robotSection: "🤖 หุ่นยนต์ AI หมู่บ้าน (2×4 · 8 แบบ)", agendaSection: "📢 ประชุมและโหวต",
-        sendAgendaBtn: "ส่งผลให้หุ่นยนต์", miningSection: "⚡ การขุดร่วมและกองทุน",
-        poolLabel: "พูลขุดร่วม", poolSub: "สะสมทุกวัน", mineBtn: "ขุดรวม (+10π)",
-        robotCostLabel: "🤖 ซ่อมบำรุงหุ่นยนต์ (60%)", allowanceLabel: "👵 เงินกิจกรรมชาวบ้าน (40%)",
-        asiMenu: "🎧 ซัพพอร์ต ASI Bini (A/S)", footerCopy: "© 2026 HK-WEB3 · 25 ภาษา",
-        walletLabel: "กระเป๋าพูล: " + POOL_WALLET, walletBoxTitle: "กระเป๋าพูล",
-        asiTitle: "🎧 ซัพพอร์ต ASI Bini (A/S)", asiDesc: "สอบถามซ่อมหุ่นยนต์ การโหวต และการขุด",
-        asiPlaceholder: "พิมพ์ข้อความ...",
-        asiGreeting: "Bini: พร้อมดูแล A/S และการขุด\nBini และกีฬาพร้อมช่วยเสมอ!",
-        asiReply: "Bini: บันทึกคำขอแล้ว", userPrefix: "สมาชิก", sendBtn: "ส่ง",
-        voteBtn: "เห็นด้วย", votedBtn: "โหวตแล้ว", menuTitle: "☰ เมนู HK-WEB3",
-        menuCopyWallet: "💳 คัดลอกกระเป๋า", menuSeniorBank: "🏦 ธนาคาร 60+", menuWhitepaper: "📘 ไวท์เปเปอร์ 50",
-        menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 รีเซ็ตโหวต", closeBtn: "ปิด",
-        voteToast: "บันทึกโหวตแล้ว", mineToast: "รับ +10π แล้ว!", sendToast: "ส่งไป HK-ROBOT-01 แล้ว",
-        copyToast: "คัดลอกแล้ว", resetToast: "รีเซ็ตแล้ว", robotExec: "เริ่มทำงาน",
-        seniorBankBody: "ธนาคาร 60+", whitepaperBody: "60% / 40%", faqBody: "Pi SDK"
-      }),
-      id: makePack({
-        motto: "Desa digital bersama — HK-WEB3",
-        tableTitle: "📊 Ringkasan Platform", colItem: "Bagian", colDesc: "Detail",
-        rowProject: "Merek", valProject: "DAO Desa HK-WEB3",
-        rowRole: "Fitur", valRole: "Robot · Voting · Mining",
-        rowLang: "Bahasa", valLang: "25 bahasa", rowSupport: "Dukungan", valSupport: "ASI Bini · YouTube · TikTok",
-        robotSection: "🤖 Robot AI Desa (2×4 · 8 Jenis)", agendaSection: "📢 Rapat & Voting Warga",
-        sendAgendaBtn: "Kirim Hasil ke Robot", miningSection: "⚡ Mining Bersama & Kas",
-        poolLabel: "Pool Mining Bersama", poolSub: "Akumulasi harian.", mineBtn: "Mining (+10π)",
-        robotCostLabel: "🤖 Operasional Robot (60%)", allowanceLabel: "👵 Tunjangan Warga (40%)",
-        asiMenu: "🎧 Dukungan ASI Bini (A/S)", footerCopy: "© 2026 HK-WEB3 · 25 Bahasa",
-        walletLabel: "Dompet Pool: " + POOL_WALLET, walletBoxTitle: "Dompet Pool",
-        asiTitle: "🎧 Dukungan ASI Bini (A/S)", asiDesc: "Kirim pertanyaan A/S, voting, dan mining.",
-        asiPlaceholder: "Tulis pertanyaan...",
-        asiGreeting: "Bini: Siap membantu A/S dan mining.\nBini dan olahraga selalu membantu!",
-        asiReply: "Bini: Tiket tercatat.", userPrefix: "Warga", sendBtn: "Kirim",
-        voteBtn: "Setuju", votedBtn: "Sudah vote", menuTitle: "☰ Menu HK-WEB3",
-        menuCopyWallet: "💳 Salin Dompet", menuSeniorBank: "🏦 Bank 60+", menuWhitepaper: "📘 Whitepaper 50",
-        menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 Reset Vote", closeBtn: "Tutup",
-        voteToast: "Vote tercatat.", mineToast: "+10π masuk!", sendToast: "Terkirim ke HK-ROBOT-01",
-        copyToast: "Dompet disalin.", resetToast: "Vote direset.", robotExec: "aktif.",
-        seniorBankBody: "Bank 60+.", whitepaperBody: "60% / 40%.", faqBody: "Pi SDK."
-      }),
-      ar: makePack({
-        motto: "قرية رقمية مشتركة — HK-WEB3",
-        tableTitle: "📊 ملخص المنصة", colItem: "البند", colDesc: "التفاصيل",
-        rowProject: "العلامة", valProject: "DAO قرية HK-WEB3",
-        rowRole: "الوظيفة", valRole: "روبوتات · تصويت · تعدين",
-        rowLang: "اللغات", valLang: "25 لغة", rowSupport: "الدعم", valSupport: "ASI Bini · YouTube · TikTok",
-        robotSection: "🤖 روبوتات القرية (2×4 · 8 أنواع)", agendaSection: "📢 اجتماعات وتصويت السكان",
-        sendAgendaBtn: "إرسال النتيجة للروبوت", miningSection: "⚡ التعدين الجماعي والخزينة",
-        poolLabel: "مجمع التعدين المشترك", poolSub: "يتراكم يوميًا.", mineBtn: "تعدين جماعي (+10π)",
-        robotCostLabel: "🤖 صيانة الروبوتات (60%)", allowanceLabel: "👵 مخصص السكان (40%)",
-        asiMenu: "🎧 دعم ASI Bini", footerCopy: "© 2026 HK-WEB3 · 25 لغة",
-        walletLabel: "محفظة المجمع: " + POOL_WALLET, walletBoxTitle: "محفظة المجمع",
-        asiTitle: "🎧 دعم ASI Bini", asiDesc: "أرسل استفسارات الصيانة والتصويت والتعدين.",
-        asiPlaceholder: "اكتب سؤالك...",
-        asiGreeting: "Bini: جاهز للمساعدة في الصيانة والتعدين.\nBini والرياضة يساعدان دائمًا!",
-        asiReply: "Bini: تم تسجيل الطلب.", userPrefix: "عضو", sendBtn: "إرسال",
-        voteBtn: "نعم", votedBtn: "تم التصويت", menuTitle: "☰ قائمة HK-WEB3",
-        menuCopyWallet: "💳 نسخ المحفظة", menuSeniorBank: "🏦 بنك 60+", menuWhitepaper: "📘 الورقة البيضاء 50",
-        menuFaq: "❓ الأسئلة 20", menuResetVotes: "🔄 إعادة التصويت", closeBtn: "إغلاق",
-        voteToast: "تم تسجيل الصوت.", mineToast: "تمت إضافة +10π!", sendToast: "تم الإرسال إلى HK-ROBOT-01",
-        copyToast: "تم نسخ المحفظة.", resetToast: "تمت إعادة التعيين.", robotExec: "يعمل.",
-        seniorBankBody: "بنك 60+.", whitepaperBody: "60% / 40%.", faqBody: "Pi SDK."
-      }),
-      "ar-PS": makePack({
-        motto: "قرية رقمية مشتركة · فلسطين — HK-WEB3",
-        tableTitle: "📊 ملخص المنصة · فلسطين", colItem: "البند", colDesc: "التفاصيل",
-        rowProject: "العلامة", valProject: "DAO قرية HK-WEB3 · فلسطين",
-        rowRole: "الوظيفة", valRole: "روبوتات · تصويت · تعدين",
-        rowLang: "اللغات", valLang: "25 لغة (العربية الفلسطينية)", rowSupport: "الدعم", valSupport: "ASI Bini · YouTube · TikTok",
-        robotSection: "🤖 روبوتات القرية (2×4 · 8 أنواع)", agendaSection: "📢 اجتماعات وتصويت السكان",
-        sendAgendaBtn: "إرسال النتيجة للروبوت", miningSection: "⚡ التعدين الجماعي والخزينة",
-        poolLabel: "مجمع التعدين المشترك", poolSub: "يتراكم يوميًا.", mineBtn: "تعدين جماعي (+10π)",
-        robotCostLabel: "🤖 صيانة الروبوتات (60%)", allowanceLabel: "👵 مخصص السكان (40%)",
-        asiMenu: "🎧 دعم ASI Bini", footerCopy: "© 2026 HK-WEB3 · فلسطين",
-        walletLabel: "محفظة المجمع: " + POOL_WALLET, walletBoxTitle: "محفظة المجمع",
-        asiTitle: "🎧 دعم ASI Bini", asiDesc: "أرسل استفسارات الصيانة والتصويت والتعدين.",
-        asiPlaceholder: "اكتب سؤالك...",
-        asiGreeting: "Bini: أهلًا، جاهز للمساعدة في الصيانة والتعدين.\nBini والرياضة يساعدان دائمًا!",
-        asiReply: "Bini: تم تسجيل الطلب.", userPrefix: "عضو", sendBtn: "إرسال",
-        voteBtn: "نعم", votedBtn: "تم التصويت", menuTitle: "☰ قائمة HK-WEB3",
-        menuCopyWallet: "💳 نسخ المحفظة", menuSeniorBank: "🏦 بنك 60+", menuWhitepaper: "📘 الورقة البيضاء 50",
-        menuFaq: "❓ الأسئلة 20", menuResetVotes: "🔄 إعادة التصويت", closeBtn: "إغلاق",
-        voteToast: "تم تسجيل الصوت.", mineToast: "تمت إضافة +10π!", sendToast: "تم الإرسال إلى HK-ROBOT-01",
-        copyToast: "تم نسخ المحفظة.", resetToast: "تمت إعادة التعيين.", robotExec: "يعمل.",
-        seniorBankBody: "بنك 60+.", whitepaperBody: "60% / 40%.", faqBody: "Pi SDK."
-      }),
-      de: makePack({
-        motto: "Gemeinsames Digitaldorf — HK-WEB3",
-        tableTitle: "📊 Plattform-Übersicht", colItem: "Bereich", colDesc: "Details",
-        rowProject: "Marke", valProject: "HK-WEB3 Dorf-DAO",
-        rowRole: "Funktion", valRole: "Roboter · Voting · Mining",
-        rowLang: "Sprachen", valLang: "25 Sprachen", rowSupport: "Support", valSupport: "ASI Bini · YouTube · TikTok",
-        robotSection: "🤖 Dorf-Roboter KI (2×4 · 8 Typen)", agendaSection: "📢 Bürgerversammlung & Abstimmung",
-        sendAgendaBtn: "Ergebnis an Roboter senden", miningSection: "⚡ Gemeinschafts-Mining",
-        poolLabel: "Gemeinsamer Mining-Pool", poolSub: "Täglich gutgeschrieben.", mineBtn: "Minen (+10π)",
-        robotCostLabel: "🤖 Roboterwartung (60%)", allowanceLabel: "👵 Bürgerbudget (40%)",
-        asiMenu: "🎧 ASI Bini Support (A/S)", footerCopy: "© 2026 HK-WEB3 · 25 Sprachen",
-        walletLabel: "Pool-Wallet: " + POOL_WALLET, walletBoxTitle: "Pool-Wallet",
-        asiTitle: "🎧 ASI Bini Support (A/S)", asiDesc: "Anfragen zu Wartung, Voting und Mining.",
-        asiPlaceholder: "Frage eingeben...",
-        asiGreeting: "Bini: Bereit für A/S und Mining.\nBini und Sport helfen immer!",
-        asiReply: "Bini: Ticket erfasst.", userPrefix: "Nutzer", sendBtn: "Senden",
-        voteBtn: "Ja", votedBtn: "Abgestimmt", menuTitle: "☰ HK-WEB3 Menü",
-        menuCopyWallet: "💳 Wallet kopieren", menuSeniorBank: "🏦 60+ Banking", menuWhitepaper: "📘 Whitepaper 50",
-        menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 Stimmen zurücksetzen", closeBtn: "Schließen",
-        voteToast: "Stimme erfasst.", mineToast: "+10π gutgeschrieben!", sendToast: "An HK-ROBOT-01 gesendet",
-        copyToast: "Wallet kopiert.", resetToast: "Zurückgesetzt.", robotExec: "gestartet.",
-        seniorBankBody: "Banking 60+.", whitepaperBody: "60% / 40%.", faqBody: "Pi SDK."
-      }),
-      it: makePack({
-        motto: "Borgo digitale condiviso — HK-WEB3",
-        tableTitle: "📊 Riepilogo Piattaforma", colItem: "Voce", colDesc: "Dettagli",
-        rowProject: "Brand", valProject: "DAO Borgo HK-WEB3",
-        rowRole: "Funzioni", valRole: "Robot · Voto · Mining",
-        rowLang: "Lingue", valLang: "25 lingue", rowSupport: "Supporto", valSupport: "ASI Bini · YouTube · TikTok",
-        robotSection: "🤖 Robot AI del Borgo (2×4 · 8 tipi)", agendaSection: "📢 Governance e Voto",
-        sendAgendaBtn: "Invia risultato al Robot", miningSection: "⚡ Mining Collettivo",
-        poolLabel: "Pool Mining Collettivo", poolSub: "Accumulo giornaliero.", mineBtn: "Minare (+10π)",
-        robotCostLabel: "🤖 Manutenzione Robot (60%)", allowanceLabel: "👵 Fondo Residenti (40%)",
-        asiMenu: "🎧 Supporto ASI Bini (A/S)", footerCopy: "© 2026 HK-WEB3 · 25 lingue",
-        walletLabel: "Wallet Pool: " + POOL_WALLET, walletBoxTitle: "Wallet Pool",
-        asiTitle: "🎧 Supporto ASI Bini (A/S)", asiDesc: "Richieste su assistenza, voto e mining.",
-        asiPlaceholder: "Scrivi qui...",
-        asiGreeting: "Bini: Pronto per A/S e mining.\nBini e sport aiutano sempre!",
-        asiReply: "Bini: Ticket registrato.", userPrefix: "Utente", sendBtn: "Invia",
-        voteBtn: "Sì", votedBtn: "Votato", menuTitle: "☰ Menu HK-WEB3",
-        menuCopyWallet: "💳 Copia Wallet", menuSeniorBank: "🏦 Banca 60+", menuWhitepaper: "📘 Whitepaper 50",
-        menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 Reset Voti", closeBtn: "Chiudi",
-        voteToast: "Voto registrato.", mineToast: "+10π accreditati!", sendToast: "Inviato a HK-ROBOT-01",
-        copyToast: "Wallet copiato.", resetToast: "Voti azzerati.", robotExec: "avviato.",
-        seniorBankBody: "Banking 60+.", whitepaperBody: "60% / 40%.", faqBody: "Pi SDK."
-      }),
-      fr: makePack({
-        motto: "Village numérique partagé — HK-WEB3",
-        tableTitle: "📊 Résumé Plateforme", colItem: "Rubrique", colDesc: "Détails",
-        rowProject: "Marque", valProject: "DAO Village HK-WEB3",
-        rowRole: "Fonctions", valRole: "Robots · Vote · Minage",
-        rowLang: "Langues", valLang: "25 langues", rowSupport: "Support", valSupport: "ASI Bini · YouTube · TikTok",
-        robotSection: "🤖 Robots IA du Village (2×4 · 8 types)", agendaSection: "📢 Gouvernance & Vote",
-        sendAgendaBtn: "Envoyer au Robot", miningSection: "⚡ Minage Collectif",
-        poolLabel: "Pool de Minage", poolSub: "Cumul quotidien.", mineBtn: "Miner (+10π)",
-        robotCostLabel: "🤖 Maintenance Robots (60%)", allowanceLabel: "👵 Allocation Habitants (40%)",
-        asiMenu: "🎧 Support ASI Bini (A/S)", footerCopy: "© 2026 HK-WEB3 · 25 langues",
-        walletLabel: "Wallet Pool : " + POOL_WALLET, walletBoxTitle: "Wallet Pool",
-        asiTitle: "🎧 Support ASI Bini (A/S)", asiDesc: "SAV, votes et minage.",
-        asiPlaceholder: "Votre message...",
-        asiGreeting: "Bini: Prêt pour le SAV et le minage.\nBini et le sport aident toujours !",
-        asiReply: "Bini: Ticket enregistré.", userPrefix: "Membre", sendBtn: "Envoyer",
-        voteBtn: "Oui", votedBtn: "Voté", menuTitle: "☰ Menu HK-WEB3",
-        menuCopyWallet: "💳 Copier Wallet", menuSeniorBank: "🏦 Banque 60+", menuWhitepaper: "📘 Livre blanc 50",
-        menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 Réinitialiser", closeBtn: "Fermer",
-        voteToast: "Vote enregistré.", mineToast: "+10π crédités !", sendToast: "Envoyé à HK-ROBOT-01",
-        copyToast: "Wallet copié.", resetToast: "Réinitialisé.", robotExec: "lancé.",
-        seniorBankBody: "Banque 60+.", whitepaperBody: "60% / 40%.", faqBody: "Pi SDK."
-      }),
-      "en-NG": makePack({
-        motto: "HK-WEB3 Nigeria Community DAO",
-        tableTitle: "📊 Platform Core Summary", colItem: "Item", colDesc: "Details",
-        rowProject: "Brand", valProject: "HK-WEB3 Nigeria DAO",
-        rowRole: "Function", valRole: "Robots · Voting · Mining",
-        rowLang: "Languages", valLang: "25 Languages", rowSupport: "Support", valSupport: "ASI Bini · YouTube · TikTok",
-        robotSection: "🤖 Village Robot AI (2×4 · 8 Types)", agendaSection: "📢 Community Voting",
-        sendAgendaBtn: "Send to Village Robot", miningSection: "⚡ Collective Mining",
-        poolLabel: "Collective Mining Pool", poolSub: "Daily rewards.", mineBtn: "Join Mining (+10π)",
-        robotCostLabel: "🤖 Robot Ops (60%)", allowanceLabel: "👵 Resident Allowance (40%)",
-        asiMenu: "🎧 ASI Bini Support (A/S)", footerCopy: "© 2026 HK-WEB3 Nigeria",
-        walletLabel: "POOL WALLET: " + POOL_WALLET, walletBoxTitle: "POOL WALLET",
-        asiTitle: "🎧 ASI Bini Support (A/S)", asiDesc: "Send A/S or mining questions.",
-        asiPlaceholder: "Type message...",
-        asiGreeting: "Bini: Ready to help.\nBini and sports, always ready to help!",
-        asiReply: "Bini: Ticket logged.", userPrefix: "Member", sendBtn: "Send",
-        voteBtn: "Vote Yes", votedBtn: "Voted", menuTitle: "☰ HK-WEB3 Menu",
-        menuCopyWallet: "💳 Copy Wallet", menuSeniorBank: "🏦 60+ Banking", menuWhitepaper: "📘 Whitepaper 50",
-        menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 Reset Votes", closeBtn: "Close",
-        voteToast: "Vote recorded.", mineToast: "+10π credited!", sendToast: "Sent to HK-ROBOT-01",
-        copyToast: "Copied.", resetToast: "Reset done.", robotExec: "launched.",
-        seniorBankBody: "60+ banking.", whitepaperBody: "60% / 40%.", faqBody: "Pi SDK."
-      }),
-      "fr-CM": makePack({
-        motto: "HK-WEB3 Cameroun DAO",
-        tableTitle: "📊 Résumé Plateforme", colItem: "Rubrique", colDesc: "Détails",
-        rowProject: "Marque", valProject: "HK-WEB3 Cameroun",
-        rowRole: "Fonctions", valRole: "Robots · Vote · Minage",
-        rowLang: "Langues", valLang: "25 langues", rowSupport: "Support", valSupport: "ASI Bini · YouTube · TikTok",
-        robotSection: "🤖 Robots IA (2×4 · 8 types)", agendaSection: "📢 Gouvernance & Vote",
-        sendAgendaBtn: "Envoyer au Robot", miningSection: "⚡ Minage Collectif",
-        poolLabel: "Pool de Minage", poolSub: "Cumul quotidien.", mineBtn: "Miner (+10π)",
-        robotCostLabel: "🤖 Maintenance (60%)", allowanceLabel: "👵 Allocation (40%)",
-        asiMenu: "🎧 Support ASI Bini", footerCopy: "© 2026 HK-WEB3 Cameroun",
-        walletLabel: "Wallet Pool : " + POOL_WALLET, walletBoxTitle: "Wallet Pool",
-        asiTitle: "🎧 Support ASI Bini", asiDesc: "SAV et minage.",
-        asiPlaceholder: "Votre message...",
-        asiGreeting: "Bini: Prêt pour l'aide.\nBini et le sport aident toujours !",
-        asiReply: "Bini: Ticket enregistré.", userPrefix: "Membre", sendBtn: "Envoyer",
-        voteBtn: "Oui", votedBtn: "Voté", menuTitle: "☰ Menu HK-WEB3",
-        menuCopyWallet: "💳 Copier Wallet", menuSeniorBank: "🏦 Banque 60+", menuWhitepaper: "📘 Livre blanc 50",
-        menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 Réinitialiser", closeBtn: "Fermer",
-        voteToast: "Vote enregistré.", mineToast: "+10π crédités !", sendToast: "Envoyé",
-        copyToast: "Copié.", resetToast: "Réinitialisé.", robotExec: "lancé.",
-        seniorBankBody: "Banque 60+.", whitepaperBody: "60% / 40%.", faqBody: "Pi SDK."
-      }),
-      "en-ZA": makePack({
-        motto: "HK-WEB3 South Africa DAO",
-        tableTitle: "📊 Platform Core Summary", colItem: "Item", colDesc: "Details",
-        rowProject: "Brand", valProject: "HK-WEB3 SA DAO",
-        rowRole: "Function", valRole: "Robots · Voting · Mining",
-        rowLang: "Languages", valLang: "25 Languages", rowSupport: "Support", valSupport: "ASI Bini · YouTube · TikTok",
-        robotSection: "🤖 Village Robot AI (2×4 · 8 Types)", agendaSection: "📢 Community Voting",
-        sendAgendaBtn: "Send to Village Robot", miningSection: "⚡ Collective Mining",
-        poolLabel: "Collective Mining Pool", poolSub: "Daily rewards.", mineBtn: "Join Mining (+10π)",
-        robotCostLabel: "🤖 Robot Ops (60%)", allowanceLabel: "👵 Resident Allowance (40%)",
-        asiMenu: "🎧 ASI Bini Support (A/S)", footerCopy: "© 2026 HK-WEB3 South Africa",
-        walletLabel: "POOL WALLET: " + POOL_WALLET, walletBoxTitle: "POOL WALLET",
-        asiTitle: "🎧 ASI Bini Support (A/S)", asiDesc: "Send A/S or mining questions.",
-        asiPlaceholder: "Type message...",
-        asiGreeting: "Bini: Ready to help.\nBini and sports, always ready to help!",
-        asiReply: "Bini: Ticket logged.", userPrefix: "Member", sendBtn: "Send",
-        voteBtn: "Vote Yes", votedBtn: "Voted", menuTitle: "☰ HK-WEB3 Menu",
-        menuCopyWallet: "💳 Copy Wallet", menuSeniorBank: "🏦 60+ Banking", menuWhitepaper: "📘 Whitepaper 50",
-        menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 Reset Votes", closeBtn: "Close",
-        voteToast: "Vote recorded.", mineToast: "+10π credited!", sendToast: "Sent",
-        copyToast: "Copied.", resetToast: "Reset done.", robotExec: "launched.",
-        seniorBankBody: "60+ banking.", whitepaperBody: "60% / 40%.", faqBody: "Pi SDK."
-      }),
-      hi: makePack({
-        motto: "साझा डिजिटल ग्राम — HK-WEB3",
-        tableTitle: "📊 प्लेटफ़ॉर्म सारांश", colItem: "मद", colDesc: "विवरण",
-        rowProject: "ब्रांड", valProject: "HK-WEB3 ग्राम DAO",
-        rowRole: "कार्य", valRole: "रोबोट · मतदान · माइनिंग",
-        rowLang: "भाषाएं", valLang: "25 भाषाएं", rowSupport: "सहायता", valSupport: "ASI Bini · YouTube · TikTok",
-        robotSection: "🤖 ग्राम रोबोट AI (2×4 · 8 प्रकार)", agendaSection: "📢 ग्राम मतदान",
-        sendAgendaBtn: "रोबोट को भेजें", miningSection: "⚡ सामूहिक माइनिंग",
-        poolLabel: "साझा माइनिंग पूल", poolSub: "प्रतिदिन संचय।", mineBtn: "माइनिंग (+10π)",
-        robotCostLabel: "🤖 रोबोट रखरखाव (60%)", allowanceLabel: "👵 निवासी भत्ता (40%)",
-        asiMenu: "🎧 ASI Bini सहायता", footerCopy: "© 2026 HK-WEB3 · 25 भाषाएं",
-        walletLabel: "पूल वॉलेट: " + POOL_WALLET, walletBoxTitle: "पूल वॉलेट",
-        asiTitle: "🎧 ASI Bini सहायता", asiDesc: "मरम्मत और माइनिंग प्रश्न भेजें।",
-        asiPlaceholder: "प्रश्न लिखें...",
-        asiGreeting: "Bini: सहायता के लिए तैयार।\nBini और खेल हमेशा मदद करते हैं!",
-        asiReply: "Bini: अनुरोध दर्ज किया गया।", userPrefix: "सदस्य", sendBtn: "भेजें",
-        voteBtn: "हाँ", votedBtn: "मतदान पूर्ण", menuTitle: "☰ HK-WEB3 मेनू",
-        menuCopyWallet: "💳 वॉलेट कॉपी", menuSeniorBank: "🏦 60+ बैंकिंग", menuWhitepaper: "📘 श्वेतपत्र 50",
-        menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 रीसेट", closeBtn: "बंद करें",
-        voteToast: "मत दर्ज।", mineToast: "+10π जुड़ा!", sendToast: "भेजा गया",
-        copyToast: "कॉपी हुआ।", resetToast: "रीसेट हुआ।", robotExec: "चालू।",
-        seniorBankBody: "60+ बैंकिंग।", whitepaperBody: "60% / 40%।", faqBody: "Pi SDK।"
-      }),
-      es: makePack({
-        motto: "Aldea digital compartida — HK-WEB3",
-        tableTitle: "📊 Resumen de Plataforma", colItem: "Campo", colDesc: "Detalles",
-        rowProject: "Marca", valProject: "DAO Aldea HK-WEB3",
-        rowRole: "Función", valRole: "Robots · Voto · Minería",
-        rowLang: "Idiomas", valLang: "25 idiomas", rowSupport: "Soporte", valSupport: "ASI Bini · YouTube · TikTok",
-        robotSection: "🤖 Robots IA (2×4 · 8 tipos)", agendaSection: "📢 Gobernanza y Voto",
-        sendAgendaBtn: "Enviar al Robot", miningSection: "⚡ Minería Colectiva",
-        poolLabel: "Pool de Minería", poolSub: "Acumulado diario.", mineBtn: "Minar (+10π)",
-        robotCostLabel: "🤖 Mantenimiento (60%)", allowanceLabel: "👵 Fondo Vecinal (40%)",
-        asiMenu: "🎧 Soporte ASI Bini (A/S)", footerCopy: "© 2026 HK-WEB3 · 25 idiomas",
-        walletLabel: "Wallet Pool: " + POOL_WALLET, walletBoxTitle: "Wallet Pool",
-        asiTitle: "🎧 Soporte ASI Bini (A/S)", asiDesc: "Consultas de soporte, voto y minería.",
-        asiPlaceholder: "Escribe aquí...",
-        asiGreeting: "Bini: Listo para soporte y minería.\nBini y deportes siempre ayudan!",
-        asiReply: "Bini: Solicitud registrada.", userPrefix: "Vecino", sendBtn: "Enviar",
-        voteBtn: "Sí", votedBtn: "Votado", menuTitle: "☰ Menú HK-WEB3",
-        menuCopyWallet: "💳 Copiar Wallet", menuSeniorBank: "🏦 Banca 60+", menuWhitepaper: "📘 Libro blanco 50",
-        menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 Reiniciar", closeBtn: "Cerrar",
-        voteToast: "Voto guardado.", mineToast: "+10π acreditados!", sendToast: "Enviado a HK-ROBOT-01",
-        copyToast: "Copiado.", resetToast: "Reiniciado.", robotExec: "iniciado.",
-        seniorBankBody: "Banca 60+.", whitepaperBody: "60% / 40%.", faqBody: "Pi SDK."
-      }),
-      "pt-BR": makePack({
-        motto: "Vila digital compartilhada — HK-WEB3",
-        tableTitle: "📊 Resumo da Plataforma", colItem: "Item", colDesc: "Detalhes",
-        rowProject: "Marca", valProject: "DAO Vila HK-WEB3",
-        rowRole: "Função", valRole: "Robôs · Voto · Mineração",
-        rowLang: "Idiomas", valLang: "25 idiomas", rowSupport: "Suporte", valSupport: "ASI Bini · YouTube · TikTok",
-        robotSection: "🤖 Robôs IA (2×4 · 8 tipos)", agendaSection: "📢 Governança e Voto",
-        sendAgendaBtn: "Enviar ao Robô", miningSection: "⚡ Mineração Coletiva",
-        poolLabel: "Pool de Mineração", poolSub: "Acumulado diário.", mineBtn: "Minerar (+10π)",
-        robotCostLabel: "🤖 Manutenção (60%)", allowanceLabel: "👵 Auxílio Morador (40%)",
-        asiMenu: "🎧 Suporte ASI Bini", footerCopy: "© 2026 HK-WEB3 · 25 idiomas",
-        walletLabel: "Carteira Pool: " + POOL_WALLET, walletBoxTitle: "Carteira Pool",
-        asiTitle: "🎧 Suporte ASI Bini", asiDesc: "Suporte, voto e mineração.",
-        asiPlaceholder: "Digite aqui...",
-        asiGreeting: "Bini: Pronto para suporte e mineração.\nBini e esportes sempre ajudam!",
-        asiReply: "Bini: Chamado registrado.", userPrefix: "Morador", sendBtn: "Enviar",
-        voteBtn: "Sim", votedBtn: "Votado", menuTitle: "☰ Menu HK-WEB3",
-        menuCopyWallet: "💳 Copiar Carteira", menuSeniorBank: "🏦 Banco 60+", menuWhitepaper: "📘 Whitepaper 50",
-        menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 Resetar", closeBtn: "Fechar",
-        voteToast: "Voto salvo.", mineToast: "+10π creditados!", sendToast: "Enviado",
-        copyToast: "Copiado.", resetToast: "Resetado.", robotExec: "iniciado.",
-        seniorBankBody: "Banco 60+.", whitepaperBody: "60% / 40%.", faqBody: "Pi SDK."
-      }),
-      uk: makePack({
-        motto: "Спільне цифрове село — HK-WEB3",
-        tableTitle: "📊 Звіт платформи", colItem: "Розділ", colDesc: "Деталі",
-        rowProject: "Бренд", valProject: "DAO села HK-WEB3",
-        rowRole: "Функції", valRole: "Роботи · Голосування · Майнінг",
-        rowLang: "Мови", valLang: "25 мов", rowSupport: "Підтримка", valSupport: "ASI Bini · YouTube · TikTok",
-        robotSection: "🤖 Роботи ШІ (2×4 · 8 видів)", agendaSection: "📢 Голосування жителів",
-        sendAgendaBtn: "Надіслати роботу", miningSection: "⚡ Колективний майнінг",
-        poolLabel: "Спільний пул", poolSub: "Щоденне нарахування.", mineBtn: "Майнити (+10π)",
-        robotCostLabel: "🤖 Сервіс роботів (60%)", allowanceLabel: "👵 Виплати жителям (40%)",
-        asiMenu: "🎧 Підтримка ASI Bini", footerCopy: "© 2026 HK-WEB3 · 25 мов",
-        walletLabel: "Гаманець пулу: " + POOL_WALLET, walletBoxTitle: "Гаманець пулу",
-        asiTitle: "🎧 Підтримка ASI Bini", asiDesc: "Запити щодо ремонту та майнінгу.",
-        asiPlaceholder: "Введіть запит...",
-        asiGreeting: "Bini: Готові до підтримки та майнінгу.\nBini і спорт завжди допомагають!",
-        asiReply: "Bini: Запит зареєстровано.", userPrefix: "Житель", sendBtn: "Надіслати",
-        voteBtn: "За", votedBtn: "Проголосовано", menuTitle: "☰ Меню HK-WEB3",
-        menuCopyWallet: "💳 Копіювати", menuSeniorBank: "🏦 Банк 60+", menuWhitepaper: "📘 Вайтпейпер 50",
-        menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 Скинути", closeBtn: "Закрити",
-        voteToast: "Голос враховано.", mineToast: "+10π нараховано!", sendToast: "Надіслано",
-        copyToast: "Скопійовано.", resetToast: "Скинуто.", robotExec: "запущено.",
-        seniorBankBody: "Банкінг 60+.", whitepaperBody: "60% / 40%.", faqBody: "Pi SDK."
-      }),
-      "ur-PK": makePack({
-        motto: "مشترکہ ڈیجیٹل گاؤں — HK-WEB3",
-        tableTitle: "📊 پلیٹ فارم خلاصہ", colItem: "حصہ", colDesc: "تفصیل",
-        rowProject: "برانڈ", valProject: "HK-WEB3 گاؤں DAO",
-        rowRole: "فنکشن", valRole: "روبوٹس · ووٹنگ · مائننگ",
-        rowLang: "زبانیں", valLang: "25 زبانیں", rowSupport: "سپورٹ", valSupport: "ASI Bini · YouTube · TikTok",
-        robotSection: "🤖 گاؤں روبوٹس (2×4 · 8 اقسام)", agendaSection: "📢 ووٹنگ",
-        sendAgendaBtn: "روبوٹ کو بھیجیں", miningSection: "⚡ اجتماعی مائننگ",
-        poolLabel: "مائننگ پول", poolSub: "روزانہ جمع۔", mineBtn: "مائننگ (+10π)",
-        robotCostLabel: "🤖 روبوٹ دیکھ بھال (60%)", allowanceLabel: "👵 رہائشی الاؤنس (40%)",
-        asiMenu: "🎧 ASI Bini سپورٹ", footerCopy: "© 2026 HK-WEB3 پاکستان",
-        walletLabel: "پول والیٹ: " + POOL_WALLET, walletBoxTitle: "پول والیٹ",
-        asiTitle: "🎧 ASI Bini سپورٹ", asiDesc: "مدد اور مائننگ سوالات۔",
-        asiPlaceholder: "سوال لکھیں...",
-        asiGreeting: "Bini: مدد کے لیے تیار۔\nBini اور کھیل ہمیشہ مدد کرتے ہیں!",
-        asiReply: "Bini: درخواست درج ہو گئی۔", userPrefix: "رکن", sendBtn: "بھیجیں",
-        voteBtn: "ہاں", votedBtn: "ووٹ دیا", menuTitle: "☰ HK-WEB3 مینو",
-        menuCopyWallet: "💳 کاپی کریں", menuSeniorBank: "🏦 60+ بینکنگ", menuWhitepaper: "📘 وائٹ پیپر 50",
-        menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 ری سیٹ", closeBtn: "بند کریں",
-        voteToast: "ووٹ محفوظ۔", mineToast: "+10π شامل!", sendToast: "بھیج دیا گیا",
-        copyToast: "کاپی ہوا۔", resetToast: "ری سیٹ ہو گیا۔", robotExec: "فعال۔",
-        seniorBankBody: "60+ بینکنگ۔", whitepaperBody: "60% / 40%۔", faqBody: "Pi SDK۔"
-      }),
-      bn: makePack({
-        motto: "একসাথে গড়া ডিজিটাল গ্রাম — HK-WEB3",
-        tableTitle: "📊 প্ল্যাটফর্ম সারসংক্ষেপ", colItem: "বিষয়", colDesc: "বিস্তারিত",
-        rowProject: "ব্র্যান্ড", valProject: "HK-WEB3 গ্রাম DAO",
-        rowRole: "কাজ", valRole: "রোবট · ভোট · মাইনিং",
-        rowLang: "ভাষা", valLang: "২৫টি ভাষা", rowSupport: "সহায়তা", valSupport: "ASI Bini · YouTube · TikTok",
-        robotSection: "🤖 গ্রাম রোবট AI (2×4 · 8 ধরন)", agendaSection: "📢 ভোট ও সভা",
-        sendAgendaBtn: "রোবটে পাঠান", miningSection: "⚡ যৌথ মাইনিং",
-        poolLabel: "মাইনিং পুল", poolSub: "প্রতিদিন যুক্ত হয়।", mineBtn: "মাইনিং (+10π)",
-        robotCostLabel: "🤖 রোবট রক্ষণাবেক্ষণ (60%)", allowanceLabel: "👵 বাসিন্দা ভাতা (40%)",
-        asiMenu: "🎧 ASI Bini সহায়তা", footerCopy: "© 2026 HK-WEB3 · ২৫ ভাষা",
-        walletLabel: "পুল ওয়ালেট: " + POOL_WALLET, walletBoxTitle: "পুল ওয়ালেট",
-        asiTitle: "🎧 ASI Bini সহায়তা", asiDesc: "মেরামত ও মাইনিং প্রশ্ন পাঠান।",
-        asiPlaceholder: "প্রশ্ন লিখুন...",
-        asiGreeting: "Bini: সহায়তার জন্য প্রস্তুত।\nBini এবং খেলাধুলা সবসময় সাহায্য করে!",
-        asiReply: "Bini: অনুরোধ নথিভুক্ত হয়েছে।", userPrefix: "সদস্য", sendBtn: "পাঠান",
-        voteBtn: "হ্যাঁ", votedBtn: "ভোট দেওয়া হয়েছে", menuTitle: "☰ HK-WEB3 মেনু",
-        menuCopyWallet: "💳 কপি করুন", menuSeniorBank: "🏦 ৬০+ ব্যাংকিং", menuWhitepaper: "📘 শ্বেতপত্র ৫০",
-        menuFaq: "❓ FAQ ২০", menuResetVotes: "🔄 রিসেট", closeBtn: "বন্ধ করুন",
-        voteToast: "ভোট গৃহীত।", mineToast: "+10π যুক্ত!", sendToast: "পাঠানো হয়েছে",
-        copyToast: "কপি হয়েছে।", resetToast: "রিসেট হয়েছে।", robotExec: "চালু।",
-        seniorBankBody: "৬০+ ব্যাংকিং।", whitepaperBody: "৬০% / ৪০%।", faqBody: "Pi SDK।"
-      }),
-      "bn-BD": makePack({
-        motto: "একসাথে গড়া ডিজিটাল গ্রাম · বাংলাদেশ — HK-WEB3",
-        tableTitle: "📊 প্ল্যাটফর্ম সারসংক্ষেপ", colItem: "বিষয়", colDesc: "বিস্তারিত",
-        rowProject: "ব্র্যান্ড", valProject: "HK-WEB3 বাংলাদেশ DAO",
-        rowRole: "কাজ", valRole: "রোবট · ভোট · মাইনিং",
-        rowLang: "ভাষা", valLang: "২৫টি ভাষা", rowSupport: "সহায়তা", valSupport: "ASI Bini · YouTube · TikTok",
-        robotSection: "🤖 গ্রাম রোবট AI (2×4 · 8 ধরন)", agendaSection: "📢 ভোট ও সভা",
-        sendAgendaBtn: "রোবটে পাঠান", miningSection: "⚡ যৌথ মাইনিং",
-        poolLabel: "মাইনিং পুল", poolSub: "প্রতিদিন যুক্ত হয়।", mineBtn: "মাইনিং (+10π)",
-        robotCostLabel: "🤖 রোবট রক্ষণাবেক্ষণ (60%)", allowanceLabel: "👵 বাসিন্দা ভাতা (40%)",
-        asiMenu: "🎧 ASI Bini সহায়তা", footerCopy: "© 2026 HK-WEB3 বাংলাদেশ",
-        walletLabel: "পুল ওয়ালেট: " + POOL_WALLET, walletBoxTitle: "পুল ওয়ালেট",
-        asiTitle: "🎧 ASI Bini সহায়তা", asiDesc: "মেরামত ও মাইনিং প্রশ্ন পাঠান।",
-        asiPlaceholder: "প্রশ্ন লিখুন...",
-        asiGreeting: "Bini: সহায়তার জন্য প্রস্তুত।\nBini এবং খেলাধুলা সবসময় সাহায্য করে!",
-        asiReply: "Bini: অনুরোধ নথিভুক্ত হয়েছে।", userPrefix: "সদস্য", sendBtn: "পাঠান",
-        voteBtn: "হ্যাঁ", votedBtn: "ভোট দেওয়া হয়েছে", menuTitle: "☰ HK-WEB3 মেনু",
-        menuCopyWallet: "💳 কপি করুন", menuSeniorBank: "🏦 ৬০+ ব্যাংকিং", menuWhitepaper: "📘 শ্বেতপত্র ৫০",
-        menuFaq: "❓ FAQ ২০", menuResetVotes: "🔄 রিসেট", closeBtn: "বন্ধ করুন",
-        voteToast: "ভোট গৃহীত।", mineToast: "+10π যুক্ত!", sendToast: "পাঠানো হয়েছে",
-        copyToast: "কপি হয়েছে।", resetToast: "রিসেট হয়েছে।", robotExec: "চালু।",
-        seniorBankBody: "৬০+ ব্যাংকিং।", whitepaperBody: "৬০% / ৪০%।", faqBody: "Pi SDK।"
-      }),
-      uz: makePack({
-        motto: "Birgalikdagi raqamli qishloq — HK-WEB3",
-        tableTitle: "📊 Platforma xulosasi", colItem: "Boʻlim", colDesc: "Tafsilot",
-        rowProject: "Brend", valProject: "HK-WEB3 Qishloq DAO",
-        rowRole: "Funksiya", valRole: "Robot · Ovoz · Mayning",
-        rowLang: "Tillar", valLang: "25 til", rowSupport: "Yordam", valSupport: "ASI Bini · YouTube · TikTok",
-        robotSection: "🤖 Qishloq robotlari (2×4 · 8 tur)", agendaSection: "📢 Ovoz berish",
-        sendAgendaBtn: "Robotga yuborish", miningSection: "⚡ Umumiy mayning",
-        poolLabel: "Mayning puli", poolSub: "Har kuni yigʻiladi.", mineBtn: "Mayning (+10π)",
-        robotCostLabel: "🤖 Robot servisi (60%)", allowanceLabel: "👵 Aholi fondi (40%)",
-        asiMenu: "🎧 ASI Bini yordami", footerCopy: "© 2026 HK-WEB3 · 25 til",
-        walletLabel: "Pul hamyoni: " + POOL_WALLET, walletBoxTitle: "Pul hamyoni",
-        asiTitle: "🎧 ASI Bini yordami", asiDesc: "Servis va mayning savollari.",
-        asiPlaceholder: "Savol yozing...",
-        asiGreeting: "Bini: Yordamga tayyor.\nBini va sport doim yordam beradi!",
-        asiReply: "Bini: Soʻrov qabul qilindi.", userPrefix: "Aʼzo", sendBtn: "Yuborish",
-        voteBtn: "Ha", votedBtn: "Ovoz berildi", menuTitle: "☰ HK-WEB3 menyu",
-        menuCopyWallet: "💳 Nusxalash", menuSeniorBank: "🏦 60+ Bank", menuWhitepaper: "📘 Oq qogʻoz 50",
-        menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 Tiklash", closeBtn: "Yopish",
-        voteToast: "Ovoz saqlandi.", mineToast: "+10π qoʻshildi!", sendToast: "Yuborildi",
-        copyToast: "Nusxalandi.", resetToast: "Tiklandi.", robotExec: "ishga tushdi.",
-        seniorBankBody: "60+ banking.", whitepaperBody: "60% / 40%.", faqBody: "Pi SDK."
-      }),
-      fil: makePack({
-        motto: "Sama-samang digital na nayon — HK-WEB3",
-        tableTitle: "📊 Buod ng Platform", colItem: "Aytem", colDesc: "Detalye",
-        rowProject: "Brand", valProject: "HK-WEB3 Nayon DAO",
-        rowRole: "Gamit", valRole: "Robot · Boto · Mining",
-        rowLang: "Wika", valLang: "25 wika", rowSupport: "Suporta", valSupport: "ASI Bini · YouTube · TikTok",
-        robotSection: "🤖 AI Robots (2×4 · 8 uri)", agendaSection: "📢 Pagboto ng Residente",
-        sendAgendaBtn: "Ipadala sa Robot", miningSection: "⚡ Sama-samang Mining",
-        poolLabel: "Mining Pool", poolSub: "Araw-araw na ipon.", mineBtn: "Mining (+10π)",
-        robotCostLabel: "🤖 Serbisyo sa Robot (60%)", allowanceLabel: "👵 Allowance (40%)",
-        asiMenu: "🎧 Suporta ng ASI Bini", footerCopy: "© 2026 HK-WEB3 · 25 wika",
-        walletLabel: "Pool Wallet: " + POOL_WALLET, walletBoxTitle: "Pool Wallet",
-        asiTitle: "🎧 Suporta ng ASI Bini", asiDesc: "Magpadala ng tanong sa A/S at mining.",
-        asiPlaceholder: "Mag-type...",
-        asiGreeting: "Bini: Handang tumulong sa A/S at mining.\nBini at sports laging tumutulong!",
-        asiReply: "Bini: Naitala ang kahilingan.", userPrefix: "Miyembro", sendBtn: "Ipadala",
-        voteBtn: "Oo", votedBtn: "Nakaboto", menuTitle: "☰ Menu ng HK-WEB3",
-        menuCopyWallet: "💳 Kopyahin", menuSeniorBank: "🏦 60+ Banking", menuWhitepaper: "📘 Whitepaper 50",
-        menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 I-reset", closeBtn: "Isara",
-        voteToast: "Naitala ang boto.", mineToast: "+10π nadagdag!", sendToast: "Naipadala",
-        copyToast: "Nakopya.", resetToast: "Na-reset.", robotExec: "gumagana.",
-        seniorBankBody: "60+ banking.", whitepaperBody: "60% / 40%.", faqBody: "Pi SDK."
-      })
+    const I18N = {
+      ko: {
+        title: "HKWB Web3 디지털 뱅크",
+        subtitle: "Pi Network 분산 금융 허브 · hkwb.world",
+        connectPi: "Pi 지갑 연결",
+        robotOpLabel: "로봇 운영 정비",
+        robotOpSub: "정상 가동 · 자동 유지보수",
+        jointUseLabel: "공동 활용률",
+        jointUseSub: "생태계 리소스 공유 중",
+        baseInterestLabel: "기본 이자 (2초 자동 갱신)",
+        baseInterestSub: "2초마다 실시간 누적 중",
+        lpWalletTitle: "유동성풀 지갑 (Liquidity Pool)",
+        piPayBtn: "1 π 예치 결제 테스트",
+        qrTitle: "QR 코드",
+        qrDesc: "스캔하여 지갑 연결",
+        patternTitle: "패턴 잠금",
+        nodesTitle: "10대 분산 연동망 (5×2)",
+        ratesTitle: "기간별 예치 이율표 (+2%p 우대)",
+        biniTitle: "ASI 삐니 고객센터"
+      },
+      en: {
+        title: "HKWB Web3 Digital Bank",
+        subtitle: "Pi Network Decentralized Finance · hkwb.world",
+        connectPi: "Connect Pi",
+        robotOpLabel: "Robot Ops & Maintenance",
+        robotOpSub: "Operational · Auto Care",
+        jointUseLabel: "Shared Utilization",
+        jointUseSub: "Ecosystem Resources Active",
+        baseInterestLabel: "Base Interest (2s Live)",
+        baseInterestSub: "Updating every 2 seconds",
+        lpWalletTitle: "Liquidity Pool Wallet",
+        piPayBtn: "Test 1 π Deposit",
+        qrTitle: "QR Code",
+        qrDesc: "Scan to link wallet",
+        patternTitle: "Pattern Lock",
+        nodesTitle: "10 Distributed Nodes (5×2)",
+        ratesTitle: "Deposit Interest Rates (+2%p)",
+        biniTitle: "ASI Bini Support"
+      },
+      ja: {
+        title: "HKWB Web3 デジタルバンク",
+        subtitle: "Pi Network 分散金融ハブ · hkwb.world",
+        connectPi: "Pi ウォレット接続",
+        robotOpLabel: "ロボット運営整備",
+        robotOpSub: "正常稼働 · 自動保守",
+        jointUseLabel: "共同活用率",
+        jointUseSub: "エコシステム共有中",
+        baseInterestLabel: "基本利息 (2秒更新)",
+        baseInterestSub: "2秒ごとにリアルタイム累積",
+        lpWalletTitle: "流動性プールウォレット",
+        piPayBtn: "1 π 預入テスト",
+        qrTitle: "QRコード",
+        qrDesc: "スキャンして接続",
+        patternTitle: "パターンロック",
+        nodesTitle: "10大分散ネットワーク (5×2)",
+        ratesTitle: "期間別預金金利 (+2%p)",
+        biniTitle: "ASI ピニ カスタマー"
+      },
+      zh: {
+        title: "HKWB Web3 数字银行",
+        subtitle: "Pi Network 去中心化金融 · hkwb.world",
+        connectPi: "连接 Pi 钱包",
+        robotOpLabel: "机器人运维",
+        robotOpSub: "正常运行 · 自动维护",
+        jointUseLabel: "共同利用率",
+        jointUseSub: "生态资源共享中",
+        baseInterestLabel: "基础利息 (2秒更新)",
+        baseInterestSub: "每2秒实时累计",
+        lpWalletTitle: "流动性池钱包",
+        piPayBtn: "1 π 存入测试",
+        qrTitle: "二维码",
+        qrDesc: "扫码连接钱包",
+        patternTitle: "图案锁",
+        nodesTitle: "10大分布式节点 (5×2)",
+        ratesTitle: "定期存款利率 (+2%p)",
+        biniTitle: "ASI 삐니 客服"
+      }
     };
-
-    const defaultState = {
-      lang: "ko",
-      pool: 1450.2,
-      robotCost: 870.12,
-      allowance: 580.08,
-      agendas: [{ id: 1, voted: false }, { id: 2, voted: false }, { id: 3, voted: false }],
-      asiMessages: []
-    };
-
-    let state = defaultState;
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-      if (saved && Array.isArray(saved.agendas)) state = { ...defaultState, ...saved };
-    } catch (_) {}
-
-    function save() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove("show"), 2300);
-    }
-
-    function openDrawer(open) {
-      document.getElementById("drawerBackdrop").classList.toggle("open", open);
-      document.getElementById("drawer").classList.toggle("open", open);
-    }
-
-    function openModal(title, body) {
-      document.getElementById("modalTitle").textContent = title;
-      document.getElementById("modalBody").textContent = body;
-      document.getElementById("infoModal").classList.add("open");
-    }
-
-    function renderAsiLog(dict) {
-      const log = document.getElementById("asiLog");
-      const items = state.asiMessages.length ? state.asiMessages : [dict.asiGreeting];
-      log.innerHTML = items.map((m) => `<div style="margin-bottom:6px;">${m}</div>`).join("");
-      log.scrollTop = log.scrollHeight;
-    }
-
-    function openAsiModal() {
-      openDrawer(false);
-      renderAsiLog(getDict());
-      document.getElementById("asiModal").classList.add("open");
-    }
-
-    function getMeta() {
-      return LANGS_25.find(([c]) => c === state.lang) || LANGS_25[0];
-    }
-
-    function getDict() {
-      return DICT_25[state.lang] || DICT_25.ko;
-    }
-
-    function renderRobots(dict) {
-      const grid = document.getElementById("robotGrid");
-      grid.innerHTML = dict.robots.map(([name, desc], idx) => `
-        <div class="robot-card" data-name="${name}">
-          <div class="robot-icon">${ROBOT_ICONS[idx]}</div>
-          <div class="robot-name">${name}</div>
-          <div class="robot-desc">${desc}</div>
-        </div>
-      `).join("");
-      grid.querySelectorAll(".robot-card").forEach((el) => {
-        el.onclick = () => showToast(`${el.dataset.name} · ${dict.robotExec}`);
-      });
-    }
-
-    function renderAgendas(dict) {
-      const list = document.getElementById("agendaList");
-      list.innerHTML = state.agendas.map((a, idx) => {
-        const [title, desc] = dict.agendas[idx];
-        return `
-          <div class="agenda-item">
-            <div class="agenda-text">
-              <div class="agenda-title">${title}</div>
-              <div class="agenda-desc">${desc}</div>
-            </div>
-            <button class="${a.voted ? "btn-cyan" : "btn-gold"}" data-id="${a.id}">
-              ${a.voted ? dict.votedBtn : dict.voteBtn}
-            </button>
-          </div>
-        `;
-      }).join("");
-      list.querySelectorAll("button[data-id]").forEach((btn) => {
-        btn.onclick = () => {
-          const item = state.agendas.find((x) => x.id === Number(btn.dataset.id));
-          if (item && !item.voted) {
-            item.voted = true;
-            save();
-            renderAgendas(getDict());
-            showToast(getDict().voteToast);
-          }
-        };
-      });
-    }
-
-    function renderFunds(locale) {
-      document.getElementById("poolBalance").textContent = `${state.pool.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} π`;
-      document.getElementById("robotCost").textContent = `${state.robotCost.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} π`;
-      document.getElementById("allowance").textContent = `${state.allowance.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} π`;
-    }
-
-    function applyLang() {
-      const [code, , locale, isRtl] = getMeta();
-      const dict = getDict();
-      document.documentElement.lang = code;
-      document.documentElement.dir = isRtl ? "rtl" : "ltr";
-      document.title = `${dict.appTitle} | HK-WEB3`;
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.dataset.i18n;
-        if (dict[key]) el.textContent = dict[key];
-      });
-      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
-        const key = el.dataset.i18nPlaceholder;
-        if (dict[key]) el.placeholder = dict[key];
-      });
-      renderRobots(dict);
-      renderAgendas(dict);
-      renderFunds(locale);
-      renderAsiLog(dict);
-    }
 
     const langSelect = document.getElementById("langSelect");
-    LANGS_25.forEach(([code, label], idx) => {
+    LANG_LIST.forEach(([code, name]) => {
       const opt = document.createElement("option");
       opt.value = code;
-      opt.textContent = `${idx + 1}. ${label}`;
-      if (code === state.lang) opt.selected = true;
+      opt.textContent = name;
       langSelect.appendChild(opt);
     });
 
-    langSelect.addEventListener("change", () => {
-      state.lang = langSelect.value;
-      save();
-      applyLang();
+    function applyLanguage(code) {
+      const dict = I18N[code] || I18N["en"];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      localStorage.setItem("hkwb_lang_v2", code);
+    }
+
+    langSelect.addEventListener("change", (e) => applyLanguage(e.target.value));
+    const savedLang = localStorage.getItem("hkwb_lang_v2") || "ko";
+    langSelect.value = savedLang;
+    applyLanguage(savedLang);
+
+    /* =====================================================================
+       2. 기본 이자 2초마다 자동 상승 로직
+       ===================================================================== */
+    let liveInterest = 1.000000;
+    const liveInterestEl = document.getElementById("liveInterestValue");
+    setInterval(() => {
+      liveInterest += 0.000125;
+      liveInterestEl.textContent = liveInterest.toFixed(6) + " π";
+    }, 2000);
+
+    /* =====================================================================
+       3. 아코디언 토글 (+ / - 전환)
+       ===================================================================== */
+    function toggleAcc(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.toggle("open");
+      const icon = el.querySelector(".acc-icon");
+      if (icon) icon.textContent = el.classList.contains("open") ? "-" : "+";
+    }
+
+    /* =====================================================================
+       4. QR 목업 생성
+       ===================================================================== */
+    const qrMock = document.getElementById("qrMock");
+    const qrPattern = [1,1,1,0,1, 1,0,1,1,0, 1,1,1,0,1, 0,1,0,1,1, 1,0,1,1,1];
+    qrPattern.forEach((v) => {
+      const cell = document.createElement("div");
+      cell.className = "qr-cell" + (v ? "" : " empty");
+      qrMock.appendChild(cell);
     });
 
-    document.getElementById("hamburgerBtn").onclick = () => openDrawer(true);
-    document.getElementById("closeDrawerBtn").onclick = () => openDrawer(false);
-    document.getElementById("drawerBackdrop").onclick = () => openDrawer(false);
+    /* =====================================================================
+       5. 선 그리기 패턴 잠금 (2회 등록 -> 1회 검증 -> 자동 초기화)
+       ===================================================================== */
+    const canvas = document.getElementById("patternCanvas");
+    const ctx = canvas.getContext("2d");
+    const nodes = [];
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 3; c++) {
+        nodes.push({ x: 25 + c * 42.5, y: 25 + r * 42.5, id: r * 3 + c });
+      }
+    }
+    let selected = [];
+    let drawing = false;
+    let firstPattern = null;
+    let savedPattern = localStorage.getItem("hkwb_pattern_v2");
 
-    document.getElementById("openAsiBtn").onclick = openAsiModal;
-    document.getElementById("menuAsi").onclick = openAsiModal;
-    document.getElementById("closeAsiBtn").onclick = () => {
-      document.getElementById("asiModal").classList.remove("open");
-    };
-    document.getElementById("asiSendBtn").onclick = () => {
-      const input = document.getElementById("asiInput");
+    function drawPattern() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (selected.length > 1) {
+        ctx.strokeStyle = "#f5c542";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        selected.forEach((idx, i) => {
+          const p = nodes[idx];
+          if (i === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        });
+        ctx.stroke();
+      }
+      nodes.forEach((p, idx) => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, selected.includes(idx) ? 8 : 5, 0, Math.PI * 2);
+        ctx.fillStyle = selected.includes(idx) ? "#f5c542" : "#64748b";
+        ctx.fill();
+      });
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const t = e.touches ? e.touches[0] : e;
+      return { x: t.clientX - rect.left, y: t.clientY - rect.top };
+    }
+
+    function hitNode(pos) {
+      nodes.forEach((p, idx) => {
+        if (!selected.includes(idx) && Math.hypot(pos.x - p.x, pos.y - p.y) < 18) {
+          selected.push(idx);
+        }
+      });
+    }
+
+    function endDraw() {
+      if (!drawing) return;
+      drawing = false;
+      const status = document.getElementById("patternStatus");
+      const key = selected.join("-");
+      if (selected.length >= 2) {
+        if (!savedPattern) {
+          if (!firstPattern) {
+            firstPattern = key;
+            status.textContent = "한 번 더 그려 확인하세요";
+          } else if (firstPattern === key) {
+            savedPattern = key;
+            localStorage.setItem("hkwb_pattern_v2", key);
+            status.textContent = "패턴 등록 완료!";
+          } else {
+            firstPattern = null;
+            status.textContent = "불일치! 다시 2회 입력하세요";
+          }
+        } else {
+          status.textContent = savedPattern === key ? "인증 성공!" : "패턴이 다릅니다";
+        }
+      }
+      setTimeout(() => {
+        selected = [];
+        drawPattern();
+      }, 350);
+    }
+
+    canvas.addEventListener("mousedown", (e) => { drawing = true; hitNode(getPos(e)); drawPattern(); });
+    canvas.addEventListener("mousemove", (e) => { if (!drawing) return; hitNode(getPos(e)); drawPattern(); });
+    window.addEventListener("mouseup", endDraw);
+    canvas.addEventListener("touchstart", (e) => { e.preventDefault(); drawing = true; hitNode(getPos(e)); drawPattern(); });
+    canvas.addEventListener("touchmove", (e) => { e.preventDefault(); if (!drawing) return; hitNode(getPos(e)); drawPattern(); });
+    canvas.addEventListener("touchend", endDraw);
+
+    function resetPattern() {
+      savedPattern = null;
+      firstPattern = null;
+      localStorage.removeItem("hkwb_pattern_v2");
+      document.getElementById("patternStatus").textContent = "패턴을 그려 등록하세요 (2회)";
+      drawPattern();
+    }
+    drawPattern();
+
+    /* =====================================================================
+       6. Pi SDK 연동 & 콜백
+       ===================================================================== */
+    if (window.Pi) {
+      Pi.init({ version: "2.0", sandbox: true });
+    }
+
+    document.getElementById("piAuthBtn").addEventListener("click", async () => {
+      if (!window.Pi) {
+        alert("Pi Browser에서 접속해 주세요.");
+        return;
+      }
+      try {
+        const auth = await Pi.authenticate(["username", "payments"], () => {});
+        document.getElementById("userStatus").textContent = "연결됨: @" + auth.user.username;
+      } catch (err) {
+        alert("연결 취소 또는 오류: " + err.message);
+      }
+    });
+
+    document.getElementById("piPayBtn").addEventListener("click", () => {
+      if (!window.Pi) {
+        alert("Pi Browser에서 결제를 진행할 수 있습니다.");
+        return;
+      }
+      Pi.createPayment(
+        {
+          amount: 1,
+          memo: "HKWB 유동성풀 예치 테스트",
+          metadata: { pool: "HKWB_LP" }
+        },
+        {
+          onReadyForServerApproval: (paymentId) => console.log("Approve:", paymentId),
+          onReadyForServerCompletion: (paymentId, txid) => console.log("Complete:", paymentId, txid),
+          onCancel: (paymentId) => console.log("Cancel:", paymentId),
+          onError: (error) => console.error("Error:", error)
+        }
+      );
+    });
+
+    /* =====================================================================
+       7. ASI 삐니 채팅
+       ===================================================================== */
+    function sendChat() {
+      const input = document.getElementById("chatInput");
+      const log = document.getElementById("chatLog");
       const text = input.value.trim();
       if (!text) return;
-      const dict = getDict();
-      state.asiMessages.push(`${dict.userPrefix}: ${text}`, dict.asiReply);
+      log.innerHTML += `<div><strong style="color:var(--cyan);">나:</strong> ${text}</div>`;
+      log.innerHTML += `<div><strong style="color:var(--gold);">삐니:</strong> 요청하신 내용을 확인했습니다. 기본 이자는 2초마다 자동 누적되고 있습니다.</div>`;
       input.value = "";
-      save();
-      renderAsiLog(dict);
-    };
-
-    document.getElementById("menuCopyWallet").onclick = async () => {
-      try { await navigator.clipboard.writeText(POOL_WALLET); } catch (_) {}
-      openDrawer(false);
-      showToast(getDict().copyToast);
-    };
-    document.getElementById("menuSeniorBank").onclick = () => {
-      const d = getDict();
-      openDrawer(false);
-      openModal(d.menuSeniorBank, d.seniorBankBody);
-    };
-    document.getElementById("menuWhitepaper").onclick = () => {
-      const d = getDict();
-      openDrawer(false);
-      openModal(d.menuWhitepaper, d.whitepaperBody);
-    };
-    document.getElementById("menuFaq").onclick = () => {
-      const d = getDict();
-      openDrawer(false);
-      openModal(d.menuFaq, d.faqBody);
-    };
-    document.getElementById("menuResetVotes").onclick = () => {
-      state.agendas.forEach((a) => { a.voted = false; });
-      save();
-      renderAgendas(getDict());
-      openDrawer(false);
-      showToast(getDict().resetToast);
-    };
-    document.getElementById("closeModalBtn").onclick = () => {
-      document.getElementById("infoModal").classList.remove("open");
-    };
-
-    document.getElementById("mineBtn").onclick = () => {
-      const [, , locale] = getMeta();
-      state.pool += 10;
-      state.robotCost += 6;
-      state.allowance += 4;
-      save();
-      renderFunds(locale);
-      showToast(getDict().mineToast);
-    };
-
-    document.getElementById("sendAgendaBtn").onclick = () => {
-      showToast(`${getDict().sendToast} (${POOL_WALLET.slice(0, 8)}...)`);
-    };
-
-    try { if (window.Pi) Pi.init({ version: "2.0", sandbox: false }); } catch (_) {}
-    applyLang();
+      log.scrollTop = log.scrollHeight;
+    }
   </script>
 </body>
 </html>
+
+
