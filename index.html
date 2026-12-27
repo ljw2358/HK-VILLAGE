@@ -272,7 +272,7 @@
         </div>
       </div>
       <div class="lang-wrap">
-        <span class="lang-badge">24개 선택</span>
+        <span class="lang-badge">25개국어</span>
         <select class="lang-select" id="langSelect" aria-label="Language"></select>
       </div>
     </header>
@@ -339,11 +339,11 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "hk_web3_village_24_v1";
+    const STORAGE_KEY = "hk_web3_village_25_v1";
     const POOL_WALLET = "GDDXKZGAX77BE4J3DELSOXNEPR6NUBCVRJSSYY5I2Q4SJXZ5TNUUPJQC";
     const ROBOT_ICONS = ["🛒", "🧭", "👵", "💊", "🧹", "🏥", "💬", "🚨"];
 
-    const LANGS_24 = [
+    const LANGS_25 = [
       ["ko", "한글", "ko-KR", false],
       ["en", "영어", "en-US", false],
       ["zh", "중국어", "zh-CN", false],
@@ -352,6 +352,7 @@
       ["vi", "베트남어", "vi-VN", false],
       ["th", "태국어", "th-TH", false],
       ["id", "인도네시아어", "id-ID", false],
+      ["ar", "아랍어", "ar-SA", true],
       ["ar-PS", "팔레스타인어", "ar-PS", true],
       ["de", "독일어", "de-DE", false],
       ["it", "이태리어", "it-IT", false],
@@ -440,7 +441,7 @@
       ]
     };
 
-    const DICT_24 = {
+    const DICT_25 = {
       ko: KO,
       en: EN,
       "en-NG": { ...EN, appTitle: "HK-WEB3 Nigeria Village", appSubtitle: "2×4 Robots · Community DAO · π Pool" },
@@ -492,6 +493,11 @@
         ...EN,
         appTitle: "HK-WEB3 Desa", appSubtitle: "Robot 2×4 · Tata Kelola · Mining",
         mineBtn: "Mining (+10π)", voteBtn: "Setuju", votedBtn: "Sudah Vote"
+      },
+      ar: {
+        ...EN,
+        appTitle: "منصة HK-WEB3 للقرية", appSubtitle: "روبوت 2×4 · حوكمة · تعدين جماعي",
+        mineBtn: "تعدين جماعي (+10π)", voteBtn: "نعم", votedBtn: "تم التصويت", closeBtn: "إغلاق"
       },
       "ar-PS": {
         ...EN,
@@ -551,11 +557,11 @@
     }
 
     function getMeta() {
-      return LANGS_24.find(([c]) => c === state.lang) || LANGS_24[0];
+      return LANGS_25.find(([c]) => c === state.lang) || LANGS_25[0];
     }
 
     function getDict() {
-      return DICT_24[state.lang] || KO;
+      return DICT_25[state.lang] || KO;
     }
 
     function renderRobots(dict) {
@@ -623,7 +629,7 @@
     }
 
     const langSelect = document.getElementById("langSelect");
-    LANGS_24.forEach(([code, label], idx) => {
+    LANGS_25.forEach(([code, label], idx) => {
       const opt = document.createElement("option");
       opt.value = code;
       opt.textContent = `${idx + 1}. ${label}`;
