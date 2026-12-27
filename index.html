@@ -511,7 +511,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "hk_web3_village_25_vi_fix_v5";
+    const STORAGE_KEY = "hk_web3_village_25_all_full_v6";
     const POOL_WALLET = "GDDXKZGAX77BE4J3DELSOXNEPR6NUBCVRJSSYY5I2Q4SJXZ5TNUUPJQC";
     const ROBOT_ICONS = ["🛒", "🧭", "👵", "💊", "🧹", "🏥", "💬", "🚨"];
 
@@ -543,100 +543,155 @@
       ["fil", "필리핀어", "fil-PH", false]
     ];
 
-    const KO = {
-      appTitle: "HK-WEB3",
-      motto: "함께 나누는 디지털 마을, 주민이 주인 되는 HK-WEB3",
-      tableTitle: "📊 플랫폼 핵심 요약 정보", colItem: "구분", colDesc: "상세 정보",
-      rowProject: "브랜드", valProject: "HK-WEB3 마을 자치 DAO",
-      rowRole: "기능", valRole: "로봇 서비스 · 거버넌스 투표 · 채굴 순환",
-      rowLang: "지원 언어", valLang: "25개국어 (뼈속까지 자동 번역)",
-      rowSupport: "고객 지원", valSupport: "ASI 삐니 · 유튜브 · 틱톡",
-      robotSection: "🤖 마을 로봇 AI 서비스 (2×4 · 8종)",
-      agendaSection: "📢 주민 거버넌스 회의 및 안건 투표",
-      sendAgendaBtn: "안건 결과 마을 로봇 전송",
-      miningSection: "⚡ 단체 채굴 리워드 및 기금 현황",
-      poolLabel: "마을 공동 채굴 풀", poolSub: "투표 참여 및 단체 채굴로 매일 적립됩니다.",
-      mineBtn: "단체 채굴 참여하기 (+10π)",
-      robotCostLabel: "🤖 로봇 운영·정비 비용 (60%)", allowanceLabel: "👵 주민 공통 활동 용돈 (40%)",
-      asiBtn: "🎧 ASI 삐니", ytBtn: "▶ 유튜브", ttBtn: "♪ 틱톡",
-      asiMenu: "🎧 ASI 삐니 고객센터 (A/S)",
-      footerCopy: "© 2026 HK-WEB3 · 혜공(ljw2358) · 25개국어 마을 자치 플랫폼",
-      walletLabel: "유동성풀 지갑: " + POOL_WALLET, walletBoxTitle: "유동성풀 지갑",
-      asiTitle: "🎧 ASI 삐니 고객센터 (A/S)", asiDesc: "로봇 A/S, 투표 안내, 지갑·채굴 문의를 바로 남겨 주세요.",
-      asiPlaceholder: "문의 입력...",
-      asiGreeting: "삐니: 혜공 형님, 로봇 A/S나 채굴·지갑 문의 편하게 남겨 주세요.\n삐니와 스포츠, 언제나 도와줘!",
-      asiReply: "삐니: 접수 완료했어요. 마을 로봇 정비팀과 연결해 둘게요.",
-      userPrefix: "형님", sendBtn: "전송", voteBtn: "찬성 투표", votedBtn: "투표 완료",
-      menuTitle: "☰ HK-WEB3 메뉴", menuCopyWallet: "💳 유동성풀 지갑 복사",
-      menuSeniorBank: "🏦 60대 뱅킹 팝업 열기", menuWhitepaper: "📘 백서 50선 요약",
-      menuFaq: "❓ FAQ 20선 안내", menuResetVotes: "🔄 투표 상태 초기화", closeBtn: "닫기",
-      voteToast: "주민 투표에 참여하셨습니다.", mineToast: "단체 채굴 +10π 적립 완료!",
-      sendToast: "HK-ROBOT-01에 결의안 전송 완료", copyToast: "유동성풀 지갑이 복사되었습니다.",
-      resetToast: "투표 상태가 초기화되었습니다.", robotExec: "기능을 실행합니다.",
-      seniorBankBody: "60대 전용 큰 글씨 뱅킹 팝업입니다. 병원 동행·약 복용 알림·UBI 용돈을 관리합니다.",
-      whitepaperBody: "백서 50선: 공동 채굴 풀에서 로봇 정비 60%, 주민 활동 용돈 40%가 순환합니다.",
-      faqBody: "FAQ 20선: Pi 브라우저에서 Pi SDK가 작동하며 투표 결과가 로봇으로 전송됩니다.",
-      robots: [
-        ["장보기 AI", "필요 물품 자동 주문"], ["길 안내", "최적 경로 안내"],
-        ["노인 돌봄", "어르신 건강 케어"], ["약 복용 알림", "정시 투약 체크"],
-        ["청소 정리", "공간 위생 관리"], ["병원 동행", "진료 예약·이동"],
-        ["말벗 서비스", "정서 교감 대화"], ["긴급 구조", "위급 상황 알림"]
-      ],
-      agendas: [
-        ["단독주택 단지 제설 로봇 운영 안건", "겨울철 로봇 투입 기금 승인"],
-        ["어르신 말벗 AI 주기적 방문 안건", "주 5회 AI 돌봄 유지 결의"],
-        ["마을 공용 전기차 충전소 증설 안건", "공용 인프라 확충 투표"]
-      ]
-    };
+    const BASE_ROBOTS = [
+      ["Grocery AI", "Auto-order"], ["Navigation", "Best route"],
+      ["Senior Care", "Health care"], ["Med Alert", "Dose check"],
+      ["Cleaning", "Hygiene"], ["Clinic Escort", "Booking & ride"],
+      ["Companion", "Empathy chat"], ["Emergency", "Alert"]
+    ];
+    const BASE_AGENDAS = [
+      ["Snow-Clearing Ops", "Approve winter budget"],
+      ["Senior AI Visits", "Keep 5x/week care"],
+      ["EV Charger Expansion", "Vote on infrastructure"]
+    ];
 
-    const EN = {
-      appTitle: "HK-WEB3",
-      motto: "Digital village shared together, residents as owners — HK-WEB3",
-      tableTitle: "📊 Platform Core Summary", colItem: "Item", colDesc: "Details",
-      rowProject: "Brand", valProject: "HK-WEB3 Village DAO",
-      rowRole: "Function", valRole: "Robots · Governance · Mining",
-      rowLang: "Languages", valLang: "25 Languages (Full Sync)",
-      rowSupport: "Support", valSupport: "ASI Bini · YouTube · TikTok",
-      robotSection: "🤖 Village Robot AI Services (2×4 · 8 Types)",
-      agendaSection: "📢 Resident Governance & Voting",
-      sendAgendaBtn: "Send Result to Village Robot",
-      miningSection: "⚡ Collective Mining & Treasury",
-      poolLabel: "Village Collective Mining Pool", poolSub: "Accrued daily via voting and mining.",
-      mineBtn: "Join Collective Mining (+10π)",
-      robotCostLabel: "🤖 Robot Operations (60%)", allowanceLabel: "👵 Resident Allowance (40%)",
-      asiBtn: "🎧 ASI Bini", ytBtn: "▶ YouTube", ttBtn: "♪ TikTok",
-      asiMenu: "🎧 ASI Bini Support (A/S)",
-      footerCopy: "© 2026 HK-WEB3 · ljw2358 · 25-Language Village DAO",
-      walletLabel: "POOL WALLET: " + POOL_WALLET, walletBoxTitle: "POOL WALLET",
-      asiTitle: "🎧 ASI Bini Support (A/S)", asiDesc: "Send robot A/S, voting, wallet, or mining inquiries.",
-      asiPlaceholder: "Type inquiry...",
-      asiGreeting: "Bini: Ready for A/S or mining support.\nBini and sports, always ready to help!",
-      asiReply: "Bini: Ticket logged for the robot ops team.",
-      userPrefix: "User", sendBtn: "Send", voteBtn: "Vote Yes", votedBtn: "Voted",
-      menuTitle: "☰ HK-WEB3 Menu", menuCopyWallet: "💳 Copy Pool Wallet",
-      menuSeniorBank: "🏦 Open 60+ Banking Popup", menuWhitepaper: "📘 Whitepaper Top 50",
-      menuFaq: "❓ FAQ Top 20", menuResetVotes: "🔄 Reset Votes", closeBtn: "Close",
-      voteToast: "Vote recorded.", mineToast: "+10π credited!",
-      sendToast: "Sent to HK-ROBOT-01", copyToast: "Wallet copied.",
-      resetToast: "Votes reset.", robotExec: "launched.",
-      seniorBankBody: "Large-print banking popup for 60+ residents: escort, meds, and allowance.",
-      whitepaperBody: "Top 50: 60% robot maintenance and 40% resident allowance circulate from the pool.",
-      faqBody: "Top 20: Pi SDK runs in Pi Browser and sends governance outcomes to robots.",
-      robots: [
-        ["Grocery AI", "Auto-order"], ["Navigation", "Best route"],
-        ["Senior Care", "Health care"], ["Med Alert", "Dose check"],
-        ["Cleaning", "Hygiene"], ["Clinic Escort", "Booking & ride"],
-        ["Companion", "Empathy chat"], ["Emergency", "Alert"]
-      ],
-      agendas: [
-        ["Snow-Clearing Ops", "Approve winter budget"],
-        ["Senior AI Visits", "Keep 5x/week care"],
-        ["EV Charger Expansion", "Vote on infrastructure"]
-      ]
-    };
+    function makePack(p) {
+      return {
+        appTitle: "HK-WEB3",
+        motto: p.motto,
+        tableTitle: p.tableTitle,
+        colItem: p.colItem,
+        colDesc: p.colDesc,
+        rowProject: p.rowProject,
+        valProject: p.valProject,
+        rowRole: p.rowRole,
+        valRole: p.valRole,
+        rowLang: p.rowLang,
+        valLang: p.valLang,
+        rowSupport: p.rowSupport,
+        valSupport: p.valSupport,
+        robotSection: p.robotSection,
+        agendaSection: p.agendaSection,
+        sendAgendaBtn: p.sendAgendaBtn,
+        miningSection: p.miningSection,
+        poolLabel: p.poolLabel,
+        poolSub: p.poolSub,
+        mineBtn: p.mineBtn,
+        robotCostLabel: p.robotCostLabel,
+        allowanceLabel: p.allowanceLabel,
+        asiBtn: p.asiBtn || "🎧 ASI Bini",
+        ytBtn: p.ytBtn || "▶ YouTube",
+        ttBtn: p.ttBtn || "♪ TikTok",
+        asiMenu: p.asiMenu,
+        footerCopy: p.footerCopy,
+        walletLabel: p.walletLabel,
+        walletBoxTitle: p.walletBoxTitle,
+        asiTitle: p.asiTitle,
+        asiDesc: p.asiDesc,
+        asiPlaceholder: p.asiPlaceholder,
+        asiGreeting: p.asiGreeting,
+        asiReply: p.asiReply,
+        userPrefix: p.userPrefix,
+        sendBtn: p.sendBtn,
+        voteBtn: p.voteBtn,
+        votedBtn: p.votedBtn,
+        menuTitle: p.menuTitle,
+        menuCopyWallet: p.menuCopyWallet,
+        menuSeniorBank: p.menuSeniorBank,
+        menuWhitepaper: p.menuWhitepaper,
+        menuFaq: p.menuFaq,
+        menuResetVotes: p.menuResetVotes,
+        closeBtn: p.closeBtn,
+        voteToast: p.voteToast,
+        mineToast: p.mineToast,
+        sendToast: p.sendToast,
+        copyToast: p.copyToast,
+        resetToast: p.resetToast,
+        robotExec: p.robotExec,
+        seniorBankBody: p.seniorBankBody,
+        whitepaperBody: p.whitepaperBody,
+        faqBody: p.faqBody,
+        robots: p.robots || BASE_ROBOTS,
+        agendas: p.agendas || BASE_AGENDAS
+      };
+    }
 
-    const OVERRIDES = {
-      zh: {
+    const DICT_25 = {
+      ko: makePack({
+        motto: "함께 나누는 디지털 마을, 주민이 주인 되는 HK-WEB3",
+        tableTitle: "📊 플랫폼 핵심 요약 정보", colItem: "구분", colDesc: "상세 정보",
+        rowProject: "브랜드", valProject: "HK-WEB3 마을 자치 DAO",
+        rowRole: "기능", valRole: "로봇 서비스 · 거버넌스 투표 · 채굴 순환",
+        rowLang: "지원 언어", valLang: "25개국어 (뼈속까지 자동 번역)",
+        rowSupport: "고객 지원", valSupport: "ASI 삐니 · 유튜브 · 틱톡",
+        robotSection: "🤖 마을 로봇 AI 서비스 (2×4 · 8종)",
+        agendaSection: "📢 주민 거버넌스 회의 및 안건 투표",
+        sendAgendaBtn: "안건 결과 마을 로봇 전송",
+        miningSection: "⚡ 단체 채굴 리워드 및 기금 현황",
+        poolLabel: "마을 공동 채굴 풀", poolSub: "투표 참여 및 단체 채굴로 매일 적립됩니다.",
+        mineBtn: "단체 채굴 참여하기 (+10π)",
+        robotCostLabel: "🤖 로봇 운영·정비 비용 (60%)", allowanceLabel: "👵 주민 공통 활동 용돈 (40%)",
+        asiBtn: "🎧 ASI 삐니", ytBtn: "▶ 유튜브", ttBtn: "♪ 틱톡",
+        asiMenu: "🎧 ASI 삐니 고객센터 (A/S)",
+        footerCopy: "© 2026 HK-WEB3 · 혜공(ljw2358) · 25개국어 마을 자치 플랫폼",
+        walletLabel: "유동성풀 지갑: " + POOL_WALLET, walletBoxTitle: "유동성풀 지갑",
+        asiTitle: "🎧 ASI 삐니 고객센터 (A/S)", asiDesc: "로봇 A/S, 투표 안내, 지갑·채굴 문의를 바로 남겨 주세요.",
+        asiPlaceholder: "문의 입력...",
+        asiGreeting: "삐니: 혜공 형님, 로봇 A/S나 채굴·지갑 문의 편하게 남겨 주세요.\n삐니와 스포츠, 언제나 도와줘!",
+        asiReply: "삐니: 접수 완료했어요. 마을 로봇 정비팀과 연결해 둘게요.",
+        userPrefix: "형님", sendBtn: "전송", voteBtn: "찬성 투표", votedBtn: "투표 완료",
+        menuTitle: "☰ HK-WEB3 메뉴", menuCopyWallet: "💳 유동성풀 지갑 복사",
+        menuSeniorBank: "🏦 60대 뱅킹 팝업 열기", menuWhitepaper: "📘 백서 50선 요약",
+        menuFaq: "❓ FAQ 20선 안내", menuResetVotes: "🔄 투표 상태 초기화", closeBtn: "닫기",
+        voteToast: "주민 투표에 참여하셨습니다.", mineToast: "단체 채굴 +10π 적립 완료!",
+        sendToast: "HK-ROBOT-01에 결의안 전송 완료", copyToast: "유동성풀 지갑이 복사되었습니다.",
+        resetToast: "투표 상태가 초기화되었습니다.", robotExec: "기능을 실행합니다.",
+        seniorBankBody: "60대 전용 큰 글씨 뱅킹 팝업입니다. 병원 동행·약 복용 알림·UBI 용돈을 관리합니다.",
+        whitepaperBody: "백서 50선: 공동 채굴 풀에서 로봇 정비 60%, 주민 활동 용돈 40%가 순환합니다.",
+        faqBody: "FAQ 20선: Pi 브라우저에서 Pi SDK가 작동하며 투표 결과가 로봇으로 전송됩니다.",
+        robots: [
+          ["장보기 AI", "필요 물품 자동 주문"], ["길 안내", "최적 경로 안내"],
+          ["노인 돌봄", "어르신 건강 케어"], ["약 복용 알림", "정시 투약 체크"],
+          ["청소 정리", "공간 위생 관리"], ["병원 동행", "진료 예약·이동"],
+          ["말벗 서비스", "정서 교감 대화"], ["긴급 구조", "위급 상황 알림"]
+        ],
+        agendas: [
+          ["단독주택 단지 제설 로봇 운영 안건", "겨울철 로봇 투입 기금 승인"],
+          ["어르신 말벗 AI 주기적 방문 안건", "주 5회 AI 돌봄 유지 결의"],
+          ["마을 공용 전기차 충전소 증설 안건", "공용 인프라 확충 투표"]
+        ]
+      }),
+      en: makePack({
+        motto: "Digital village shared together, residents as owners — HK-WEB3",
+        tableTitle: "📊 Platform Core Summary", colItem: "Item", colDesc: "Details",
+        rowProject: "Brand", valProject: "HK-WEB3 Village DAO",
+        rowRole: "Function", valRole: "Robots · Governance · Mining",
+        rowLang: "Languages", valLang: "25 Languages (Full Sync)",
+        rowSupport: "Support", valSupport: "ASI Bini · YouTube · TikTok",
+        robotSection: "🤖 Village Robot AI Services (2×4 · 8 Types)",
+        agendaSection: "📢 Resident Governance & Voting",
+        sendAgendaBtn: "Send Result to Village Robot",
+        miningSection: "⚡ Collective Mining & Treasury",
+        poolLabel: "Village Collective Mining Pool", poolSub: "Accrued daily via voting and mining.",
+        mineBtn: "Join Collective Mining (+10π)",
+        robotCostLabel: "🤖 Robot Operations (60%)", allowanceLabel: "👵 Resident Allowance (40%)",
+        asiMenu: "🎧 ASI Bini Support (A/S)", footerCopy: "© 2026 HK-WEB3 · 25-Language Village DAO",
+        walletLabel: "POOL WALLET: " + POOL_WALLET, walletBoxTitle: "POOL WALLET",
+        asiTitle: "🎧 ASI Bini Support (A/S)", asiDesc: "Send robot A/S, voting, wallet, or mining inquiries.",
+        asiPlaceholder: "Type inquiry...",
+        asiGreeting: "Bini: Ready for A/S or mining support.\nBini and sports, always ready to help!",
+        asiReply: "Bini: Ticket logged for the robot ops team.",
+        userPrefix: "User", sendBtn: "Send", voteBtn: "Vote Yes", votedBtn: "Voted",
+        menuTitle: "☰ HK-WEB3 Menu", menuCopyWallet: "💳 Copy Pool Wallet",
+        menuSeniorBank: "🏦 Open 60+ Banking Popup", menuWhitepaper: "📘 Whitepaper Top 50",
+        menuFaq: "❓ FAQ Top 20", menuResetVotes: "🔄 Reset Votes", closeBtn: "Close",
+        voteToast: "Vote recorded.", mineToast: "+10π credited!",
+        sendToast: "Sent to HK-ROBOT-01", copyToast: "Wallet copied.",
+        resetToast: "Votes reset.", robotExec: "launched.",
+        seniorBankBody: "Large-print banking popup for 60+ residents.",
+        whitepaperBody: "60% robot maintenance, 40% resident allowance.", faqBody: "Pi SDK active."
+      }),
+      zh: makePack({
         motto: "共建共享数字村庄，居民当家作主的 HK-WEB3",
         tableTitle: "📊 平台核心摘要", colItem: "项目", colDesc: "详情",
         rowProject: "品牌", valProject: "HK-WEB3 村庄自治DAO",
@@ -657,10 +712,9 @@
         menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 重置投票", closeBtn: "关闭",
         voteToast: "已投票。", mineToast: "+10π已入账！", sendToast: "已发送至 HK-ROBOT-01",
         copyToast: "钱包已复制。", resetToast: "投票已重置。", robotExec: "启动",
-        robots: [["采购AI","自动下单"],["导引","最优路线"],["照护","健康关怀"],["用药","定时提醒"],["清洁","卫生管理"],["陪诊","预约接送"],["陪伴","情感对话"],["救援","紧急告警"]],
-        agendas: [["除雪机器人案","冬季预算"],["陪伴AI走访","每周5次"],["充电桩扩容","基建投票"]]
-      },
-      ja: {
+        seniorBankBody: "60岁以上大字版银行弹窗。", whitepaperBody: "60%运维，40%津贴。", faqBody: "支持 Pi SDK。"
+      }),
+      ja: makePack({
         motto: "共に分かち合うデジタル村、住民が主役の HK-WEB3",
         tableTitle: "📊 プラットフォーム概要", colItem: "項目", colDesc: "詳細",
         rowProject: "ブランド", valProject: "HK-WEB3 村自治DAO",
@@ -681,10 +735,9 @@
         menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 投票リセット", closeBtn: "閉じる",
         voteToast: "投票完了。", mineToast: "+10π反映！", sendToast: "HK-ROBOT-01へ送信完了",
         copyToast: "コピー済。", resetToast: "リセット済。", robotExec: "起動",
-        robots: [["買い物AI","自動注文"],["道案内","最適経路"],["見守り","健康ケア"],["服薬","定時通知"],["清掃","衛生管理"],["病院同行","予約移動"],["話し相手","対話支援"],["緊急救助","即通知"]],
-        agendas: [["除雪案","冬予算承認"],["訪問AI","週5回ケア"],["EV増設","投票"]]
-      },
-      ru: {
+        seniorBankBody: "60代向け大文字バンキング。", whitepaperBody: "整備60%・手当40%。", faqBody: "Pi SDK対応。"
+      }),
+      ru: makePack({
         motto: "Цифровая деревня вместе — HK-WEB3",
         tableTitle: "📊 Сводка платформы", colItem: "Раздел", colDesc: "Детали",
         rowProject: "Бренд", valProject: "DAO деревни HK-WEB3",
@@ -705,10 +758,9 @@
         menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 Сброс голосов", closeBtn: "Закрыть",
         voteToast: "Голос учтён.", mineToast: "+10π начислено!", sendToast: "Отправлено в HK-ROBOT-01",
         copyToast: "Кошелёк скопирован.", resetToast: "Голоса сброшены.", robotExec: "запущено.",
-        robots: [["AI покупки","Автозаказ"],["Навигация","Маршрут"],["Уход","Здоровье"],["Лекарства","Напоминание"],["Уборка","Чистота"],["Врач","Запись"],["Беседа","Общение"],["SOS","Тревога"]],
-        agendas: [["Уборка снега","Зимний бюджет"],["Визиты AI","5 раз/нед"],["Зарядки EV","Голосование"]]
-      },
-      vi: {
+        seniorBankBody: "Банкинг 60+.", whitepaperBody: "60% / 40%.", faqBody: "Pi SDK."
+      }),
+      vi: makePack({
         motto: "Làng số cùng chia sẻ — HK-WEB3",
         tableTitle: "📊 Tóm tắt nền tảng", colItem: "Mục", colDesc: "Chi tiết",
         rowProject: "Thương hiệu", valProject: "DAO Làng HK-WEB3",
@@ -729,10 +781,9 @@
         menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 Đặt lại phiếu", closeBtn: "Đóng",
         voteToast: "Đã ghi nhận phiếu.", mineToast: "+10π đã cộng!", sendToast: "Đã gửi HK-ROBOT-01",
         copyToast: "Đã sao chép ví.", resetToast: "Đã đặt lại.", robotExec: "đã chạy.",
-        robots: [["Mua sắm AI","Tự đặt"],["Dẫn đường","Tuyến tốt"],["Chăm sóc","Sức khỏe"],["Nhắc thuốc","Đúng giờ"],["Dọn dẹp","Vệ sinh"],["Đi khám","Đặt lịch"],["Trò chuyện","Đồng cảm"],["Khẩn cấp","Cảnh báo"]],
-        agendas: [["Robot dọn tuyết","Ngân sách đông"],["AI thăm cụ","5 lần/tuần"],["Trạm sạc EV","Bỏ phiếu"]]
-      },
-      th: {
+        seniorBankBody: "Ngân hàng 60+.", whitepaperBody: "60% / 40%.", faqBody: "Pi SDK."
+      }),
+      th: makePack({
         motto: "ชุมชนดิจิทัลร่วมกัน — HK-WEB3",
         tableTitle: "📊 สรุปแพลตฟอร์ม", colItem: "หัวข้อ", colDesc: "รายละเอียด",
         rowProject: "แบรนด์", valProject: "DAO หมู่บ้าน HK-WEB3",
@@ -753,10 +804,9 @@
         menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 รีเซ็ตโหวต", closeBtn: "ปิด",
         voteToast: "บันทึกโหวตแล้ว", mineToast: "รับ +10π แล้ว!", sendToast: "ส่งไป HK-ROBOT-01 แล้ว",
         copyToast: "คัดลอกแล้ว", resetToast: "รีเซ็ตแล้ว", robotExec: "เริ่มทำงาน",
-        robots: [["ซื้อของ AI","สั่งอัตโนมัติ"],["นำทาง","เส้นทางดี"],["ดูแลผู้สูงอายุ","สุขภาพ"],["เตือนกินยา","ตรงเวลา"],["ทำความสะอาด","สุขอนามัย"],["พาไปหาหมอ","นัดหมาย"],["เพื่อนคุย","รับฟัง"],["ฉุกเฉิน","แจ้งเตือน"]],
-        agendas: [["หุ่นยนต์ไถหิมะ","งบฤดูหนาว"],["AI เยี่ยมผู้สูงอายุ","5 ครั้ง/สัปดาห์"],["ขยายที่ชาร์จ EV","โหวต"]]
-      },
-      id: {
+        seniorBankBody: "ธนาคาร 60+", whitepaperBody: "60% / 40%", faqBody: "Pi SDK"
+      }),
+      id: makePack({
         motto: "Desa digital bersama — HK-WEB3",
         tableTitle: "📊 Ringkasan Platform", colItem: "Bagian", colDesc: "Detail",
         rowProject: "Merek", valProject: "DAO Desa HK-WEB3",
@@ -777,12 +827,13 @@
         menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 Reset Vote", closeBtn: "Tutup",
         voteToast: "Vote tercatat.", mineToast: "+10π masuk!", sendToast: "Terkirim ke HK-ROBOT-01",
         copyToast: "Dompet disalin.", resetToast: "Vote direset.", robotExec: "aktif.",
-        robots: [["Belanja AI","Auto-order"],["Navigasi","Rute terbaik"],["Lansia","Kesehatan"],["Obat","Pengingat"],["Bersih","Higiene"],["Klinik","Antar jemput"],["Teman","Ngobrol"],["Darurat","Alarm"]],
-        agendas: [["Robot Salju","Anggaran dingin"],["Kunjungan AI","5x/minggu"],["Charger EV","Voting"]]
-      },
-      ar: {
-        motto: "قرية رقمية مشتركة — HK-WEB3", tableTitle: "📊 ملخص المنصة", colItem: "البند", colDesc: "التفاصيل",
-        rowProject: "العلامة", valProject: "DAO قرية HK-WEB3", rowRole: "الوظيفة", valRole: "روبوتات · تصويت · تعدين",
+        seniorBankBody: "Bank 60+.", whitepaperBody: "60% / 40%.", faqBody: "Pi SDK."
+      }),
+      ar: makePack({
+        motto: "قرية رقمية مشتركة — HK-WEB3",
+        tableTitle: "📊 ملخص المنصة", colItem: "البند", colDesc: "التفاصيل",
+        rowProject: "العلامة", valProject: "DAO قرية HK-WEB3",
+        rowRole: "الوظيفة", valRole: "روبوتات · تصويت · تعدين",
         rowLang: "اللغات", valLang: "25 لغة", rowSupport: "الدعم", valSupport: "ASI Bini · YouTube · TikTok",
         robotSection: "🤖 روبوتات القرية (2×4 · 8 أنواع)", agendaSection: "📢 اجتماعات وتصويت السكان",
         sendAgendaBtn: "إرسال النتيجة للروبوت", miningSection: "⚡ التعدين الجماعي والخزينة",
@@ -790,7 +841,8 @@
         robotCostLabel: "🤖 صيانة الروبوتات (60%)", allowanceLabel: "👵 مخصص السكان (40%)",
         asiMenu: "🎧 دعم ASI Bini", footerCopy: "© 2026 HK-WEB3 · 25 لغة",
         walletLabel: "محفظة المجمع: " + POOL_WALLET, walletBoxTitle: "محفظة المجمع",
-        asiTitle: "🎧 دعم ASI Bini", asiDesc: "أرسل استفسارات الصيانة والتصويت والتعدين.", asiPlaceholder: "اكتب سؤالك...",
+        asiTitle: "🎧 دعم ASI Bini", asiDesc: "أرسل استفسارات الصيانة والتصويت والتعدين.",
+        asiPlaceholder: "اكتب سؤالك...",
         asiGreeting: "Bini: جاهز للمساعدة في الصيانة والتعدين.\nBini والرياضة يساعدان دائمًا!",
         asiReply: "Bini: تم تسجيل الطلب.", userPrefix: "عضو", sendBtn: "إرسال",
         voteBtn: "نعم", votedBtn: "تم التصويت", menuTitle: "☰ قائمة HK-WEB3",
@@ -798,13 +850,36 @@
         menuFaq: "❓ الأسئلة 20", menuResetVotes: "🔄 إعادة التصويت", closeBtn: "إغلاق",
         voteToast: "تم تسجيل الصوت.", mineToast: "تمت إضافة +10π!", sendToast: "تم الإرسال إلى HK-ROBOT-01",
         copyToast: "تم نسخ المحفظة.", resetToast: "تمت إعادة التعيين.", robotExec: "يعمل.",
-        robots: [["تسوق AI","طلب تلقائي"],["ملاحة","أفضل مسار"],["رعاية","صحة"],["دواء","تنبيه"],["تنظيف","نظافة"],["عيادة","حجز ونقل"],["رفيق","حوار"],["طوارئ","إنذار"]],
-        agendas: [["إزالة الثلج","ميزانية الشتاء"],["زيارة AI","5 مرات/أسبوع"],["شواحن EV","تصويت"]]
-      },
-      "ar-PS": { motto: "قرية رقمية مشتركة · فلسطين — HK-WEB3", footerCopy: "© 2026 HK-WEB3 · فلسطين" },
-      de: {
-        motto: "Gemeinsames Digitaldorf — HK-WEB3", tableTitle: "📊 Plattform-Übersicht", colItem: "Bereich", colDesc: "Details",
-        rowProject: "Marke", valProject: "HK-WEB3 Dorf-DAO", rowRole: "Funktion", valRole: "Roboter · Voting · Mining",
+        seniorBankBody: "بنك 60+.", whitepaperBody: "60% / 40%.", faqBody: "Pi SDK."
+      }),
+      "ar-PS": makePack({
+        motto: "قرية رقمية مشتركة · فلسطين — HK-WEB3",
+        tableTitle: "📊 ملخص المنصة · فلسطين", colItem: "البند", colDesc: "التفاصيل",
+        rowProject: "العلامة", valProject: "DAO قرية HK-WEB3 · فلسطين",
+        rowRole: "الوظيفة", valRole: "روبوتات · تصويت · تعدين",
+        rowLang: "اللغات", valLang: "25 لغة (العربية الفلسطينية)", rowSupport: "الدعم", valSupport: "ASI Bini · YouTube · TikTok",
+        robotSection: "🤖 روبوتات القرية (2×4 · 8 أنواع)", agendaSection: "📢 اجتماعات وتصويت السكان",
+        sendAgendaBtn: "إرسال النتيجة للروبوت", miningSection: "⚡ التعدين الجماعي والخزينة",
+        poolLabel: "مجمع التعدين المشترك", poolSub: "يتراكم يوميًا.", mineBtn: "تعدين جماعي (+10π)",
+        robotCostLabel: "🤖 صيانة الروبوتات (60%)", allowanceLabel: "👵 مخصص السكان (40%)",
+        asiMenu: "🎧 دعم ASI Bini", footerCopy: "© 2026 HK-WEB3 · فلسطين",
+        walletLabel: "محفظة المجمع: " + POOL_WALLET, walletBoxTitle: "محفظة المجمع",
+        asiTitle: "🎧 دعم ASI Bini", asiDesc: "أرسل استفسارات الصيانة والتصويت والتعدين.",
+        asiPlaceholder: "اكتب سؤالك...",
+        asiGreeting: "Bini: أهلًا، جاهز للمساعدة في الصيانة والتعدين.\nBini والرياضة يساعدان دائمًا!",
+        asiReply: "Bini: تم تسجيل الطلب.", userPrefix: "عضو", sendBtn: "إرسال",
+        voteBtn: "نعم", votedBtn: "تم التصويت", menuTitle: "☰ قائمة HK-WEB3",
+        menuCopyWallet: "💳 نسخ المحفظة", menuSeniorBank: "🏦 بنك 60+", menuWhitepaper: "📘 الورقة البيضاء 50",
+        menuFaq: "❓ الأسئلة 20", menuResetVotes: "🔄 إعادة التصويت", closeBtn: "إغلاق",
+        voteToast: "تم تسجيل الصوت.", mineToast: "تمت إضافة +10π!", sendToast: "تم الإرسال إلى HK-ROBOT-01",
+        copyToast: "تم نسخ المحفظة.", resetToast: "تمت إعادة التعيين.", robotExec: "يعمل.",
+        seniorBankBody: "بنك 60+.", whitepaperBody: "60% / 40%.", faqBody: "Pi SDK."
+      }),
+      de: makePack({
+        motto: "Gemeinsames Digitaldorf — HK-WEB3",
+        tableTitle: "📊 Plattform-Übersicht", colItem: "Bereich", colDesc: "Details",
+        rowProject: "Marke", valProject: "HK-WEB3 Dorf-DAO",
+        rowRole: "Funktion", valRole: "Roboter · Voting · Mining",
         rowLang: "Sprachen", valLang: "25 Sprachen", rowSupport: "Support", valSupport: "ASI Bini · YouTube · TikTok",
         robotSection: "🤖 Dorf-Roboter KI (2×4 · 8 Typen)", agendaSection: "📢 Bürgerversammlung & Abstimmung",
         sendAgendaBtn: "Ergebnis an Roboter senden", miningSection: "⚡ Gemeinschafts-Mining",
@@ -812,18 +887,22 @@
         robotCostLabel: "🤖 Roboterwartung (60%)", allowanceLabel: "👵 Bürgerbudget (40%)",
         asiMenu: "🎧 ASI Bini Support (A/S)", footerCopy: "© 2026 HK-WEB3 · 25 Sprachen",
         walletLabel: "Pool-Wallet: " + POOL_WALLET, walletBoxTitle: "Pool-Wallet",
-        asiTitle: "🎧 ASI Bini Support (A/S)", asiDesc: "Anfragen zu Wartung, Voting und Mining.", asiPlaceholder: "Frage eingeben...",
+        asiTitle: "🎧 ASI Bini Support (A/S)", asiDesc: "Anfragen zu Wartung, Voting und Mining.",
+        asiPlaceholder: "Frage eingeben...",
         asiGreeting: "Bini: Bereit für A/S und Mining.\nBini und Sport helfen immer!",
         asiReply: "Bini: Ticket erfasst.", userPrefix: "Nutzer", sendBtn: "Senden",
         voteBtn: "Ja", votedBtn: "Abgestimmt", menuTitle: "☰ HK-WEB3 Menü",
         menuCopyWallet: "💳 Wallet kopieren", menuSeniorBank: "🏦 60+ Banking", menuWhitepaper: "📘 Whitepaper 50",
         menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 Stimmen zurücksetzen", closeBtn: "Schließen",
         voteToast: "Stimme erfasst.", mineToast: "+10π gutgeschrieben!", sendToast: "An HK-ROBOT-01 gesendet",
-        copyToast: "Wallet kopiert.", resetToast: "Zurückgesetzt.", robotExec: "gestartet."
-      },
-      it: {
-        motto: "Borgo digitale condiviso — HK-WEB3", tableTitle: "📊 Riepilogo Piattaforma", colItem: "Voce", colDesc: "Dettagli",
-        rowProject: "Brand", valProject: "DAO Borgo HK-WEB3", rowRole: "Funzioni", valRole: "Robot · Voto · Mining",
+        copyToast: "Wallet kopiert.", resetToast: "Zurückgesetzt.", robotExec: "gestartet.",
+        seniorBankBody: "Banking 60+.", whitepaperBody: "60% / 40%.", faqBody: "Pi SDK."
+      }),
+      it: makePack({
+        motto: "Borgo digitale condiviso — HK-WEB3",
+        tableTitle: "📊 Riepilogo Piattaforma", colItem: "Voce", colDesc: "Dettagli",
+        rowProject: "Brand", valProject: "DAO Borgo HK-WEB3",
+        rowRole: "Funzioni", valRole: "Robot · Voto · Mining",
         rowLang: "Lingue", valLang: "25 lingue", rowSupport: "Supporto", valSupport: "ASI Bini · YouTube · TikTok",
         robotSection: "🤖 Robot AI del Borgo (2×4 · 8 tipi)", agendaSection: "📢 Governance e Voto",
         sendAgendaBtn: "Invia risultato al Robot", miningSection: "⚡ Mining Collettivo",
@@ -831,18 +910,22 @@
         robotCostLabel: "🤖 Manutenzione Robot (60%)", allowanceLabel: "👵 Fondo Residenti (40%)",
         asiMenu: "🎧 Supporto ASI Bini (A/S)", footerCopy: "© 2026 HK-WEB3 · 25 lingue",
         walletLabel: "Wallet Pool: " + POOL_WALLET, walletBoxTitle: "Wallet Pool",
-        asiTitle: "🎧 Supporto ASI Bini (A/S)", asiDesc: "Richieste su assistenza, voto e mining.", asiPlaceholder: "Scrivi qui...",
+        asiTitle: "🎧 Supporto ASI Bini (A/S)", asiDesc: "Richieste su assistenza, voto e mining.",
+        asiPlaceholder: "Scrivi qui...",
         asiGreeting: "Bini: Pronto per A/S e mining.\nBini e sport aiutano sempre!",
         asiReply: "Bini: Ticket registrato.", userPrefix: "Utente", sendBtn: "Invia",
         voteBtn: "Sì", votedBtn: "Votato", menuTitle: "☰ Menu HK-WEB3",
         menuCopyWallet: "💳 Copia Wallet", menuSeniorBank: "🏦 Banca 60+", menuWhitepaper: "📘 Whitepaper 50",
         menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 Reset Voti", closeBtn: "Chiudi",
         voteToast: "Voto registrato.", mineToast: "+10π accreditati!", sendToast: "Inviato a HK-ROBOT-01",
-        copyToast: "Wallet copiato.", resetToast: "Voti azzerati.", robotExec: "avviato."
-      },
-      fr: {
-        motto: "Village numérique partagé — HK-WEB3", tableTitle: "📊 Résumé Plateforme", colItem: "Rubrique", colDesc: "Détails",
-        rowProject: "Marque", valProject: "DAO Village HK-WEB3", rowRole: "Fonctions", valRole: "Robots · Vote · Minage",
+        copyToast: "Wallet copiato.", resetToast: "Voti azzerati.", robotExec: "avviato.",
+        seniorBankBody: "Banking 60+.", whitepaperBody: "60% / 40%.", faqBody: "Pi SDK."
+      }),
+      fr: makePack({
+        motto: "Village numérique partagé — HK-WEB3",
+        tableTitle: "📊 Résumé Plateforme", colItem: "Rubrique", colDesc: "Détails",
+        rowProject: "Marque", valProject: "DAO Village HK-WEB3",
+        rowRole: "Fonctions", valRole: "Robots · Vote · Minage",
         rowLang: "Langues", valLang: "25 langues", rowSupport: "Support", valSupport: "ASI Bini · YouTube · TikTok",
         robotSection: "🤖 Robots IA du Village (2×4 · 8 types)", agendaSection: "📢 Gouvernance & Vote",
         sendAgendaBtn: "Envoyer au Robot", miningSection: "⚡ Minage Collectif",
@@ -850,21 +933,91 @@
         robotCostLabel: "🤖 Maintenance Robots (60%)", allowanceLabel: "👵 Allocation Habitants (40%)",
         asiMenu: "🎧 Support ASI Bini (A/S)", footerCopy: "© 2026 HK-WEB3 · 25 langues",
         walletLabel: "Wallet Pool : " + POOL_WALLET, walletBoxTitle: "Wallet Pool",
-        asiTitle: "🎧 Support ASI Bini (A/S)", asiDesc: "SAV, votes et minage.", asiPlaceholder: "Votre message...",
+        asiTitle: "🎧 Support ASI Bini (A/S)", asiDesc: "SAV, votes et minage.",
+        asiPlaceholder: "Votre message...",
         asiGreeting: "Bini: Prêt pour le SAV et le minage.\nBini et le sport aident toujours !",
         asiReply: "Bini: Ticket enregistré.", userPrefix: "Membre", sendBtn: "Envoyer",
         voteBtn: "Oui", votedBtn: "Voté", menuTitle: "☰ Menu HK-WEB3",
         menuCopyWallet: "💳 Copier Wallet", menuSeniorBank: "🏦 Banque 60+", menuWhitepaper: "📘 Livre blanc 50",
         menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 Réinitialiser", closeBtn: "Fermer",
         voteToast: "Vote enregistré.", mineToast: "+10π crédités !", sendToast: "Envoyé à HK-ROBOT-01",
-        copyToast: "Wallet copié.", resetToast: "Réinitialisé.", robotExec: "lancé."
-      },
-      "en-NG": { motto: "HK-WEB3 Nigeria Community DAO", footerCopy: "© 2026 HK-WEB3 Nigeria" },
-      "fr-CM": { motto: "HK-WEB3 Cameroun DAO", footerCopy: "© 2026 HK-WEB3 Cameroun" },
-      "en-ZA": { motto: "HK-WEB3 South Africa DAO", footerCopy: "© 2026 HK-WEB3 South Africa" },
-      hi: {
-        motto: "साझा डिजिटल ग्राम — HK-WEB3", tableTitle: "📊 प्लेटफ़ॉर्म सारांश", colItem: "मद", colDesc: "विवरण",
-        rowProject: "ब्रांड", valProject: "HK-WEB3 ग्राम DAO", rowRole: "कार्य", valRole: "रोबोट · मतदान · माइनिंग",
+        copyToast: "Wallet copié.", resetToast: "Réinitialisé.", robotExec: "lancé.",
+        seniorBankBody: "Banque 60+.", whitepaperBody: "60% / 40%.", faqBody: "Pi SDK."
+      }),
+      "en-NG": makePack({
+        motto: "HK-WEB3 Nigeria Community DAO",
+        tableTitle: "📊 Platform Core Summary", colItem: "Item", colDesc: "Details",
+        rowProject: "Brand", valProject: "HK-WEB3 Nigeria DAO",
+        rowRole: "Function", valRole: "Robots · Voting · Mining",
+        rowLang: "Languages", valLang: "25 Languages", rowSupport: "Support", valSupport: "ASI Bini · YouTube · TikTok",
+        robotSection: "🤖 Village Robot AI (2×4 · 8 Types)", agendaSection: "📢 Community Voting",
+        sendAgendaBtn: "Send to Village Robot", miningSection: "⚡ Collective Mining",
+        poolLabel: "Collective Mining Pool", poolSub: "Daily rewards.", mineBtn: "Join Mining (+10π)",
+        robotCostLabel: "🤖 Robot Ops (60%)", allowanceLabel: "👵 Resident Allowance (40%)",
+        asiMenu: "🎧 ASI Bini Support (A/S)", footerCopy: "© 2026 HK-WEB3 Nigeria",
+        walletLabel: "POOL WALLET: " + POOL_WALLET, walletBoxTitle: "POOL WALLET",
+        asiTitle: "🎧 ASI Bini Support (A/S)", asiDesc: "Send A/S or mining questions.",
+        asiPlaceholder: "Type message...",
+        asiGreeting: "Bini: Ready to help.\nBini and sports, always ready to help!",
+        asiReply: "Bini: Ticket logged.", userPrefix: "Member", sendBtn: "Send",
+        voteBtn: "Vote Yes", votedBtn: "Voted", menuTitle: "☰ HK-WEB3 Menu",
+        menuCopyWallet: "💳 Copy Wallet", menuSeniorBank: "🏦 60+ Banking", menuWhitepaper: "📘 Whitepaper 50",
+        menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 Reset Votes", closeBtn: "Close",
+        voteToast: "Vote recorded.", mineToast: "+10π credited!", sendToast: "Sent to HK-ROBOT-01",
+        copyToast: "Copied.", resetToast: "Reset done.", robotExec: "launched.",
+        seniorBankBody: "60+ banking.", whitepaperBody: "60% / 40%.", faqBody: "Pi SDK."
+      }),
+      "fr-CM": makePack({
+        motto: "HK-WEB3 Cameroun DAO",
+        tableTitle: "📊 Résumé Plateforme", colItem: "Rubrique", colDesc: "Détails",
+        rowProject: "Marque", valProject: "HK-WEB3 Cameroun",
+        rowRole: "Fonctions", valRole: "Robots · Vote · Minage",
+        rowLang: "Langues", valLang: "25 langues", rowSupport: "Support", valSupport: "ASI Bini · YouTube · TikTok",
+        robotSection: "🤖 Robots IA (2×4 · 8 types)", agendaSection: "📢 Gouvernance & Vote",
+        sendAgendaBtn: "Envoyer au Robot", miningSection: "⚡ Minage Collectif",
+        poolLabel: "Pool de Minage", poolSub: "Cumul quotidien.", mineBtn: "Miner (+10π)",
+        robotCostLabel: "🤖 Maintenance (60%)", allowanceLabel: "👵 Allocation (40%)",
+        asiMenu: "🎧 Support ASI Bini", footerCopy: "© 2026 HK-WEB3 Cameroun",
+        walletLabel: "Wallet Pool : " + POOL_WALLET, walletBoxTitle: "Wallet Pool",
+        asiTitle: "🎧 Support ASI Bini", asiDesc: "SAV et minage.",
+        asiPlaceholder: "Votre message...",
+        asiGreeting: "Bini: Prêt pour l'aide.\nBini et le sport aident toujours !",
+        asiReply: "Bini: Ticket enregistré.", userPrefix: "Membre", sendBtn: "Envoyer",
+        voteBtn: "Oui", votedBtn: "Voté", menuTitle: "☰ Menu HK-WEB3",
+        menuCopyWallet: "💳 Copier Wallet", menuSeniorBank: "🏦 Banque 60+", menuWhitepaper: "📘 Livre blanc 50",
+        menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 Réinitialiser", closeBtn: "Fermer",
+        voteToast: "Vote enregistré.", mineToast: "+10π crédités !", sendToast: "Envoyé",
+        copyToast: "Copié.", resetToast: "Réinitialisé.", robotExec: "lancé.",
+        seniorBankBody: "Banque 60+.", whitepaperBody: "60% / 40%.", faqBody: "Pi SDK."
+      }),
+      "en-ZA": makePack({
+        motto: "HK-WEB3 South Africa DAO",
+        tableTitle: "📊 Platform Core Summary", colItem: "Item", colDesc: "Details",
+        rowProject: "Brand", valProject: "HK-WEB3 SA DAO",
+        rowRole: "Function", valRole: "Robots · Voting · Mining",
+        rowLang: "Languages", valLang: "25 Languages", rowSupport: "Support", valSupport: "ASI Bini · YouTube · TikTok",
+        robotSection: "🤖 Village Robot AI (2×4 · 8 Types)", agendaSection: "📢 Community Voting",
+        sendAgendaBtn: "Send to Village Robot", miningSection: "⚡ Collective Mining",
+        poolLabel: "Collective Mining Pool", poolSub: "Daily rewards.", mineBtn: "Join Mining (+10π)",
+        robotCostLabel: "🤖 Robot Ops (60%)", allowanceLabel: "👵 Resident Allowance (40%)",
+        asiMenu: "🎧 ASI Bini Support (A/S)", footerCopy: "© 2026 HK-WEB3 South Africa",
+        walletLabel: "POOL WALLET: " + POOL_WALLET, walletBoxTitle: "POOL WALLET",
+        asiTitle: "🎧 ASI Bini Support (A/S)", asiDesc: "Send A/S or mining questions.",
+        asiPlaceholder: "Type message...",
+        asiGreeting: "Bini: Ready to help.\nBini and sports, always ready to help!",
+        asiReply: "Bini: Ticket logged.", userPrefix: "Member", sendBtn: "Send",
+        voteBtn: "Vote Yes", votedBtn: "Voted", menuTitle: "☰ HK-WEB3 Menu",
+        menuCopyWallet: "💳 Copy Wallet", menuSeniorBank: "🏦 60+ Banking", menuWhitepaper: "📘 Whitepaper 50",
+        menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 Reset Votes", closeBtn: "Close",
+        voteToast: "Vote recorded.", mineToast: "+10π credited!", sendToast: "Sent",
+        copyToast: "Copied.", resetToast: "Reset done.", robotExec: "launched.",
+        seniorBankBody: "60+ banking.", whitepaperBody: "60% / 40%.", faqBody: "Pi SDK."
+      }),
+      hi: makePack({
+        motto: "साझा डिजिटल ग्राम — HK-WEB3",
+        tableTitle: "📊 प्लेटफ़ॉर्म सारांश", colItem: "मद", colDesc: "विवरण",
+        rowProject: "ब्रांड", valProject: "HK-WEB3 ग्राम DAO",
+        rowRole: "कार्य", valRole: "रोबोट · मतदान · माइनिंग",
         rowLang: "भाषाएं", valLang: "25 भाषाएं", rowSupport: "सहायता", valSupport: "ASI Bini · YouTube · TikTok",
         robotSection: "🤖 ग्राम रोबोट AI (2×4 · 8 प्रकार)", agendaSection: "📢 ग्राम मतदान",
         sendAgendaBtn: "रोबोट को भेजें", miningSection: "⚡ सामूहिक माइनिंग",
@@ -872,18 +1025,22 @@
         robotCostLabel: "🤖 रोबोट रखरखाव (60%)", allowanceLabel: "👵 निवासी भत्ता (40%)",
         asiMenu: "🎧 ASI Bini सहायता", footerCopy: "© 2026 HK-WEB3 · 25 भाषाएं",
         walletLabel: "पूल वॉलेट: " + POOL_WALLET, walletBoxTitle: "पूल वॉलेट",
-        asiTitle: "🎧 ASI Bini सहायता", asiDesc: "मरम्मत और माइनिंग प्रश्न भेजें।", asiPlaceholder: "प्रश्न लिखें...",
+        asiTitle: "🎧 ASI Bini सहायता", asiDesc: "मरम्मत और माइनिंग प्रश्न भेजें।",
+        asiPlaceholder: "प्रश्न लिखें...",
         asiGreeting: "Bini: सहायता के लिए तैयार।\nBini और खेल हमेशा मदद करते हैं!",
         asiReply: "Bini: अनुरोध दर्ज किया गया।", userPrefix: "सदस्य", sendBtn: "भेजें",
         voteBtn: "हाँ", votedBtn: "मतदान पूर्ण", menuTitle: "☰ HK-WEB3 मेनू",
         menuCopyWallet: "💳 वॉलेट कॉपी", menuSeniorBank: "🏦 60+ बैंकिंग", menuWhitepaper: "📘 श्वेतपत्र 50",
         menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 रीसेट", closeBtn: "बंद करें",
         voteToast: "मत दर्ज।", mineToast: "+10π जुड़ा!", sendToast: "भेजा गया",
-        copyToast: "कॉपी हुआ।", resetToast: "रीसेट हुआ।", robotExec: "चालू।"
-      },
-      es: {
-        motto: "Aldea digital compartida — HK-WEB3", tableTitle: "📊 Resumen de Plataforma", colItem: "Campo", colDesc: "Detalles",
-        rowProject: "Marca", valProject: "DAO Aldea HK-WEB3", rowRole: "Función", valRole: "Robots · Voto · Minería",
+        copyToast: "कॉपी हुआ।", resetToast: "रीसेट हुआ।", robotExec: "चालू।",
+        seniorBankBody: "60+ बैंकिंग।", whitepaperBody: "60% / 40%।", faqBody: "Pi SDK।"
+      }),
+      es: makePack({
+        motto: "Aldea digital compartida — HK-WEB3",
+        tableTitle: "📊 Resumen de Plataforma", colItem: "Campo", colDesc: "Detalles",
+        rowProject: "Marca", valProject: "DAO Aldea HK-WEB3",
+        rowRole: "Función", valRole: "Robots · Voto · Minería",
         rowLang: "Idiomas", valLang: "25 idiomas", rowSupport: "Soporte", valSupport: "ASI Bini · YouTube · TikTok",
         robotSection: "🤖 Robots IA (2×4 · 8 tipos)", agendaSection: "📢 Gobernanza y Voto",
         sendAgendaBtn: "Enviar al Robot", miningSection: "⚡ Minería Colectiva",
@@ -891,18 +1048,22 @@
         robotCostLabel: "🤖 Mantenimiento (60%)", allowanceLabel: "👵 Fondo Vecinal (40%)",
         asiMenu: "🎧 Soporte ASI Bini (A/S)", footerCopy: "© 2026 HK-WEB3 · 25 idiomas",
         walletLabel: "Wallet Pool: " + POOL_WALLET, walletBoxTitle: "Wallet Pool",
-        asiTitle: "🎧 Soporte ASI Bini (A/S)", asiDesc: "Consultas de soporte, voto y minería.", asiPlaceholder: "Escribe aquí...",
+        asiTitle: "🎧 Soporte ASI Bini (A/S)", asiDesc: "Consultas de soporte, voto y minería.",
+        asiPlaceholder: "Escribe aquí...",
         asiGreeting: "Bini: Listo para soporte y minería.\nBini y deportes siempre ayudan!",
         asiReply: "Bini: Solicitud registrada.", userPrefix: "Vecino", sendBtn: "Enviar",
         voteBtn: "Sí", votedBtn: "Votado", menuTitle: "☰ Menú HK-WEB3",
         menuCopyWallet: "💳 Copiar Wallet", menuSeniorBank: "🏦 Banca 60+", menuWhitepaper: "📘 Libro blanco 50",
         menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 Reiniciar", closeBtn: "Cerrar",
         voteToast: "Voto guardado.", mineToast: "+10π acreditados!", sendToast: "Enviado a HK-ROBOT-01",
-        copyToast: "Copiado.", resetToast: "Reiniciado.", robotExec: "iniciado."
-      },
-      "pt-BR": {
-        motto: "Vila digital compartilhada — HK-WEB3", tableTitle: "📊 Resumo da Plataforma", colItem: "Item", colDesc: "Detalhes",
-        rowProject: "Marca", valProject: "DAO Vila HK-WEB3", rowRole: "Função", valRole: "Robôs · Voto · Mineração",
+        copyToast: "Copiado.", resetToast: "Reiniciado.", robotExec: "iniciado.",
+        seniorBankBody: "Banca 60+.", whitepaperBody: "60% / 40%.", faqBody: "Pi SDK."
+      }),
+      "pt-BR": makePack({
+        motto: "Vila digital compartilhada — HK-WEB3",
+        tableTitle: "📊 Resumo da Plataforma", colItem: "Item", colDesc: "Detalhes",
+        rowProject: "Marca", valProject: "DAO Vila HK-WEB3",
+        rowRole: "Função", valRole: "Robôs · Voto · Mineração",
         rowLang: "Idiomas", valLang: "25 idiomas", rowSupport: "Suporte", valSupport: "ASI Bini · YouTube · TikTok",
         robotSection: "🤖 Robôs IA (2×4 · 8 tipos)", agendaSection: "📢 Governança e Voto",
         sendAgendaBtn: "Enviar ao Robô", miningSection: "⚡ Mineração Coletiva",
@@ -910,18 +1071,22 @@
         robotCostLabel: "🤖 Manutenção (60%)", allowanceLabel: "👵 Auxílio Morador (40%)",
         asiMenu: "🎧 Suporte ASI Bini", footerCopy: "© 2026 HK-WEB3 · 25 idiomas",
         walletLabel: "Carteira Pool: " + POOL_WALLET, walletBoxTitle: "Carteira Pool",
-        asiTitle: "🎧 Suporte ASI Bini", asiDesc: "Suporte, voto e mineração.", asiPlaceholder: "Digite aqui...",
+        asiTitle: "🎧 Suporte ASI Bini", asiDesc: "Suporte, voto e mineração.",
+        asiPlaceholder: "Digite aqui...",
         asiGreeting: "Bini: Pronto para suporte e mineração.\nBini e esportes sempre ajudam!",
         asiReply: "Bini: Chamado registrado.", userPrefix: "Morador", sendBtn: "Enviar",
         voteBtn: "Sim", votedBtn: "Votado", menuTitle: "☰ Menu HK-WEB3",
         menuCopyWallet: "💳 Copiar Carteira", menuSeniorBank: "🏦 Banco 60+", menuWhitepaper: "📘 Whitepaper 50",
         menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 Resetar", closeBtn: "Fechar",
         voteToast: "Voto salvo.", mineToast: "+10π creditados!", sendToast: "Enviado",
-        copyToast: "Copiado.", resetToast: "Resetado.", robotExec: "iniciado."
-      },
-      uk: {
-        motto: "Спільне цифрове село — HK-WEB3", tableTitle: "📊 Звіт платформи", colItem: "Розділ", colDesc: "Деталі",
-        rowProject: "Бренд", valProject: "DAO села HK-WEB3", rowRole: "Функції", valRole: "Роботи · Голосування · Майнінг",
+        copyToast: "Copiado.", resetToast: "Resetado.", robotExec: "iniciado.",
+        seniorBankBody: "Banco 60+.", whitepaperBody: "60% / 40%.", faqBody: "Pi SDK."
+      }),
+      uk: makePack({
+        motto: "Спільне цифрове село — HK-WEB3",
+        tableTitle: "📊 Звіт платформи", colItem: "Розділ", colDesc: "Деталі",
+        rowProject: "Бренд", valProject: "DAO села HK-WEB3",
+        rowRole: "Функції", valRole: "Роботи · Голосування · Майнінг",
         rowLang: "Мови", valLang: "25 мов", rowSupport: "Підтримка", valSupport: "ASI Bini · YouTube · TikTok",
         robotSection: "🤖 Роботи ШІ (2×4 · 8 видів)", agendaSection: "📢 Голосування жителів",
         sendAgendaBtn: "Надіслати роботу", miningSection: "⚡ Колективний майнінг",
@@ -929,18 +1094,22 @@
         robotCostLabel: "🤖 Сервіс роботів (60%)", allowanceLabel: "👵 Виплати жителям (40%)",
         asiMenu: "🎧 Підтримка ASI Bini", footerCopy: "© 2026 HK-WEB3 · 25 мов",
         walletLabel: "Гаманець пулу: " + POOL_WALLET, walletBoxTitle: "Гаманець пулу",
-        asiTitle: "🎧 Підтримка ASI Bini", asiDesc: "Запити щодо ремонту та майнінгу.", asiPlaceholder: "Введіть запит...",
+        asiTitle: "🎧 Підтримка ASI Bini", asiDesc: "Запити щодо ремонту та майнінгу.",
+        asiPlaceholder: "Введіть запит...",
         asiGreeting: "Bini: Готові до підтримки та майнінгу.\nBini і спорт завжди допомагають!",
         asiReply: "Bini: Запит зареєстровано.", userPrefix: "Житель", sendBtn: "Надіслати",
         voteBtn: "За", votedBtn: "Проголосовано", menuTitle: "☰ Меню HK-WEB3",
         menuCopyWallet: "💳 Копіювати", menuSeniorBank: "🏦 Банк 60+", menuWhitepaper: "📘 Вайтпейпер 50",
         menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 Скинути", closeBtn: "Закрити",
         voteToast: "Голос враховано.", mineToast: "+10π нараховано!", sendToast: "Надіслано",
-        copyToast: "Скопійовано.", resetToast: "Скинуто.", robotExec: "запущено."
-      },
-      "ur-PK": {
-        motto: "مشترکہ ڈیجیٹل گاؤں — HK-WEB3", tableTitle: "📊 پلیٹ فارم خلاصہ", colItem: "حصہ", colDesc: "تفصیل",
-        rowProject: "برانڈ", valProject: "HK-WEB3 گاؤں DAO", rowRole: "فنکشن", valRole: "روبوٹس · ووٹنگ · مائننگ",
+        copyToast: "Скопійовано.", resetToast: "Скинуто.", robotExec: "запущено.",
+        seniorBankBody: "Банкінг 60+.", whitepaperBody: "60% / 40%.", faqBody: "Pi SDK."
+      }),
+      "ur-PK": makePack({
+        motto: "مشترکہ ڈیجیٹل گاؤں — HK-WEB3",
+        tableTitle: "📊 پلیٹ فارم خلاصہ", colItem: "حصہ", colDesc: "تفصیل",
+        rowProject: "برانڈ", valProject: "HK-WEB3 گاؤں DAO",
+        rowRole: "فنکشن", valRole: "روبوٹس · ووٹنگ · مائننگ",
         rowLang: "زبانیں", valLang: "25 زبانیں", rowSupport: "سپورٹ", valSupport: "ASI Bini · YouTube · TikTok",
         robotSection: "🤖 گاؤں روبوٹس (2×4 · 8 اقسام)", agendaSection: "📢 ووٹنگ",
         sendAgendaBtn: "روبوٹ کو بھیجیں", miningSection: "⚡ اجتماعی مائننگ",
@@ -948,18 +1117,22 @@
         robotCostLabel: "🤖 روبوٹ دیکھ بھال (60%)", allowanceLabel: "👵 رہائشی الاؤنس (40%)",
         asiMenu: "🎧 ASI Bini سپورٹ", footerCopy: "© 2026 HK-WEB3 پاکستان",
         walletLabel: "پول والیٹ: " + POOL_WALLET, walletBoxTitle: "پول والیٹ",
-        asiTitle: "🎧 ASI Bini سپورٹ", asiDesc: "مدد اور مائننگ سوالات۔", asiPlaceholder: "سوال لکھیں...",
+        asiTitle: "🎧 ASI Bini سپورٹ", asiDesc: "مدد اور مائننگ سوالات۔",
+        asiPlaceholder: "سوال لکھیں...",
         asiGreeting: "Bini: مدد کے لیے تیار۔\nBini اور کھیل ہمیشہ مدد کرتے ہیں!",
         asiReply: "Bini: درخواست درج ہو گئی۔", userPrefix: "رکن", sendBtn: "بھیجیں",
         voteBtn: "ہاں", votedBtn: "ووٹ دیا", menuTitle: "☰ HK-WEB3 مینو",
         menuCopyWallet: "💳 کاپی کریں", menuSeniorBank: "🏦 60+ بینکنگ", menuWhitepaper: "📘 وائٹ پیپر 50",
         menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 ری سیٹ", closeBtn: "بند کریں",
         voteToast: "ووٹ محفوظ۔", mineToast: "+10π شامل!", sendToast: "بھیج دیا گیا",
-        copyToast: "کاپی ہوا۔", resetToast: "ری سیٹ ہو گیا۔", robotExec: "فعال۔"
-      },
-      bn: {
-        motto: "একসাথে গড়া ডিজিটাল গ্রাম — HK-WEB3", tableTitle: "📊 প্ল্যাটফর্ম সারসংক্ষেপ", colItem: "বিষয়", colDesc: "বিস্তারিত",
-        rowProject: "ব্র্যান্ড", valProject: "HK-WEB3 গ্রাম DAO", rowRole: "কাজ", valRole: "রোবট · ভোট · মাইনিং",
+        copyToast: "کاپی ہوا۔", resetToast: "ری سیٹ ہو گیا۔", robotExec: "فعال۔",
+        seniorBankBody: "60+ بینکنگ۔", whitepaperBody: "60% / 40%۔", faqBody: "Pi SDK۔"
+      }),
+      bn: makePack({
+        motto: "একসাথে গড়া ডিজিটাল গ্রাম — HK-WEB3",
+        tableTitle: "📊 প্ল্যাটফর্ম সারসংক্ষেপ", colItem: "বিষয়", colDesc: "বিস্তারিত",
+        rowProject: "ব্র্যান্ড", valProject: "HK-WEB3 গ্রাম DAO",
+        rowRole: "কাজ", valRole: "রোবট · ভোট · মাইনিং",
         rowLang: "ভাষা", valLang: "২৫টি ভাষা", rowSupport: "সহায়তা", valSupport: "ASI Bini · YouTube · TikTok",
         robotSection: "🤖 গ্রাম রোবট AI (2×4 · 8 ধরন)", agendaSection: "📢 ভোট ও সভা",
         sendAgendaBtn: "রোবটে পাঠান", miningSection: "⚡ যৌথ মাইনিং",
@@ -967,19 +1140,45 @@
         robotCostLabel: "🤖 রোবট রক্ষণাবেক্ষণ (60%)", allowanceLabel: "👵 বাসিন্দা ভাতা (40%)",
         asiMenu: "🎧 ASI Bini সহায়তা", footerCopy: "© 2026 HK-WEB3 · ২৫ ভাষা",
         walletLabel: "পুল ওয়ালেট: " + POOL_WALLET, walletBoxTitle: "পুল ওয়ালেট",
-        asiTitle: "🎧 ASI Bini সহায়তা", asiDesc: "মেরামত ও মাইনিং প্রশ্ন পাঠান।", asiPlaceholder: "প্রশ্ন লিখুন...",
+        asiTitle: "🎧 ASI Bini সহায়তা", asiDesc: "মেরামত ও মাইনিং প্রশ্ন পাঠান।",
+        asiPlaceholder: "প্রশ্ন লিখুন...",
         asiGreeting: "Bini: সহায়তার জন্য প্রস্তুত।\nBini এবং খেলাধুলা সবসময় সাহায্য করে!",
         asiReply: "Bini: অনুরোধ নথিভুক্ত হয়েছে।", userPrefix: "সদস্য", sendBtn: "পাঠান",
         voteBtn: "হ্যাঁ", votedBtn: "ভোট দেওয়া হয়েছে", menuTitle: "☰ HK-WEB3 মেনু",
         menuCopyWallet: "💳 কপি করুন", menuSeniorBank: "🏦 ৬০+ ব্যাংকিং", menuWhitepaper: "📘 শ্বেতপত্র ৫০",
         menuFaq: "❓ FAQ ২০", menuResetVotes: "🔄 রিসেট", closeBtn: "বন্ধ করুন",
         voteToast: "ভোট গৃহীত।", mineToast: "+10π যুক্ত!", sendToast: "পাঠানো হয়েছে",
-        copyToast: "কপি হয়েছে।", resetToast: "রিসেট হয়েছে।", robotExec: "চালু।"
-      },
-      "bn-BD": { motto: "একসাথে গড়া ডিজিটাল গ্রাম · বাংলাদেশ — HK-WEB3", footerCopy: "© 2026 HK-WEB3 বাংলাদেশ" },
-      uz: {
-        motto: "Birgalikdagi raqamli qishloq — HK-WEB3", tableTitle: "📊 Platforma xulosasi", colItem: "Boʻlim", colDesc: "Tafsilot",
-        rowProject: "Brend", valProject: "HK-WEB3 Qishloq DAO", rowRole: "Funksiya", valRole: "Robot · Ovoz · Mayning",
+        copyToast: "কপি হয়েছে।", resetToast: "রিসেট হয়েছে।", robotExec: "চালু।",
+        seniorBankBody: "৬০+ ব্যাংকিং।", whitepaperBody: "৬০% / ৪০%।", faqBody: "Pi SDK।"
+      }),
+      "bn-BD": makePack({
+        motto: "একসাথে গড়া ডিজিটাল গ্রাম · বাংলাদেশ — HK-WEB3",
+        tableTitle: "📊 প্ল্যাটফর্ম সারসংক্ষেপ", colItem: "বিষয়", colDesc: "বিস্তারিত",
+        rowProject: "ব্র্যান্ড", valProject: "HK-WEB3 বাংলাদেশ DAO",
+        rowRole: "কাজ", valRole: "রোবট · ভোট · মাইনিং",
+        rowLang: "ভাষা", valLang: "২৫টি ভাষা", rowSupport: "সহায়তা", valSupport: "ASI Bini · YouTube · TikTok",
+        robotSection: "🤖 গ্রাম রোবট AI (2×4 · 8 ধরন)", agendaSection: "📢 ভোট ও সভা",
+        sendAgendaBtn: "রোবটে পাঠান", miningSection: "⚡ যৌথ মাইনিং",
+        poolLabel: "মাইনিং পুল", poolSub: "প্রতিদিন যুক্ত হয়।", mineBtn: "মাইনিং (+10π)",
+        robotCostLabel: "🤖 রোবট রক্ষণাবেক্ষণ (60%)", allowanceLabel: "👵 বাসিন্দা ভাতা (40%)",
+        asiMenu: "🎧 ASI Bini সহায়তা", footerCopy: "© 2026 HK-WEB3 বাংলাদেশ",
+        walletLabel: "পুল ওয়ালেট: " + POOL_WALLET, walletBoxTitle: "পুল ওয়ালেট",
+        asiTitle: "🎧 ASI Bini সহায়তা", asiDesc: "মেরামত ও মাইনিং প্রশ্ন পাঠান।",
+        asiPlaceholder: "প্রশ্ন লিখুন...",
+        asiGreeting: "Bini: সহায়তার জন্য প্রস্তুত।\nBini এবং খেলাধুলা সবসময় সাহায্য করে!",
+        asiReply: "Bini: অনুরোধ নথিভুক্ত হয়েছে।", userPrefix: "সদস্য", sendBtn: "পাঠান",
+        voteBtn: "হ্যাঁ", votedBtn: "ভোট দেওয়া হয়েছে", menuTitle: "☰ HK-WEB3 মেনু",
+        menuCopyWallet: "💳 কপি করুন", menuSeniorBank: "🏦 ৬০+ ব্যাংকিং", menuWhitepaper: "📘 শ্বেতপত্র ৫০",
+        menuFaq: "❓ FAQ ২০", menuResetVotes: "🔄 রিসেট", closeBtn: "বন্ধ করুন",
+        voteToast: "ভোট গৃহীত।", mineToast: "+10π যুক্ত!", sendToast: "পাঠানো হয়েছে",
+        copyToast: "কপি হয়েছে।", resetToast: "রিসেট হয়েছে।", robotExec: "চালু।",
+        seniorBankBody: "৬০+ ব্যাংকিং।", whitepaperBody: "৬০% / ৪০%।", faqBody: "Pi SDK।"
+      }),
+      uz: makePack({
+        motto: "Birgalikdagi raqamli qishloq — HK-WEB3",
+        tableTitle: "📊 Platforma xulosasi", colItem: "Boʻlim", colDesc: "Tafsilot",
+        rowProject: "Brend", valProject: "HK-WEB3 Qishloq DAO",
+        rowRole: "Funksiya", valRole: "Robot · Ovoz · Mayning",
         rowLang: "Tillar", valLang: "25 til", rowSupport: "Yordam", valSupport: "ASI Bini · YouTube · TikTok",
         robotSection: "🤖 Qishloq robotlari (2×4 · 8 tur)", agendaSection: "📢 Ovoz berish",
         sendAgendaBtn: "Robotga yuborish", miningSection: "⚡ Umumiy mayning",
@@ -987,18 +1186,22 @@
         robotCostLabel: "🤖 Robot servisi (60%)", allowanceLabel: "👵 Aholi fondi (40%)",
         asiMenu: "🎧 ASI Bini yordami", footerCopy: "© 2026 HK-WEB3 · 25 til",
         walletLabel: "Pul hamyoni: " + POOL_WALLET, walletBoxTitle: "Pul hamyoni",
-        asiTitle: "🎧 ASI Bini yordami", asiDesc: "Servis va mayning savollari.", asiPlaceholder: "Savol yozing...",
+        asiTitle: "🎧 ASI Bini yordami", asiDesc: "Servis va mayning savollari.",
+        asiPlaceholder: "Savol yozing...",
         asiGreeting: "Bini: Yordamga tayyor.\nBini va sport doim yordam beradi!",
         asiReply: "Bini: Soʻrov qabul qilindi.", userPrefix: "Aʼzo", sendBtn: "Yuborish",
         voteBtn: "Ha", votedBtn: "Ovoz berildi", menuTitle: "☰ HK-WEB3 menyu",
         menuCopyWallet: "💳 Nusxalash", menuSeniorBank: "🏦 60+ Bank", menuWhitepaper: "📘 Oq qogʻoz 50",
         menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 Tiklash", closeBtn: "Yopish",
         voteToast: "Ovoz saqlandi.", mineToast: "+10π qoʻshildi!", sendToast: "Yuborildi",
-        copyToast: "Nusxalandi.", resetToast: "Tiklandi.", robotExec: "ishga tushdi."
-      },
-      fil: {
-        motto: "Sama-samang digital na nayon — HK-WEB3", tableTitle: "📊 Buod ng Platform", colItem: "Aytem", colDesc: "Detalye",
-        rowProject: "Brand", valProject: "HK-WEB3 Nayon DAO", rowRole: "Gamit", valRole: "Robot · Boto · Mining",
+        copyToast: "Nusxalandi.", resetToast: "Tiklandi.", robotExec: "ishga tushdi.",
+        seniorBankBody: "60+ banking.", whitepaperBody: "60% / 40%.", faqBody: "Pi SDK."
+      }),
+      fil: makePack({
+        motto: "Sama-samang digital na nayon — HK-WEB3",
+        tableTitle: "📊 Buod ng Platform", colItem: "Aytem", colDesc: "Detalye",
+        rowProject: "Brand", valProject: "HK-WEB3 Nayon DAO",
+        rowRole: "Gamit", valRole: "Robot · Boto · Mining",
         rowLang: "Wika", valLang: "25 wika", rowSupport: "Suporta", valSupport: "ASI Bini · YouTube · TikTok",
         robotSection: "🤖 AI Robots (2×4 · 8 uri)", agendaSection: "📢 Pagboto ng Residente",
         sendAgendaBtn: "Ipadala sa Robot", miningSection: "⚡ Sama-samang Mining",
@@ -1006,23 +1209,18 @@
         robotCostLabel: "🤖 Serbisyo sa Robot (60%)", allowanceLabel: "👵 Allowance (40%)",
         asiMenu: "🎧 Suporta ng ASI Bini", footerCopy: "© 2026 HK-WEB3 · 25 wika",
         walletLabel: "Pool Wallet: " + POOL_WALLET, walletBoxTitle: "Pool Wallet",
-        asiTitle: "🎧 Suporta ng ASI Bini", asiDesc: "Magpadala ng tanong sa A/S at mining.", asiPlaceholder: "Mag-type...",
+        asiTitle: "🎧 Suporta ng ASI Bini", asiDesc: "Magpadala ng tanong sa A/S at mining.",
+        asiPlaceholder: "Mag-type...",
         asiGreeting: "Bini: Handang tumulong sa A/S at mining.\nBini at sports laging tumutulong!",
         asiReply: "Bini: Naitala ang kahilingan.", userPrefix: "Miyembro", sendBtn: "Ipadala",
         voteBtn: "Oo", votedBtn: "Nakaboto", menuTitle: "☰ Menu ng HK-WEB3",
         menuCopyWallet: "💳 Kopyahin", menuSeniorBank: "🏦 60+ Banking", menuWhitepaper: "📘 Whitepaper 50",
         menuFaq: "❓ FAQ 20", menuResetVotes: "🔄 I-reset", closeBtn: "Isara",
         voteToast: "Naitala ang boto.", mineToast: "+10π nadagdag!", sendToast: "Naipadala",
-        copyToast: "Nakopya.", resetToast: "Na-reset.", robotExec: "gumagana."
-      }
+        copyToast: "Nakopya.", resetToast: "Na-reset.", robotExec: "gumagana.",
+        seniorBankBody: "60+ banking.", whitepaperBody: "60% / 40%.", faqBody: "Pi SDK."
+      })
     };
-
-    const DICT_25 = {};
-    LANGS_25.forEach(([code]) => {
-      if (code === "ko") DICT_25[code] = KO;
-      else if (code === "en") DICT_25[code] = EN;
-      else DICT_25[code] = { ...EN, ...(OVERRIDES[code] || {}) };
-    });
 
     const defaultState = {
       lang: "ko",
@@ -1080,7 +1278,7 @@
     }
 
     function getDict() {
-      return DICT_25[state.lang] || KO;
+      return DICT_25[state.lang] || DICT_25.ko;
     }
 
     function renderRobots(dict) {
@@ -1237,5 +1435,3 @@
   </script>
 </body>
 </html>
-
-
