@@ -47,40 +47,49 @@
       min-width: 0;
     }
 
+    /* 헤더: 겹침 방지용 flex-wrap + 적정 줄바꿈 */
     header.card {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 8px 12px;
       position: sticky;
       top: 8px;
       z-index: 40;
       backdrop-filter: blur(12px);
       padding: 12px 14px;
     }
-    .header-text { min-width: 0; flex: 1; }
+    .header-text {
+      flex: 1 1 215px;
+      min-width: 0;
+    }
     header h1 {
       font-size: 16.5px;
       color: var(--gold);
-      line-height: 1.25;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      line-height: 1.3;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
     }
     header p {
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--muted);
-      line-height: 1.3;
+      line-height: 1.35;
       margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
     }
 
-    .lang-wrap { display: flex; align-items: center; justify-content: flex-end; flex-shrink: 0; }
+    .lang-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex: 0 0 auto;
+      margin-inline-start: auto;
+    }
     .lang-select {
-      width: 118px;
-      max-width: 132px;
+      width: 124px;
+      max-width: 140px;
       background: #070a12;
       color: #ffe48f;
       border: 1px solid rgba(245, 197, 66, 0.55);
@@ -364,7 +373,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "hk_web3_village_25_full_v5";
+    const STORAGE_KEY = "hk_web3_village_25_fixed_v6";
     const ROBOT_ICONS = ["🛒", "🧭", "👵", "💊", "🧹", "🏥", "💬", "🚨"];
 
     const LANGS_25 = [
@@ -978,4 +987,3 @@
   </script>
 </body>
 </html>
-
