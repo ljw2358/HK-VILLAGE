@@ -3,23 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>HKWB | Web3 Digital Bank</title>
+  <title>HK-WEB3 디지털 은행</title>
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
     :root {
       --bg: #070a12;
       --bg-2: #0d1323;
-      --card: rgba(17, 25, 45, 0.88);
-      --card-border: rgba(245, 197, 66, 0.28);
+      --card: rgba(17, 25, 45, 0.9);
+      --card-border: rgba(245, 197, 66, 0.3);
       --gold: #f5c542;
       --gold-2: #ffdf7e;
       --cyan: #38bdf8;
       --purple: #a78bfa;
       --green: #34d399;
-      --pink: #f472b6;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --danger: #fb7185;
       --radius: 16px;
     }
 
@@ -34,7 +32,7 @@
         linear-gradient(180deg, #05080f 0%, #0b1120 55%, #070a12 100%);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 40px;
+      padding-bottom: 44px;
       line-height: 1.5;
     }
 
@@ -44,7 +42,7 @@
       padding: 12px 12px 24px;
     }
 
-    /* Header */
+    /* 상단 헤더 */
     .topbar {
       display: flex;
       align-items: center;
@@ -52,7 +50,7 @@
       gap: 8px;
       padding: 10px 12px;
       border-radius: var(--radius);
-      background: linear-gradient(135deg, rgba(17, 25, 45, 0.96), rgba(30, 41, 72, 0.92));
+      background: linear-gradient(135deg, rgba(17, 25, 45, 0.97), rgba(30, 41, 72, 0.94));
       border: 1px solid var(--card-border);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
       position: sticky;
@@ -69,13 +67,13 @@
     }
 
     .logo {
-      width: 34px;
+      padding: 0 8px;
       height: 34px;
       border-radius: 10px;
       background: linear-gradient(135deg, var(--gold), #ff8a00);
       color: #0b0f19;
       font-weight: 900;
-      font-size: 13px;
+      font-size: 11px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -84,7 +82,7 @@
     }
 
     .brand-title {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       letter-spacing: -0.2px;
       background: linear-gradient(90deg, var(--gold-2), #fff, var(--cyan));
@@ -96,23 +94,23 @@
     }
 
     .lang-select {
-      background: rgba(7, 10, 18, 0.9);
+      background: rgba(7, 10, 18, 0.92);
       color: var(--gold-2);
       border: 1px solid rgba(245, 197, 66, 0.45);
       border-radius: 10px;
       padding: 6px 8px;
       font-size: 12px;
       font-weight: 600;
-      max-width: 112px;
+      max-width: 114px;
       outline: none;
     }
 
-    /* Hero Card */
+    /* 메인 대시보드 */
     .hero {
       margin-top: 12px;
       padding: 16px;
       border-radius: var(--radius);
-      background: linear-gradient(145deg, rgba(20, 30, 58, 0.95), rgba(14, 19, 36, 0.95));
+      background: linear-gradient(145deg, rgba(20, 30, 58, 0.96), rgba(14, 19, 36, 0.96));
       border: 1px solid var(--card-border);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     }
@@ -140,17 +138,8 @@
       border-color: rgba(56, 189, 248, 0.35);
     }
 
-    .hero h1 {
-      font-size: 19px;
-      line-height: 1.3;
-      margin-bottom: 6px;
-    }
-
-    .hero p {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
+    .hero h1 { font-size: 19px; line-height: 1.3; margin-bottom: 6px; }
+    .hero p { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
 
     .balance-grid {
       display: grid;
@@ -160,7 +149,7 @@
     }
 
     .stat-box {
-      background: rgba(7, 10, 18, 0.72);
+      background: rgba(7, 10, 18, 0.75);
       border: 1px solid rgba(148, 163, 184, 0.18);
       border-radius: 12px;
       padding: 10px;
@@ -170,8 +159,8 @@
     .stat-val { font-size: 16px; font-weight: 800; color: var(--gold-2); margin-top: 2px; }
 
     .wallet-bar {
-      background: rgba(7, 10, 18, 0.85);
-      border: 1px dashed rgba(245, 197, 66, 0.4);
+      background: rgba(7, 10, 18, 0.88);
+      border: 1px dashed rgba(245, 197, 66, 0.42);
       border-radius: 12px;
       padding: 8px 10px;
       display: flex;
@@ -196,25 +185,15 @@
       font-size: 13px;
       font-weight: 800;
       cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.12s ease;
+      transition: transform 0.12s ease;
     }
     .btn:active { transform: scale(0.97); }
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold), #f59e0b);
-      color: #0b0f19;
-    }
-    .btn-cyan {
-      background: linear-gradient(135deg, var(--cyan), #2563eb);
-      color: #fff;
-    }
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-    }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), #f59e0b); color: #0b0f19; }
+    .btn-cyan { background: linear-gradient(135deg, var(--cyan), #2563eb); color: #fff; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.08); color: var(--text); border: 1px solid rgba(255, 255, 255, 0.16); }
     .btn-sm { padding: 6px 10px; font-size: 11px; border-radius: 8px; }
 
-    /* Side-by-side 50/50 QR & Pattern Lock Row */
+    /* QR 코드 & 패턴 잠금 한 줄 50:50 */
     .duo-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -228,7 +207,7 @@
       justify-content: space-between;
       padding: 12px;
       border-radius: 14px;
-      background: linear-gradient(135deg, rgba(24, 34, 62, 0.95), rgba(14, 21, 40, 0.95));
+      background: linear-gradient(135deg, rgba(24, 34, 62, 0.96), rgba(14, 21, 40, 0.96));
       border: 1px solid rgba(245, 197, 66, 0.35);
       color: var(--text);
       font-size: 13px;
@@ -236,13 +215,9 @@
       cursor: pointer;
     }
 
-    .duo-btn .icon-toggle {
-      color: var(--gold);
-      font-size: 16px;
-      font-weight: 900;
-    }
+    .duo-btn .icon-toggle { color: var(--gold); font-size: 16px; font-weight: 900; }
 
-    /* Accordion ("양파까듯이") */
+    /* 아코디언 영역 */
     .acc-list {
       display: flex;
       flex-direction: column;
@@ -255,7 +230,6 @@
       background: var(--card);
       border: 1px solid rgba(148, 163, 184, 0.2);
       overflow: hidden;
-      transition: border-color 0.2s ease;
     }
 
     .acc-item.open {
@@ -277,13 +251,7 @@
       text-align: left;
     }
 
-    .acc-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 14px;
-      font-weight: 800;
-    }
+    .acc-title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; }
 
     .acc-plus {
       width: 24px;
@@ -308,26 +276,12 @@
 
     .acc-item.open .acc-body { display: block; padding-top: 12px; }
 
-    /* Rate Table */
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12.5px;
-    }
-    th, td {
-      padding: 8px 6px;
-      text-align: center;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 8px 6px; text-align: center; border-bottom: 1px solid rgba(148, 163, 184, 0.14); }
     th { color: var(--gold-2); font-weight: 700; }
     td.hi { color: var(--green); font-weight: 800; }
 
-    /* 5x2 Node Grid */
-    .node-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
+    .node-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .node-card {
       background: rgba(7, 10, 18, 0.78);
       border: 1px solid rgba(56, 189, 248, 0.28);
@@ -338,20 +292,9 @@
       justify-content: space-between;
       font-size: 12px;
     }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 8px var(--green);
-    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
 
-    /* Profit Split */
-    .split-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
+    .split-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .split-box {
       background: rgba(7, 10, 18, 0.8);
       border: 1px solid rgba(245, 197, 66, 0.25);
@@ -362,7 +305,7 @@
     .split-pct { font-size: 17px; font-weight: 900; color: var(--gold-2); }
     .split-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    /* Bini Chat */
+    /* ASI 고객센터 삐니 */
     .chat-box {
       background: rgba(7, 10, 18, 0.85);
       border: 1px solid rgba(167, 139, 250, 0.3);
@@ -375,12 +318,7 @@
       gap: 8px;
       margin-bottom: 8px;
     }
-    .msg {
-      padding: 8px 10px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      max-width: 88%;
-    }
+    .msg { padding: 8px 10px; border-radius: 10px; font-size: 12.5px; max-width: 88%; }
     .msg.bini { background: rgba(167, 139, 250, 0.2); align-self: flex-start; border: 1px solid rgba(167, 139, 250, 0.35); }
     .msg.user { background: rgba(245, 197, 66, 0.2); align-self: flex-end; border: 1px solid rgba(245, 197, 66, 0.35); }
     .chat-input-row { display: flex; gap: 6px; }
@@ -395,30 +333,25 @@
       outline: none;
     }
 
-    /* Social Row */
-    .social-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 12px;
-    }
+    /* 외부 링크 */
+    .social-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
     .social-link {
       text-decoration: none;
       text-align: center;
       padding: 10px 6px;
       border-radius: 12px;
-      background: rgba(17, 25, 45, 0.9);
-      border: 1px solid rgba(245, 197, 66, 0.25);
+      background: rgba(17, 25, 45, 0.92);
+      border: 1px solid rgba(245, 197, 66, 0.28);
       color: var(--gold-2);
       font-size: 12px;
       font-weight: 700;
     }
 
-    /* Modal */
+    /* 모달 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.84);
+      background: rgba(2, 6, 23, 0.85);
       display: none;
       align-items: center;
       justify-content: center;
@@ -439,7 +372,6 @@
     .modal h3 { font-size: 16px; margin-bottom: 6px; color: var(--gold-2); }
     .modal p { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
 
-    /* Pattern Lock Canvas */
     #patternCanvas {
       background: #070b14;
       border: 1px solid rgba(245, 197, 66, 0.35);
@@ -449,7 +381,6 @@
       margin: 0 auto 12px;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 18px;
@@ -471,37 +402,35 @@
 </head>
 <body>
   <div class="app">
-    <!-- Top Header -->
     <header class="topbar">
       <div class="brand">
-        <div class="logo">HKWB</div>
-        <div class="brand-title" id="t-brand">HKWB Web3 Bank</div>
+        <div class="logo">HK-WEB3</div>
+        <div class="brand-title">HK-WEB3 디지털 은행</div>
       </div>
-      <select class="lang-select" id="langSelect" aria-label="Language"></select>
+      <select class="lang-select" id="langSelect" aria-label="언어 선택"></select>
     </header>
 
-    <!-- Hero Dashboard -->
     <section class="hero">
       <div class="badge-row">
-        <span class="badge">hkwb.world</span>
+        <span class="badge">HK-WEB3 단독</span>
         <span class="badge cyan" id="piStatusBadge">Pi SDK 준비됨</span>
       </div>
-      <h1 id="t-hero-title">글로벌 Web3 디지털 은행</h1>
-      <p id="t-hero-sub">유동성풀·UBI·10노드 분산망을 하나로 연결한 단독 플랫폼</p>
+      <h1>글로벌 Web3 디지털 은행</h1>
+      <p>유동성풀·UBI·10노드 분산망을 하나로 연결한 HK-WEB3 플랫폼</p>
 
       <div class="balance-grid">
         <div class="stat-box">
-          <div class="stat-label" id="t-bal-lbl">보유 Pi (시뮬레이션)</div>
+          <div class="stat-label">보유 Pi (시뮬레이션)</div>
           <div class="stat-val" id="piBalance">1,000.00 π</div>
         </div>
         <div class="stat-box">
-          <div class="stat-label" id="t-ubi-lbl">UBI 적립 풀</div>
+          <div class="stat-label">UBI 적립 풀</div>
           <div class="stat-val" id="ubiBalance">300.00 π</div>
         </div>
       </div>
 
       <div class="wallet-bar">
-        <span class="wallet-addr" id="poolWalletText">GDDXKZGAX77BE4J3DELSOXNEPR6NUBCVRJSSYY5I2Q4SJXZ5TNUUPJQC</span>
+        <span class="wallet-addr">GDDXKZGAX77BE4J3DELSOXNEPR6NUBCVRJSSYY5I2Q4SJXZ5TNUUPJQC</span>
         <button class="btn btn-gold btn-sm" id="copyWalletBtn">복사</button>
       </div>
 
@@ -511,7 +440,6 @@
       </div>
     </section>
 
-    <!-- 50/50 Side-by-Side QR & Pattern Lock -->
     <div class="duo-row">
       <button class="duo-btn" id="openQrBtn">
         <span>📱 QR 코드</span>
@@ -523,9 +451,7 @@
       </button>
     </div>
 
-    <!-- Accordion Sections -->
     <div class="acc-list">
-      <!-- 1. Interest Rates -->
       <div class="acc-item open">
         <button class="acc-header" data-acc>
           <span class="acc-title">💰 변동 예금 금리 안내</span>
@@ -551,7 +477,6 @@
         </div>
       </div>
 
-      <!-- 2. Profit Allocation -->
       <div class="acc-item">
         <button class="acc-header" data-acc>
           <span class="acc-title">📊 순수익 배분 구조</span>
@@ -575,7 +500,6 @@
         </div>
       </div>
 
-      <!-- 3. 10-Node Grid -->
       <div class="acc-item">
         <button class="acc-header" data-acc>
           <span class="acc-title">🌐 10노드 분산 네트워크</span>
@@ -586,7 +510,6 @@
         </div>
       </div>
 
-      <!-- 4. ASI Bini Customer Center -->
       <div class="acc-item">
         <button class="acc-header" data-acc>
           <span class="acc-title">🤖 ASI 고객센터 '삐니'</span>
@@ -594,7 +517,7 @@
         </button>
         <div class="acc-body">
           <div class="chat-box" id="chatBox">
-            <div class="msg bini">안녕하세요, 혜공 형님! HKWB 고객센터 삐니입니다. 금리, Pi 결제, 유동성풀 등 무엇이든 물어보세요.</div>
+            <div class="msg bini">안녕하세요, 혜공 형님! HK-WEB3 고객센터 삐니입니다. 금리, Pi 결제, 유동성풀 무엇이든 물어보세요.</div>
           </div>
           <div class="chat-input-row">
             <input class="input" id="chatInput" type="text" placeholder="삐니에게 질문 입력..." />
@@ -603,35 +526,32 @@
         </div>
       </div>
 
-      <!-- 5. Whitepaper & FAQ -->
       <div class="acc-item">
         <button class="acc-header" data-acc>
-          <span class="acc-title">📘 백서 핵심 요약 &amp; FAQ</span>
+          <span class="acc-title">📘 백서 요약 &amp; 자주 묻는 질문</span>
           <span class="acc-plus">+</span>
         </button>
         <div class="acc-body">
-          <p style="color:var(--muted); margin-bottom:8px;">• 제1장: HKWB 단독 Web3 디지털 은행 비전 및 Pi 생태계 결합</p>
+          <p style="color:var(--muted); margin-bottom:8px;">• 제1장: HK-WEB3 단독 디지털 은행 비전 및 Pi 생태계 결합</p>
           <p style="color:var(--muted); margin-bottom:8px;">• 제2장: 10노드 분산 검증 및 유동성풀 투명 공개</p>
           <p style="color:var(--muted);">• 제3장: UBI 30% · HK홀딩스 30% · 운영·관리 30~40% 배분 원칙</p>
         </div>
       </div>
     </div>
 
-    <!-- Social Links -->
     <div class="social-row">
-      <a class="social-link" href="https://youtube.com/shorts/jo_kImzFUGI" target="_blank" rel="noopener">YouTube</a>
-      <a class="social-link" href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a>
+      <a class="social-link" href="https://youtube.com/shorts/jo_kImzFUGI" target="_blank" rel="noopener">유튜브</a>
+      <a class="social-link" href="https://www.tiktok.com/" target="_blank" rel="noopener">틱톡</a>
       <a class="social-link" href="mailto:ljw2358@hkwb.world">이메일 문의</a>
     </div>
   </div>
 
-  <!-- QR Modal -->
   <div class="modal-backdrop" id="qrModal">
     <div class="modal">
-      <h3>HKWB 유동성풀 QR</h3>
+      <h3>HK-WEB3 유동성풀 QR</h3>
       <p>Pi 지갑 또는 카메라로 스캔하세요</p>
       <div style="background:#fff; padding:12px; border-radius:14px; display:inline-block; margin-bottom:12px;">
-        <img id="qrImg" alt="HKWB QR" width="180" height="180" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=GDDXKZGAX77BE4J3DELSOXNEPR6NUBCVRJSSYY5I2Q4SJXZ5TNUUPJQC" />
+        <img id="qrImg" alt="HK-WEB3 QR 코드" width="180" height="180" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=GDDXKZGAX77BE4J3DELSOXNEPR6NUBCVRJSSYY5I2Q4SJXZ5TNUUPJQC" />
       </div>
       <div style="font-size:10.5px; color:var(--cyan); word-break:break-all; margin-bottom:12px;">
         GDDXKZGAX77BE4J3DELSOXNEPR6NUBCVRJSSYY5I2Q4SJXZ5TNUUPJQC
@@ -640,7 +560,6 @@
     </div>
   </div>
 
-  <!-- Pattern Lock Modal -->
   <div class="modal-backdrop" id="patternModal">
     <div class="modal">
       <h3>선 그리기 패턴 잠금</h3>
@@ -656,8 +575,9 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STATE_KEY = "hkwb_state_v2";
+    const STATE_KEY = "hkweb3_state_v2";
     const POOL_WALLET = "GDDXKZGAX77BE4J3DELSOXNEPR6NUBCVRJSSYY5I2Q4SJXZ5TNUUPJQC";
+    const API_BASE = ""; // 서버 승인/완료 엔드포인트 연결 시 입력
 
     const LANGUAGES = [
       ["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["es", "Español"],
@@ -700,7 +620,6 @@
       document.getElementById("ubiBalance").textContent = `${state.ubiBalance.toFixed(2)} π`;
     }
 
-    // Init 60 languages
     const langSelect = document.getElementById("langSelect");
     LANGUAGES.forEach(([code, label]) => {
       const opt = document.createElement("option");
@@ -715,16 +634,14 @@
       showToast(`언어가 설정되었습니다 (${langSelect.options[langSelect.selectedIndex].text})`);
     });
 
-    // Render 10 Nodes
     const nodeGrid = document.getElementById("nodeGrid");
     for (let i = 1; i <= 10; i++) {
       const div = document.createElement("div");
       div.className = "node-card";
-      div.innerHTML = `<span>Node #${String(i).padStart(2, "0")}</span><span class="dot" title="Online"></span>`;
+      div.innerHTML = `<span>노드 #${String(i).padStart(2, "0")}</span><span class="dot" title="온라인"></span>`;
       nodeGrid.appendChild(div);
     }
 
-    // Accordion Toggle (+ <-> -)
     document.querySelectorAll("[data-acc]").forEach(btn => {
       btn.addEventListener("click", () => {
         const item = btn.closest(".acc-item");
@@ -733,7 +650,6 @@
       });
     });
 
-    // Copy Wallet
     document.getElementById("copyWalletBtn").addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(POOL_WALLET);
@@ -743,19 +659,17 @@
       }
     });
 
-    // Pi SDK Init & Server Callback Template
-    const API_BASE = ""; // 백엔드 도메인 연결 시 예: "https://api.hkwb.world"
     try {
       if (window.Pi) {
         Pi.init({ version: "2.0", sandbox: false });
       }
     } catch (e) {
-      console.warn("Pi SDK init skipped:", e);
+      console.warn("Pi SDK 초기화 건너뜀:", e);
     }
 
     document.getElementById("piAuthBtn").addEventListener("click", async () => {
       if (!window.Pi) {
-        showToast("Pi Browser 외부에서는 시뮬레이션 모드로 동작합니다.");
+        showToast("Pi 브라우저 외부에서는 시뮬레이션 모드로 동작합니다.");
         return;
       }
       try {
@@ -764,8 +678,8 @@
         saveState();
         document.getElementById("piStatusBadge").textContent = `연결됨: @${state.user}`;
         showToast(`@${state.user} 연결 완료`);
-      } catch (err) {
-        showToast("Pi 인증이 취소되었거나 브라우저 환경이 다릅니다.");
+      } catch {
+        showToast("Pi 인증이 취소되었거나 환경이 다릅니다.");
       }
     });
 
@@ -783,8 +697,8 @@
       try {
         Pi.createPayment({
           amount,
-          memo: "HKWB Liquidity Pool Deposit",
-          metadata: { poolWallet: POOL_WALLET, app: "HKWB" }
+          memo: "HK-WEB3 유동성풀 입금",
+          metadata: { poolWallet: POOL_WALLET, app: "HK-WEB3" }
         }, {
           onReadyForServerApproval: async (paymentId) => {
             if (!API_BASE) return;
@@ -811,12 +725,11 @@
           onCancel: () => showToast("결제가 취소되었습니다."),
           onError: () => showToast("결제 처리 중 오류가 발생했습니다.")
         });
-      } catch (e) {
+      } catch {
         showToast("Pi 결제 호출 실패");
       }
     });
 
-    // Bini Chat
     const chatBox = document.getElementById("chatBox");
     const chatInput = document.getElementById("chatInput");
     function sendChat() {
@@ -830,7 +743,7 @@
       const a = document.createElement("div");
       a.className = "msg bini";
       if (q.includes("금리")) {
-        a.textContent = "HKWB 변동 금리는 6개월 6~9%, 1년 8~12%, 2년 10~16%, 3년 12~20%, 5년 17~25%(중도 해지 2%)입니다.";
+        a.textContent = "HK-WEB3 변동 금리는 6개월 6~9%, 1년 8~12%, 2년 10~16%, 3년 12~20%, 5년 17~25%(중도 해지 2%)입니다.";
       } else if (q.includes("지갑") || q.includes("유동성")) {
         a.textContent = `유동성풀 지갑은 ${POOL_WALLET} 입니다. 상단 복사 버튼으로 바로 사용하실 수 있어요.`;
       } else if (q.includes("배분") || q.includes("UBI")) {
@@ -845,7 +758,6 @@
     document.getElementById("chatSendBtn").addEventListener("click", sendChat);
     chatInput.addEventListener("keydown", (e) => { if (e.key === "Enter") sendChat(); });
 
-    // Modal helpers
     function toggleModal(id, iconId, open) {
       document.getElementById(id).classList.toggle("open", open);
       if (iconId) document.getElementById(iconId).textContent = open ? "-" : "+";
@@ -863,7 +775,6 @@
       });
     });
 
-    // Pattern Lock Canvas (2-step registration, 1-step verify, auto reset)
     const canvas = document.getElementById("patternCanvas");
     const ctx = canvas.getContext("2d");
     const patternStatus = document.getElementById("patternStatus");
