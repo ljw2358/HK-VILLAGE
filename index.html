@@ -104,15 +104,16 @@
       position: fixed;
       top: 0;
       left: 0;
-      width: min(460px, 92vw);
+      width: min(480px, 94vw);
       height: 100vh;
       background: #0d152b;
       border-right: 1px solid var(--line);
-      padding: 22px;
+      padding: 24px;
       overflow-y: auto;
       transform: translateX(-100%);
       transition: transform 0.25s ease;
       z-index: 100;
+      color: var(--text);
     }
 
     .drawer.open { transform: translateX(0); }
@@ -121,15 +122,24 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--line);
     }
 
     .drawer-head h2 {
       margin: 0;
-      font-size: 1.15rem;
+      font-size: 1.25rem;
       color: var(--gold);
+    }
+
+    .drawer-section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 20px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .toolbar {
@@ -309,38 +319,17 @@
       border-color: var(--line);
     }
 
-    .policy-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    .doc-section {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    .topic-block {
-      margin-bottom: 18px;
-      border-top: 1px solid var(--line);
-      padding-top: 14px;
-    }
-
-    .topic-title {
-      margin: 0 0 10px;
-      font-size: 1.06rem;
-      color: var(--accent);
-    }
-
     details {
       background: var(--panel-2);
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 12px 16px;
       margin-bottom: 8px;
+    }
+
+    .drawer details {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.12);
     }
 
     summary { cursor: pointer; font-weight: 700; }
@@ -351,12 +340,24 @@
       font-size: 0.94rem;
     }
 
+    .topic-block {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .topic-title {
+      margin: 0 0 8px;
+      font-size: 0.98rem;
+      color: var(--gold);
+    }
+
     @media (max-width: 1200px) {
       .robot-grid-5x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 1080px) {
-      .grid-main, .doc-section, .policy-grid { grid-template-columns: 1fr; }
+      .grid-main { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -368,25 +369,34 @@
       <button id="closeDrawerBtn" type="button">닫기</button>
     </div>
 
-    <details open>
-      <summary>백서 및 FAQ 바로가기</summary>
-      <p class="doc-body">본문 하단에서 백서 50선(5대 주제 × 10)과 FAQ 20선(5그룹 × 4)을 서술형으로 확인할 수 있습니다.</p>
-    </details>
+    <!-- 법적 공시 및 규제 섹션 -->
+    <div class="drawer-section-title">법적 공시 및 이용 정책</div>
     <details>
       <summary>이용약관</summary>
-      <p class="doc-body">HK 웹3 스마트 빌리지 로봇 호출, 출입 인증 및 결제 콘솔 이용 시 현장 안전 수칙과 확인 절차를 준수해야 합니다.</p>
+      <p class="doc-body">이용자는 로봇 호출, 수량 확인, 결제 기록 열람 과정에서 현장 안전 규정과 인증 절차를 준수해야 하며, 비정상 접근이나 무단 자동화를 금지합니다.</p>
     </details>
     <details>
       <summary>개인정보 처리방침</summary>
-      <p class="doc-body">출입·결제·상담에 필요한 최소 정보만 처리하며, 불필요한 개인정보는 수집하지 않습니다.</p>
+      <p class="doc-body">출입 토큰 확인, 결제 대사, 고객센터 상담에 필요한 최소 정보만 처리하며, 보관 기간 종료 시 파기 또는 익명화 기준을 따릅니다.</p>
     </details>
     <details>
       <summary>AML / KYC 정책</summary>
-      <p class="doc-body">비정상 거래 탐지, 본인 확인 절차, 기록 보관 기준을 운영 정책에 따라 적용합니다.</p>
+      <p class="doc-body">고빈도·비정상 결제 패턴 모니터링, 본인 확인 단계 연계, 거래 로그 무결성 보존을 통해 자금세탁 방지 기준을 적용합니다.</p>
     </details>
     <details>
       <summary>MiCA · CLARITY 및 주요국 디지털자산법</summary>
-      <p class="doc-body">EU MiCA, 미국 CLARITY 등 주요국 디지털 자산 규율·공시·투명성 기준을 참고하여 안내와 정산 기록을 관리합니다.</p>
+      <p class="doc-body">EU MiCA 공시·준비금 투명성 원칙, 미국 CLARITY 법안 논의 프레임워크, 한국·일본·싱가포르 등 주요국 디지털자산법의 이용자 보호·회계 기록 기준을 참고합니다.</p>
+    </details>
+
+    <!-- 백서 및 FAQ 섹션 (삼선 메뉴 내부 통합) -->
+    <div class="drawer-section-title">백서 및 FAQ 통합</div>
+    <details open>
+      <summary>백서 50선 (5대 주제 × 10개 서술형)</summary>
+      <div id="whitepaperDrawerContainer"></div>
+    </details>
+    <details>
+      <summary>FAQ 20선 (5그룹 × 4개 서술형)</summary>
+      <div id="faqDrawerContainer"></div>
     </details>
   </aside>
 
@@ -448,44 +458,6 @@
         <div class="onion-layer" data-layer="0">1겹 · QR 코드: HK 웹3 스마트 빌리지 게이트 임시 출입 토큰 검증</div>
         <div class="onion-layer" data-layer="1">2겹 · 패턴 잠금: 9노드 스와이프 좌표 일치 확인</div>
         <div class="onion-layer" data-layer="2">3겹 · 최종 승인: 로봇 결제 및 제어 세션 해제</div>
-      </div>
-    </section>
-
-    <section class="policy-grid">
-      <div class="card">
-        <h2>이용약관 및 개인정보 처리방침</h2>
-        <details open>
-          <summary>이용약관</summary>
-          <p class="doc-body">이용자는 로봇 호출, 수량 확인, 결제 기록 열람 과정에서 현장 안전 규정과 인증 절차를 준수해야 하며, 비정상 접근이나 무단 자동화를 금지합니다.</p>
-        </details>
-        <details open>
-          <summary>개인정보 처리방침</summary>
-          <p class="doc-body">출입 토큰 확인, 결제 대사, 고객센터 상담에 필요한 최소 정보만 처리하며, 보관 기간 종료 시 파기 또는 익명화 기준을 따릅니다.</p>
-        </details>
-      </div>
-
-      <div class="card">
-        <h2>AML · MiCA · CLARITY 및 주요국 디지털자산법</h2>
-        <details open>
-          <summary>AML / KYC 준수 체계</summary>
-          <p class="doc-body">고빈도·비정상 결제 패턴 모니터링, 본인 확인 단계 연계, 거래 로그 무결성 보존을 통해 자금세탁 방지 기준을 적용합니다.</p>
-        </details>
-        <details open>
-          <summary>MiCA · CLARITY 및 주요국 디지털자산법</summary>
-          <p class="doc-body">EU MiCA 공시·준비금 투명성 원칙, 미국 CLARITY 법안 논의 프레임워크, 한국·일본·싱가포르 등 주요국 디지털자산법의 이용자 보호·회계 기록 기준을 참고합니다.</p>
-        </details>
-      </div>
-    </section>
-
-    <section class="doc-section">
-      <div class="card">
-        <h2>백서 50선 (5대 주제 × 10개 서술형)</h2>
-        <div id="whitepaperContainer"></div>
-      </div>
-
-      <div class="card">
-        <h2>FAQ 20선 (5그룹 × 4개 서술형)</h2>
-        <div id="faqContainer"></div>
       </div>
     </section>
   </div>
@@ -663,15 +635,15 @@
       }
     ];
 
-    const wpContainer = document.getElementById("whitepaperContainer");
+    const wpContainer = document.getElementById("whitepaperDrawerContainer");
     let wpCounter = 1;
     whitepaperGroups.forEach((group) => {
       const block = document.createElement("div");
       block.className = "topic-block";
-      block.innerHTML = `<h3 class="topic-title">${group.topic}</h3>`;
+      block.innerHTML = `<h4 class="topic-title">${group.topic}</h4>`;
       group.items.forEach((desc) => {
         const d = document.createElement("details");
-        d.innerHTML = `<summary>${wpCounter}. ${group.topic.replace(/^\d+\.\s*/, "")} — 항목 ${((wpCounter - 1) % 10) + 1}</summary><p class="doc-body">${desc}</p>`;
+        d.innerHTML = `<summary style="font-size:0.9rem;">${wpCounter}. 구분 항목 ${((wpCounter - 1) % 10) + 1}</summary><p class="doc-body">${desc}</p>`;
         block.appendChild(d);
         wpCounter++;
       });
@@ -726,15 +698,15 @@
       }
     ];
 
-    const faqContainer = document.getElementById("faqContainer");
+    const faqContainer = document.getElementById("faqDrawerContainer");
     let faqCounter = 1;
     faqGroups.forEach((group) => {
       const block = document.createElement("div");
       block.className = "topic-block";
-      block.innerHTML = `<h3 class="topic-title">${group.title}</h3>`;
+      block.innerHTML = `<h4 class="topic-title">${group.title}</h4>`;
       group.qas.forEach(([q, a]) => {
         const d = document.createElement("details");
-        d.innerHTML = `<summary>FAQ ${faqCounter}. ${q}</summary><p class="doc-body">${a}</p>`;
+        d.innerHTML = `<summary style="font-size:0.9rem;">FAQ ${faqCounter}. ${q}</summary><p class="doc-body">${a}</p>`;
         block.appendChild(d);
         faqCounter++;
       });
