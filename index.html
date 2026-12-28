@@ -84,6 +84,12 @@
       border: none;
     }
 
+    .btn-hero-lg {
+      padding: 12px 22px;
+      font-size: 1.02rem;
+      box-shadow: 0 4px 15px rgba(247, 208, 96, 0.25);
+    }
+
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -219,16 +225,25 @@
     .tile-desc { font-size: 0.82rem; color: var(--text-muted); }
 
     .hub-strip {
-      background: var(--card-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 16px 18px;
+      background: rgba(16, 25, 60, 0.92);
+      border: 1.5px solid var(--gold-2);
+      border-radius: 18px;
+      padding: 18px 20px;
       margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .hub-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      border-bottom: 1px solid rgba(247, 208, 96, 0.25);
+      padding-bottom: 10px;
     }
 
     .hub-links { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -342,7 +357,8 @@
       <button class="btn" id="closeDrawerBtn" type="button">닫기</button>
     </div>
     <div class="drawer-tabs">
-      <button class="drawer-tab active" type="button" data-tab="whitepaper">백서 50</button>
+      <button class="drawer-tab active" type="button" data-tab="services">서비스 10선</button>
+      <button class="drawer-tab" type="button" data-tab="whitepaper">백서 50</button>
       <button class="drawer-tab" type="button" data-tab="faq">FAQ 20</button>
       <button class="drawer-tab" type="button" data-tab="terms">이용약관</button>
       <button class="drawer-tab" type="button" data-tab="privacy">개인정보</button>
@@ -368,26 +384,27 @@
     </section>
 
     <section class="hub-strip">
-      <div>
-        <strong style="color:var(--gold-1); display:block; margin-bottom:4px;">고객센터 · 국제기구 · 채널 바로가기</strong>
-        <span class="tile-desc">ASI 삐니 지원, 4대 국제기구 및 공식 채널 연결</span>
+      <div class="hub-top">
+        <div>
+          <strong style="color:var(--gold-1); font-size:1.1rem; display:block;">ASI 삐니 통합 고객센터</strong>
+          <span class="tile-desc">24시간 스마트 대민 지원 및 다국어 안내</span>
+        </div>
+        <a href="#asi-support" class="btn btn-gold btn-hero-lg" onclick="setStatusNote('ASI 삐니 웹고객센터 창을 열었습니다.'); return false;">
+          ASI 삐니 고객센터 바로가기
+        </a>
+      </div>
+      <div style="font-size:0.85rem; color:var(--text-muted);">
+        국제사회 지원 채널 · 공식 영상 채널:
       </div>
       <div class="hub-links">
-        <a href="#asi-support" class="btn btn-gold" onclick="setStatusNote('ASI 삐니 고객센터 창을 열었습니다.'); return false;">ASI 삐니 고객센터</a>
         <a href="https://www.savethechildren.org" target="_blank" rel="noopener noreferrer" class="btn">세이브더칠드런</a>
         <a href="https://www.msf.org" target="_blank" rel="noopener noreferrer" class="btn">국경없는의사회</a>
         <a href="https://www.unhcr.org" target="_blank" rel="noopener noreferrer" class="btn">국제난민기구(UNHCR)</a>
         <a href="https://www.unicef.org" target="_blank" rel="noopener noreferrer" class="btn">유니세프</a>
-        <a href="https://www.youtube.com/@Hyekong2026" target="_blank" rel="noopener noreferrer" class="btn">유튜브</a>
-        <a href="https://www.tiktok.com/@hyekong2026" target="_blank" rel="noopener noreferrer" class="btn">틱톡</a>
+        <a href="https://www.youtube.com/@Hyekong2026" target="_blank" rel="noopener noreferrer" class="btn btn-gold">유튜브 직통</a>
+        <a href="https://www.tiktok.com/@hyekong2026" target="_blank" rel="noopener noreferrer" class="btn btn-gold">틱톡 직통</a>
       </div>
     </section>
-
-    <h2 class="sec-header">
-      <span>8대 분산 연결망 서비스 요약</span>
-      <span style="font-size:0.8rem; color:var(--text-muted); font-weight:normal;">2×5 그리드 배치</span>
-    </h2>
-    <section class="grid-2x5" id="grid2x5" aria-label="2x5 구성 그리드"></section>
 
     <h2 class="sec-header">
       <span>스마트 로봇 제어 센터</span>
@@ -480,7 +497,7 @@
       { title: "QR·3×3 패턴 잠금으로 이중 확인", desc: "50:50 아코디언에서 QR 식별과 선긋기 패턴을 한눈에 점검할 수 있습니다." }
     ];
 
-    const GRID_2X5 = [
+    const SERVICES_10 = [
       ["01", "마을 허브", "생활 서비스 안내"],
       ["02", "연결망 1·2", "신원·원장 대조"],
       ["03", "연결망 3·4", "승인·유동성 확인"],
@@ -563,15 +580,7 @@
       document.getElementById("timerLabel").textContent = `다음 본문 전환: ${secLeft}초`;
     }
 
-    function renderGrid() {
-      document.getElementById("grid2x5").innerHTML = GRID_2X5.map(([no, title, desc]) => `
-        <article class="tile">
-          <div class="tile-idx">#${no}</div>
-          <div class="tile-title">${title}</div>
-          <div class="tile-desc">${desc}</div>
-        </article>
-      `).join("");
-
+    function renderRobotGrid() {
       document.getElementById("robotGrid").innerHTML = ROBOT_2X5.map(([no, title, desc]) => `
         <article class="tile">
           <div class="tile-idx">${no}</div>
@@ -603,7 +612,13 @@
     function renderTab(tab) {
       document.querySelectorAll(".drawer-tab").forEach(t => t.classList.toggle("active", t.dataset.tab === tab));
       const body = document.getElementById("drawerBody");
-      if (tab === "whitepaper") {
+      if (tab === "services") {
+        body.innerHTML = SERVICES_10.map(([no, title, desc]) => `
+          <div class="doc-item">
+            <strong style="color:var(--gold-1);">[#${no}] ${title}</strong><br>${desc}
+          </div>
+        `).join("");
+      } else if (tab === "whitepaper") {
         body.innerHTML = WHITEPAPERS_50.map(x => `<div class="doc-item">${x}</div>`).join("");
       } else if (tab === "faq") {
         body.innerHTML = FAQ_20.map(x => `<div class="doc-item"><strong>${x.q}</strong><br>${x.a}</div>`).join("");
@@ -617,7 +632,7 @@
     document.getElementById("menuBtn").addEventListener("click", () => {
       drawer.classList.add("open");
       backdrop.classList.add("open");
-      renderTab("whitepaper");
+      renderTab("services");
     });
     const closeDrawer = () => {
       drawer.classList.remove("open");
@@ -665,7 +680,7 @@
       renderSlide();
     }, 1000);
 
-    renderGrid();
+    renderRobotGrid();
     renderPattern();
     renderHeaderAndStatus();
     renderSlide();
