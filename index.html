@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HK 웹3 스마트 빌리지 · 단일 파일 콘솔</title>
+  <title>HK 웹3 스마트 빌리지 · 통합 콘솔</title>
   <style>
     :root {
       --bg-deep: #070b1a;
@@ -40,15 +40,28 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      padding: 13px 18px;
-      background: rgba(7, 11, 26, 0.9);
-      backdrop-filter: blur(12px);
+      padding: 12px 18px;
+      background: rgba(7, 11, 26, 0.92);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-soft);
     }
 
-    .brand-wrap { display: flex; align-items: center; gap: 11px; }
-    .brand-title { font-size: 1.04rem; font-weight: 800; }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1 1 280px;
+    }
+    .brand-title { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.01em; }
     .brand-sub { font-size: 0.77rem; color: var(--text-muted); }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
     .btn, select {
       background: rgba(25, 36, 78, 0.92);
@@ -58,6 +71,10 @@
       padding: 8px 12px;
       font-size: 0.88rem;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .btn-gold {
@@ -70,7 +87,7 @@
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.62);
+      background: rgba(0, 0, 0, 0.65);
       z-index: 60;
       display: none;
     }
@@ -80,13 +97,13 @@
       position: fixed;
       top: 0;
       left: 0;
-      width: min(450px, 94vw);
+      width: min(440px, 94vw);
       height: 100vh;
       background: #0b132e;
       border-right: 1px solid var(--border-soft);
       z-index: 70;
       transform: translateX(-100%);
-      transition: transform 0.24s ease;
+      transition: transform 0.25s ease;
       display: flex;
       flex-direction: column;
     }
@@ -98,6 +115,7 @@
       justify-content: space-between;
       padding: 15px 18px;
       border-bottom: 1px solid var(--border-soft);
+      flex-shrink: 0;
     }
 
     .drawer-tabs {
@@ -106,6 +124,7 @@
       gap: 6px;
       padding: 10px 14px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
     }
 
     .drawer-tab {
@@ -167,11 +186,22 @@
     .hero h1 { font-size: clamp(1.32rem, 2.4vw, 1.88rem); margin-bottom: 6px; }
     .hero p { color: var(--text-muted); max-width: 740px; }
 
+    .sec-header {
+      font-size: 1.15rem;
+      color: var(--gold-1);
+      margin: 24px 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
     .grid-2x5 {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     @media (max-width: 980px) { .grid-2x5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
@@ -185,8 +215,23 @@
       gap: 6px;
     }
     .tile-idx { font-size: 0.75rem; color: var(--gold-1); font-weight: 700; }
-    .tile-title { font-size: 0.98rem; font-weight: 700; }
+    .tile-title { font-size: 0.96rem; font-weight: 700; }
     .tile-desc { font-size: 0.82rem; color: var(--text-muted); }
+
+    .hub-strip {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hub-links { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .accordion-5050 {
       display: grid;
@@ -209,7 +254,7 @@
       color: var(--gold-1);
       border: none;
       padding: 14px 16px;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -221,27 +266,27 @@
     .acc-panel.open { display: block; }
 
     .qr-box {
-      width: 132px;
-      height: 132px;
-      margin: 8px auto 12px;
+      width: 124px;
+      height: 124px;
+      margin: 6px auto 10px;
       border-radius: 12px;
       background:
-        repeating-linear-gradient(90deg, #f4f6ff 0 11px, #0b132e 11px 22px),
-        repeating-linear-gradient(0deg, rgba(244,246,255,0.85) 0 11px, rgba(11,19,46,0.92) 11px 22px);
+        repeating-linear-gradient(90deg, #f4f6ff 0 10px, #0b132e 10px 20px),
+        repeating-linear-gradient(0deg, rgba(244,246,255,0.85) 0 10px, rgba(11,19,46,0.92) 10px 20px);
       background-blend-mode: difference;
       border: 3px solid var(--gold-1);
     }
 
     .pattern-grid {
       display: grid;
-      grid-template-columns: repeat(3, 64px);
-      gap: 11px;
+      grid-template-columns: repeat(3, 60px);
+      gap: 10px;
       justify-content: center;
-      margin: 10px 0 14px;
+      margin: 10px 0 12px;
     }
     .pattern-dot {
-      width: 64px;
-      height: 64px;
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.06);
       border: 2px solid var(--border-soft);
@@ -261,14 +306,13 @@
       border-radius: 16px;
       padding: 18px;
     }
-    .panel h2 { font-size: 1.05rem; color: var(--gold-1); margin-bottom: 10px; }
     .status-line { font-size: 0.85rem; color: var(--gold-1); margin-top: 8px; }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="brand-wrap">
-      <button class="btn" id="menuBtn" aria-label="삼선 메뉴 열기">☰ 메뉴</button>
+      <button class="btn" id="menuBtn" type="button" aria-label="삼선 메뉴 열기">☰ 메뉴</button>
       <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
         <defs>
           <linearGradient id="hkGold" x1="0" y1="0" x2="1" y2="1">
@@ -281,13 +325,13 @@
       </svg>
       <div>
         <div class="brand-title" id="brandTitle">HK 웹3 스마트 빌리지</div>
-        <div class="brand-sub" id="brandSub">8대 분산 연동망 · 60개국 지원 · 채굴 기능 제외</div>
+        <div class="brand-sub" id="brandSub">8대 분산 연결망 · 60개국 지원 · 채굴 기능 제외</div>
       </div>
     </div>
 
-    <div style="display:flex; align-items:center; gap:8px;">
+    <div class="top-actions">
       <select id="langSelect" aria-label="60개국 언어 선택"></select>
-      <button class="btn btn-gold" id="connectBtn">연동 상태 확인</button>
+      <button class="btn btn-gold" id="connectBtn" type="button">연동 상태 확인</button>
     </div>
   </header>
 
@@ -295,15 +339,15 @@
   <aside class="drawer" id="drawer" aria-label="거버넌스 및 법적 문서">
     <div class="drawer-head">
       <strong>HK 웹3 스마트 빌리지 문서함</strong>
-      <button class="btn" id="closeDrawerBtn">닫기</button>
+      <button class="btn" id="closeDrawerBtn" type="button">닫기</button>
     </div>
     <div class="drawer-tabs">
-      <button class="drawer-tab active" data-tab="whitepaper">백서 50</button>
-      <button class="drawer-tab" data-tab="faq">FAQ 20</button>
-      <button class="drawer-tab" data-tab="terms">이용약관</button>
-      <button class="drawer-tab" data-tab="privacy">개인정보</button>
-      <button class="drawer-tab" data-tab="aml">AML/KYC</button>
-      <button class="drawer-tab" data-tab="reg">MiCA·CLARITY</button>
+      <button class="drawer-tab active" type="button" data-tab="whitepaper">백서 50</button>
+      <button class="drawer-tab" type="button" data-tab="faq">FAQ 20</button>
+      <button class="drawer-tab" type="button" data-tab="terms">이용약관</button>
+      <button class="drawer-tab" type="button" data-tab="privacy">개인정보</button>
+      <button class="drawer-tab" type="button" data-tab="aml">AML/KYC</button>
+      <button class="drawer-tab" type="button" data-tab="reg">MiCA·CLARITY</button>
     </div>
     <div class="drawer-body" id="drawerBody"></div>
   </aside>
@@ -313,7 +357,7 @@
       <div>
         <div class="hero-badge" id="heroBadge">고정 배경 · 5초 주기 본문 순환</div>
         <h1 id="heroTitle">어르신도 쉽게 이해하는 웹3 스마트 빌리지</h1>
-        <p id="heroDesc">배경화면은 고정한 채 핵심 본문만 5초마다 바뀝니다. 8대 분산 연동망과 규제 기준을 한 화면에 담았습니다.</p>
+        <p id="heroDesc">배경화면은 고정한 채 핵심 본문만 5초마다 바뀝니다. 8대 분산 연결망과 규제 기준을 한 화면에 담았습니다.</p>
         <div class="status-line" id="connStatus">연동 상태: 대기 중</div>
       </div>
       <div class="tile" style="min-width:210px;">
@@ -323,7 +367,33 @@
       </div>
     </section>
 
+    <section class="hub-strip">
+      <div>
+        <strong style="color:var(--gold-1); display:block; margin-bottom:4px;">고객센터 · 국제기구 · 채널 바로가기</strong>
+        <span class="tile-desc">ASI 삐니 지원, 4대 국제기구 및 공식 채널 연결</span>
+      </div>
+      <div class="hub-links">
+        <a href="#asi-support" class="btn btn-gold" onclick="setStatusNote('ASI 삐니 고객센터 창을 열었습니다.'); return false;">ASI 삐니 고객센터</a>
+        <a href="https://www.savethechildren.org" target="_blank" rel="noopener noreferrer" class="btn">세이브더칠드런</a>
+        <a href="https://www.msf.org" target="_blank" rel="noopener noreferrer" class="btn">국경없는의사회</a>
+        <a href="https://www.unhcr.org" target="_blank" rel="noopener noreferrer" class="btn">국제난민기구(UNHCR)</a>
+        <a href="https://www.unicef.org" target="_blank" rel="noopener noreferrer" class="btn">유니세프</a>
+        <a href="https://www.youtube.com/@Hyekong2026" target="_blank" rel="noopener noreferrer" class="btn">유튜브</a>
+        <a href="https://www.tiktok.com/@hyekong2026" target="_blank" rel="noopener noreferrer" class="btn">틱톡</a>
+      </div>
+    </section>
+
+    <h2 class="sec-header">
+      <span>8대 분산 연결망 서비스 요약</span>
+      <span style="font-size:0.8rem; color:var(--text-muted); font-weight:normal;">2×5 그리드 배치</span>
+    </h2>
     <section class="grid-2x5" id="grid2x5" aria-label="2x5 구성 그리드"></section>
+
+    <h2 class="sec-header">
+      <span>스마트 로봇 제어 센터</span>
+      <span style="font-size:0.8rem; color:var(--text-muted); font-weight:normal;">2×5 로봇 라인업</span>
+    </h2>
+    <section class="grid-2x5" id="robotGrid" aria-label="로봇 2x5 그리드"></section>
 
     <section class="accordion-5050" aria-label="50:50 QR 및 패턴 아코디언">
       <div class="acc-card">
@@ -353,12 +423,13 @@
       </div>
     </section>
 
-    <section class="panel">
-      <h2>8대 분산 연동망 요약</h2>
+    <section class="panel" id="asi-support">
+      <h2>8대 분산 연결망 아키텍처 및 ASI 삐니 안내</h2>
       <p class="tile-desc">
-        1. 신원·권한 검증망 · 2. 원장 무결성 대조망 · 3. 다중 서명 승인망 · 4. 유동성 투명성망 ·
+        1. 신원·권한 연결망 · 2. 원장 무결성 대조망 · 3. 다중 서명 승인망 · 4. 유동성 투명성망 ·
         5. 이상거래 감시망 · 6. 규제 공시 동기망 · 7. 다국어 안내망 · 8. 비상 복구 백업망
       </p>
+      <div class="status-line" id="supportNote">ASI 삐니 고객센터: 24시간 안내 준비 완료</div>
     </section>
   </main>
 
@@ -374,14 +445,14 @@
       ["sw","Kiswahili"],["ro","Română"],["hu","Magyar"],["bg","Български"],["sr","Српски"],
       ["hr","Hrvatski"],["sk","Slovenčina"],["sl","Slovenščina"],["et","Eesti"],["lv","Latviešu"],
       ["lt","Lietuvių"],["ka","ქართული"],["hy","Հայերեն"],["az","Azərbaycan"],["kk","Қазақша"],
-      ["uz","Oʻzbek"],["mn","Монгол"],["km","ខ្មែរ"],["lo","ລາວ"],["my","မြန်마"],
+      ["uz","Oʻzbek"],["mn","Монгол"],["km","ខ្មែរ"],["lo","ລາວ"],["my","မြန်မာ"],
       ["ne","नेपाली"],["si","සිංහල"],["am","አማርኛ"],["zu","isiZulu"],["af","Afrikaans"]
     ];
 
     const UI_TEXT = {
       ko: {
         menu: "☰ 메뉴",
-        sub: "8대 분산 연동망 · 60개국 지원 · 채굴 기능 제외",
+        sub: "8대 분산 연결망 · 60개국 지원 · 채굴 기능 제외",
         connect: "연동 상태 확인",
         idle: "연동 상태: 대기 중",
         active: "연동 상태: 검증 준비 완료"
@@ -403,23 +474,36 @@
     };
 
     const SLIDES_5S = [
-      { title: "어르신도 쉽게 이해하는 웹3 스마트 빌리지", desc: "배경화면은 고정한 채 핵심 본문만 5초마다 바뀝니다. 8대 분산 연동망과 규제 기준을 한 화면에 담았습니다." },
-      { title: "8대 분산 연동망으로 기록을 함께 지킵니다", desc: "한 곳에만 맡기지 않고 여러 검증 노드가 거래 내역과 상태 기록을 서로 맞춥니다." },
+      { title: "어르신도 쉽게 이해하는 웹3 스마트 빌리지", desc: "배경화면은 고정한 채 핵심 본문만 5초마다 바뀝니다. 8대 분산 연결망과 규제 기준을 한 화면에 담았습니다." },
+      { title: "8대 분산 연결망으로 기록을 함께 지킵니다", desc: "한 곳에만 맡기지 않고 여러 검증 노드가 거래 내역과 상태 기록을 서로 맞춥니다." },
       { title: "MiCA·CLARITY 원칙에 맞춘 공시 체계", desc: "이용자 보호, 준비금 구분, 명확한 안내 문구를 삼선 메뉴 문서함에 정리했습니다." },
       { title: "QR·3×3 패턴 잠금으로 이중 확인", desc: "50:50 아코디언에서 QR 식별과 선긋기 패턴을 한눈에 점검할 수 있습니다." }
     ];
 
     const GRID_2X5 = [
       ["01", "마을 허브", "생활 서비스 안내"],
-      ["02", "연동망 1-2", "신원·원장 대조"],
-      ["03", "연동망 3-4", "승인·유동성 확인"],
-      ["04", "연동망 5-6", "감시·공시 동기"],
-      ["05", "연동망 7-8", "다국어·백업 복구"],
+      ["02", "연결망 1·2", "신원·원장 대조"],
+      ["03", "연결망 3·4", "승인·유동성 확인"],
+      ["04", "연결망 5·6", "감시·공시 동기"],
+      ["05", "연결망 7·8", "다국어·백업 복구"],
       ["06", "KYC/AML", "실명·자금세탁 점검"],
       ["07", "MiCA 안내", "EU 공시 기준 요약"],
       ["08", "CLARITY 안내", "미국 자산규율 요약"],
       ["09", "백서 50선", "상세 문서 색인"],
       ["10", "FAQ 20선", "자주 묻는 질문"]
+    ];
+
+    const ROBOT_2X5 = [
+      ["L01", "보안 순찰 1호", "외곽 관제"],
+      ["L02", "보안 순찰 2호", "야간 경비 지원"],
+      ["L03", "생활 도우미 A", "어르신 안부 확인"],
+      ["L04", "생활 도우미 B", "식단 배송 모니터"],
+      ["L05", "생활 도우미 C", "환경 정화 관리"],
+      ["L06", "순회 의료 A", "바이탈 원격 체크"],
+      ["L07", "순회 의료 B", "구급차 연동 알림"],
+      ["L08", "응급 구조 A", "위치 추적 호출"],
+      ["L09", "물류 이송 A", "생필품 무인 배송"],
+      ["L10", "통합 관제 A", "AI 중앙 대조 노드"]
     ];
 
     const WHITEPAPERS_50 = Array.from({ length: 50 }, (_, i) =>
@@ -428,7 +512,7 @@
 
     const FAQ_20 = Array.from({ length: 20 }, (_, i) => ({
       q: `FAQ ${i + 1}. 주요 운영 기준은 무엇인가요?`,
-      a: `투명한 공시, 채굴 기능 미포함, 다중 검증 절차를 기준으로 안내합니다.`
+      a: "투명한 공시, 채굴 기능 미포함, 다중 검증 절차를 기준으로 안내합니다."
     }));
 
     const DOCS = {
@@ -452,6 +536,11 @@
       langSelect.appendChild(op);
     });
     langSelect.value = langCode;
+
+    function setStatusNote(msg) {
+      document.getElementById("supportNote").textContent = msg;
+      document.getElementById("asi-support").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
 
     function getUI() {
       return UI_TEXT[langCode] || UI_TEXT.ko;
@@ -478,6 +567,14 @@
       document.getElementById("grid2x5").innerHTML = GRID_2X5.map(([no, title, desc]) => `
         <article class="tile">
           <div class="tile-idx">#${no}</div>
+          <div class="tile-title">${title}</div>
+          <div class="tile-desc">${desc}</div>
+        </article>
+      `).join("");
+
+      document.getElementById("robotGrid").innerHTML = ROBOT_2X5.map(([no, title, desc]) => `
+        <article class="tile">
+          <div class="tile-idx">${no}</div>
           <div class="tile-title">${title}</div>
           <div class="tile-desc">${desc}</div>
         </article>
