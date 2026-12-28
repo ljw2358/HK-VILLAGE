@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>스마트 빌리지 · HKWB</title>
+  <title>HK 웹3 스마트 빌리지 · HKWB</title>
   <style>
     :root {
       --bg: #070c1a;
@@ -82,7 +82,7 @@
 
     .brand-title {
       margin: 0;
-      font-size: 1.6rem;
+      font-size: 1.55rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--gold);
@@ -104,7 +104,7 @@
       position: fixed;
       top: 0;
       left: 0;
-      width: min(440px, 92vw);
+      width: min(460px, 92vw);
       height: 100vh;
       background: #0d152b;
       border-right: 1px solid var(--line);
@@ -309,6 +309,13 @@
       border-color: var(--line);
     }
 
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
     .doc-section {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -349,7 +356,7 @@
     }
 
     @media (max-width: 1080px) {
-      .grid-main, .doc-section { grid-template-columns: 1fr; }
+      .grid-main, .doc-section, .policy-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -357,7 +364,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="drawer" id="hamburgerDrawer" aria-label="삼선 메뉴">
     <div class="drawer-head">
-      <h2>스마트 빌리지 메뉴</h2>
+      <h2>HK 웹3 스마트 빌리지 메뉴</h2>
       <button id="closeDrawerBtn" type="button">닫기</button>
     </div>
 
@@ -367,7 +374,7 @@
     </details>
     <details>
       <summary>이용약관</summary>
-      <p class="doc-body">스마트 빌리지 로봇 호출 및 결제 콘솔 이용 시 현장 안전 수칙과 확인 절차를 준수해야 합니다.</p>
+      <p class="doc-body">HK 웹3 스마트 빌리지 로봇 호출, 출입 인증 및 결제 콘솔 이용 시 현장 안전 수칙과 확인 절차를 준수해야 합니다.</p>
     </details>
     <details>
       <summary>개인정보 처리방침</summary>
@@ -378,8 +385,8 @@
       <p class="doc-body">비정상 거래 탐지, 본인 확인 절차, 기록 보관 기준을 운영 정책에 따라 적용합니다.</p>
     </details>
     <details>
-      <summary>MiCA · CLARITY 규제 안내</summary>
-      <p class="doc-body">주요국 디지털 자산 공시 및 투명성 원칙을 참고하여 서비스 안내와 정산 기록을 관리합니다.</p>
+      <summary>MiCA · CLARITY 및 주요국 디지털자산법</summary>
+      <p class="doc-body">EU MiCA, 미국 CLARITY 등 주요국 디지털 자산 규율·공시·투명성 기준을 참고하여 안내와 정산 기록을 관리합니다.</p>
     </details>
   </aside>
 
@@ -389,7 +396,7 @@
         <button class="hamburger-btn" id="openDrawerBtn" type="button" aria-label="삼선 햄버거 메뉴 열기">
           <span></span><span></span><span></span>
         </button>
-        <h1 class="brand-title">스마트 빌리지</h1>
+        <h1 class="brand-title">HK 웹3 스마트 빌리지</h1>
       </div>
     </header>
 
@@ -422,7 +429,7 @@
           <div class="asi-center-3x">
             <h3>ASI 고객센터 비니</h3>
             <p style="margin:0; color:var(--muted);">
-              3칸 높이 확장 지원 패널입니다. 스마트 빌리지 현장 운영, 로봇 배차·결제 확인, QR 패턴 잠금 안내를 즉시 지원합니다.
+              3칸 높이 확장 지원 패널입니다. HK 웹3 스마트 빌리지 현장 운영, 로봇 배차·결제 확인, QR 패턴 잠금 안내를 즉시 지원합니다.
             </p>
           </div>
           <div class="social-split">
@@ -438,9 +445,35 @@
         QR 패턴 잠금 <span id="onionState" style="color:var(--muted); font-weight:500;">(접힘 · 클릭해서 한 겹씩 열기)</span>
       </button>
       <div class="onion-layers" id="onionLayers">
-        <div class="onion-layer" data-layer="0">1겹 · QR 코드: 빌리지 게이트 임시 출입 토큰 검증</div>
+        <div class="onion-layer" data-layer="0">1겹 · QR 코드: HK 웹3 스마트 빌리지 게이트 임시 출입 토큰 검증</div>
         <div class="onion-layer" data-layer="1">2겹 · 패턴 잠금: 9노드 스와이프 좌표 일치 확인</div>
         <div class="onion-layer" data-layer="2">3겹 · 최종 승인: 로봇 결제 및 제어 세션 해제</div>
+      </div>
+    </section>
+
+    <section class="policy-grid">
+      <div class="card">
+        <h2>이용약관 및 개인정보 처리방침</h2>
+        <details open>
+          <summary>이용약관</summary>
+          <p class="doc-body">이용자는 로봇 호출, 수량 확인, 결제 기록 열람 과정에서 현장 안전 규정과 인증 절차를 준수해야 하며, 비정상 접근이나 무단 자동화를 금지합니다.</p>
+        </details>
+        <details open>
+          <summary>개인정보 처리방침</summary>
+          <p class="doc-body">출입 토큰 확인, 결제 대사, 고객센터 상담에 필요한 최소 정보만 처리하며, 보관 기간 종료 시 파기 또는 익명화 기준을 따릅니다.</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <h2>AML · MiCA · CLARITY 및 주요국 디지털자산법</h2>
+        <details open>
+          <summary>AML / KYC 준수 체계</summary>
+          <p class="doc-body">고빈도·비정상 결제 패턴 모니터링, 본인 확인 단계 연계, 거래 로그 무결성 보존을 통해 자금세탁 방지 기준을 적용합니다.</p>
+        </details>
+        <details open>
+          <summary>MiCA · CLARITY 및 주요국 디지털자산법</summary>
+          <p class="doc-body">EU MiCA 공시·준비금 투명성 원칙, 미국 CLARITY 법안 논의 프레임워크, 한국·일본·싱가포르 등 주요국 디지털자산법의 이용자 보호·회계 기록 기준을 참고합니다.</p>
+        </details>
       </div>
     </section>
 
@@ -533,7 +566,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "smart-village-payments.csv";
+      a.download = "hk-web3-smart-village-payments.csv";
       a.click();
       URL.revokeObjectURL(url);
     };
@@ -554,7 +587,7 @@
 
     const whitepaperGroups = [
       {
-        topic: "1. 스마트 빌리지 비전과 공간 아키텍처",
+        topic: "1. HK 웹3 스마트 빌리지 비전과 공간 아키텍처",
         items: [
           "거주자와 방문객이 하나의 통제 인터페이스로 생활 구역을 관리하는 통합 공간 설계 기준을 제시합니다.",
           "단일 화면에서 로봇 호출, 출입 검증, 결제 이력을 끊김 없이 연결하는 운영 원칙을 정의합니다.",
@@ -605,7 +638,7 @@
           "양파 껍질식 단계 공개 UI를 통해 민감한 인증 정보를 평상시 화면에서 숨기는 원칙을 담습니다.",
           "세션 만료, 재시도 제한, 비정상 접근 탐지 등 클라이언트·서버 이중 방어 체계를 다룹니다.",
           "개인정보 처리방침, 이용약관, AML/KYC 절차를 서비스 성격에 맞게 분리 운영하는 기준을 제시합니다.",
-          "MiCA 및 주요국 디지털 자산 규율 프레임워크에 부합하는 공시·기록 보관 요건을 정리합니다.",
+          "MiCA, CLARITY 및 주요국 디지털 자산 규율 프레임워크에 부합하는 공시·기록 보관 요건을 정리합니다.",
           "키 관리 및 접근 권한을 최소권한 원칙으로 제한해 내부자 위협을 낮춥니다.",
           "전송 구간 암호화 및 혼합 콘텐츠 차단으로 중간자 공격 가능성을 줄입니다.",
           "보안 사고 대응 시 영향 범위 격리, 이용자 고지, 사후 원인 분석 절차를 명문화합니다.",
@@ -660,7 +693,7 @@
         qas: [
           ["자동으로 화면이 넘어가는 타이머는 왜 없어졌나요?", "읽는 도중 화면이 바뀌어 혼란을 주는 문제를 없애기 위해 자동 타이머를 제거하고, 5초 순환 버튼은 수동 전환용으로만 남겼습니다."],
           ["상단 툴바 버튼 위치는 어떻게 되어 있나요?", "왼쪽에 5초 순환, 중앙에 CSV 내보내기, 오른쪽에 한국어 버튼이 각각 자리하도록 고정했습니다."],
-          ["생태계 배분구조나 예금우대 항목이 보이지 않는 이유는 무엇인가요?", "이번 구성에서는 해당 항목들을 완전히 삭제하고 스마트 빌리지 로봇 운영과 문서 중심으로 정리했기 때문입니다."],
+          ["생태계 배분구조나 예금우대 항목이 보이지 않는 이유는 무엇인가요?", "이번 구성에서는 해당 항목들을 완전히 삭제하고 HK 웹3 스마트 빌리지 로봇 운영과 문서 중심으로 정리했기 때문입니다."],
           ["넓은 모니터와 모바일 화면에서 배치가 달라지나요?", "데스크톱에서는 5×2 그리드 및 전체 폭 2열로 표시되고, 좁은 화면에서는 세로 스택으로 자동 전환되어 가독성을 유지합니다."]
         ]
       },
