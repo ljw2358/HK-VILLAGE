@@ -168,7 +168,7 @@
 
     .grid-main {
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
+      grid-template-columns: 1.45fr 1fr;
       gap: 20px;
       align-items: stretch;
       margin-bottom: 20px;
@@ -188,19 +188,21 @@
       color: var(--gold);
     }
 
-    .robot-list {
+    /* 5x2 (5열 × 2행) 로봇·모듈 그리드 */
+    .robot-grid-5x2 {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
       margin-bottom: 16px;
     }
 
     .robot-item {
       border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 16px;
+      border-radius: 12px;
+      padding: 12px;
       background: var(--panel-2);
       cursor: pointer;
+      min-width: 0;
     }
 
     .robot-item.active {
@@ -342,9 +344,12 @@
       font-size: 0.94rem;
     }
 
+    @media (max-width: 1200px) {
+      .robot-grid-5x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
     @media (max-width: 1080px) {
       .grid-main, .doc-section { grid-template-columns: 1fr; }
-      .robot-list { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -402,8 +407,8 @@
 
     <section class="grid-main">
       <div class="card">
-        <h2>로봇 선택 및 결제</h2>
-        <div class="robot-list" id="robotList"></div>
+        <h2>로봇 선택 및 결제 (5×2 구성)</h2>
+        <div class="robot-grid-5x2" id="robotList"></div>
         <div class="pay-row">
           <label for="qtyInput">수량</label>
           <input id="qtyInput" type="number" min="1" value="1" style="width:92px; padding:9px; border-radius:8px; border:1px solid var(--line); background:#0b1124; color:#fff;" />
@@ -466,7 +471,14 @@
     const robots = [
       { id: "angel", name: "안젤 로봇", pricePi: 1.8 },
       { id: "guard", name: "가드 로봇", pricePi: 2.4 },
-      { id: "helper", name: "헬퍼 로봇", pricePi: 1.2 }
+      { id: "helper", name: "헬퍼 로봇", pricePi: 1.2 },
+      { id: "med", name: "메디 로봇", pricePi: 2.0 },
+      { id: "agro", name: "아그로 로봇", pricePi: 2.2 },
+      { id: "drone", name: "드론 순찰", pricePi: 1.5 },
+      { id: "clean", name: "클린 로봇", pricePi: 1.1 },
+      { id: "guide", name: "가이드 로봇", pricePi: 1.4 },
+      { id: "cargo", name: "카고 로봇", pricePi: 2.6 },
+      { id: "rescue", name: "레스큐 로봇", pricePi: 3.0 }
     ];
 
     let selectedRobot = robots[0];
@@ -483,7 +495,7 @@
       robots.forEach((r) => {
         const div = document.createElement("div");
         div.className = "robot-item" + (r.id === selectedRobot.id ? " active" : "");
-        div.innerHTML = `<strong>${r.name}</strong><div style="color:var(--muted); margin-top:4px;">${r.pricePi} 파이</div>`;
+        div.innerHTML = `<strong>${r.name}</strong><div style="color:var(--muted); margin-top:4px; font-size:0.9rem;">${r.pricePi} 파이</div>`;
         div.onclick = () => {
           selectedRobot = r;
           renderRobots();
@@ -559,7 +571,7 @@
       {
         topic: "2. 자율 로봇 운용 및 현장 협업",
         items: [
-          "안젤 로봇, 가드 로봇, 헬퍼 로봇의 역할 분담과 임무 우선순위 산정 기준을 설명합니다.",
+          "안젤 로봇, 가드 로봇, 헬퍼 로봇 등 5×2 모듈의 역할 분담과 임무 우선순위 산정 기준을 설명합니다.",
           "복도·엘리베이터·공동현관 등 협소 구간의 교차 통행 충돌 회피 프로토콜을 정리합니다.",
           "배터리 잔량과 작업 부하를 반영한 자동 충전 복귀 및 대체 로봇 투입 로직을 다룹니다.",
           "물품 배송·순찰·안내 수행 시 수집되는 영상·좌표 데이터의 최소 수집 원칙을 명시합니다.",
@@ -649,7 +661,7 @@
           ["자동으로 화면이 넘어가는 타이머는 왜 없어졌나요?", "읽는 도중 화면이 바뀌어 혼란을 주는 문제를 없애기 위해 자동 타이머를 제거하고, 5초 순환 버튼은 수동 전환용으로만 남겼습니다."],
           ["상단 툴바 버튼 위치는 어떻게 되어 있나요?", "왼쪽에 5초 순환, 중앙에 CSV 내보내기, 오른쪽에 한국어 버튼이 각각 자리하도록 고정했습니다."],
           ["생태계 배분구조나 예금우대 항목이 보이지 않는 이유는 무엇인가요?", "이번 구성에서는 해당 항목들을 완전히 삭제하고 스마트 빌리지 로봇 운영과 문서 중심으로 정리했기 때문입니다."],
-          ["넓은 모니터와 모바일 화면에서 배치가 달라지나요?", "데스크톱에서는 전체 폭 2열 및 넓은 컨테이너로 표시되고, 좁은 화면에서는 세로 스택으로 자동 전환되어 가독성을 유지합니다."]
+          ["넓은 모니터와 모바일 화면에서 배치가 달라지나요?", "데스크톱에서는 5×2 그리드 및 전체 폭 2열로 표시되고, 좁은 화면에서는 세로 스택으로 자동 전환되어 가독성을 유지합니다."]
         ]
       },
       {
