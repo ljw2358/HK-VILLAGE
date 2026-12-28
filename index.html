@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HKWB · 웹3 디지털 뱅킹 콘솔</title>
+  <title>HK 웹3 스마트 빌리지 · 단일 파일 콘솔</title>
   <style>
     :root {
       --bg-deep: #070b1a;
-      --bg-navy: #0e1633;
-      --bg-purple: #25154a;
+      --bg-navy: #0f1838;
+      --bg-purple: #28154e;
       --gold-1: #f7d060;
       --gold-2: #d49b27;
       --text-main: #f4f6ff;
-      --text-muted: #a6b0d4;
-      --border-soft: rgba(247, 208, 96, 0.28);
-      --card-bg: rgba(16, 24, 56, 0.82);
+      --text-muted: #a9b4d9;
+      --border-soft: rgba(247, 208, 96, 0.3);
+      --card-bg: rgba(16, 25, 60, 0.84);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -23,8 +23,8 @@
       font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
       color: var(--text-main);
       background:
-        radial-gradient(circle at 15% 15%, rgba(110, 66, 193, 0.35), transparent 45%),
-        radial-gradient(circle at 85% 20%, rgba(247, 208, 96, 0.16), transparent 42%),
+        radial-gradient(circle at 14% 16%, rgba(118, 68, 206, 0.36), transparent 45%),
+        radial-gradient(circle at 86% 18%, rgba(247, 208, 96, 0.16), transparent 42%),
         linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-navy) 52%, var(--bg-purple) 100%);
       background-attachment: fixed;
       min-height: 100vh;
@@ -38,22 +38,25 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 12px;
-      padding: 14px 18px;
-      background: rgba(7, 11, 26, 0.88);
+      padding: 13px 18px;
+      background: rgba(7, 11, 26, 0.9);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-soft);
     }
 
-    .top-left { display: flex; align-items: center; gap: 12px; }
+    .brand-wrap { display: flex; align-items: center; gap: 11px; }
+    .brand-title { font-size: 1.04rem; font-weight: 800; }
+    .brand-sub { font-size: 0.77rem; color: var(--text-muted); }
 
     .btn, select {
-      background: rgba(26, 36, 78, 0.9);
+      background: rgba(25, 36, 78, 0.92);
       color: var(--text-main);
       border: 1px solid var(--border-soft);
       border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.9rem;
+      padding: 8px 12px;
+      font-size: 0.88rem;
       cursor: pointer;
     }
 
@@ -64,13 +67,10 @@
       border: none;
     }
 
-    .brand-title { font-size: 1.05rem; font-weight: 800; letter-spacing: 0.02em; }
-    .brand-sub { font-size: 0.78rem; color: var(--text-muted); }
-
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.6);
+      background: rgba(0, 0, 0, 0.62);
       z-index: 60;
       display: none;
     }
@@ -80,13 +80,13 @@
       position: fixed;
       top: 0;
       left: 0;
-      width: min(440px, 92vw);
+      width: min(450px, 94vw);
       height: 100vh;
-      background: #0b122b;
+      background: #0b132e;
       border-right: 1px solid var(--border-soft);
       z-index: 70;
       transform: translateX(-100%);
-      transition: transform 0.25s ease;
+      transition: transform 0.24s ease;
       display: flex;
       flex-direction: column;
     }
@@ -96,7 +96,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 16px 18px;
+      padding: 15px 18px;
       border-bottom: 1px solid var(--border-soft);
     }
 
@@ -120,22 +120,22 @@
     .drawer-tab.active {
       color: var(--gold-1);
       border-color: var(--border-soft);
-      background: rgba(247, 208, 96, 0.12);
+      background: rgba(247, 208, 96, 0.14);
     }
 
     .drawer-body {
-      padding: 16px 18px;
+      padding: 15px 18px;
       overflow-y: auto;
       flex: 1;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
     }
 
     .doc-item {
-      padding: 8px 10px;
-      margin-bottom: 6px;
-      border-radius: 8px;
+      padding: 9px 11px;
+      margin-bottom: 7px;
+      border-radius: 9px;
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.07);
     }
 
     .container { max-width: 1180px; margin: 0 auto; padding: 22px 18px 56px; }
@@ -159,13 +159,13 @@
       color: var(--gold-1);
       background: rgba(247, 208, 96, 0.14);
       border: 1px solid var(--border-soft);
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       margin-bottom: 8px;
     }
 
-    .hero h1 { font-size: clamp(1.35rem, 2.4vw, 1.9rem); margin-bottom: 6px; }
-    .hero p { color: var(--text-muted); max-width: 720px; }
+    .hero h1 { font-size: clamp(1.32rem, 2.4vw, 1.88rem); margin-bottom: 6px; }
+    .hero p { color: var(--text-muted); max-width: 740px; }
 
     .grid-2x5 {
       display: grid;
@@ -188,32 +188,60 @@
     .tile-title { font-size: 0.98rem; font-weight: 700; }
     .tile-desc { font-size: 0.82rem; color: var(--text-muted); }
 
-    .panel-row {
+    .accordion-5050 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      gap: 14px;
       margin-bottom: 18px;
     }
-    @media (max-width: 820px) { .panel-row { grid-template-columns: 1fr; } }
+    @media (max-width: 820px) { .accordion-5050 { grid-template-columns: 1fr; } }
 
-    .panel {
+    .acc-card {
       background: var(--card-bg);
       border: 1px solid var(--border-soft);
       border-radius: 16px;
-      padding: 18px;
+      overflow: hidden;
     }
-    .panel h2 { font-size: 1.05rem; margin-bottom: 10px; color: var(--gold-1); }
+
+    .acc-trigger {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--gold-1);
+      border: none;
+      padding: 14px 16px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .acc-panel { display: none; padding: 16px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    .acc-panel.open { display: block; }
+
+    .qr-box {
+      width: 132px;
+      height: 132px;
+      margin: 8px auto 12px;
+      border-radius: 12px;
+      background:
+        repeating-linear-gradient(90deg, #f4f6ff 0 11px, #0b132e 11px 22px),
+        repeating-linear-gradient(0deg, rgba(244,246,255,0.85) 0 11px, rgba(11,19,46,0.92) 11px 22px);
+      background-blend-mode: difference;
+      border: 3px solid var(--gold-1);
+    }
 
     .pattern-grid {
       display: grid;
-      grid-template-columns: repeat(3, 68px);
-      gap: 12px;
+      grid-template-columns: repeat(3, 64px);
+      gap: 11px;
       justify-content: center;
-      margin: 14px 0;
+      margin: 10px 0 14px;
     }
     .pattern-dot {
-      width: 68px;
-      height: 68px;
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.06);
       border: 2px solid var(--border-soft);
@@ -227,43 +255,46 @@
       border-color: var(--gold-1);
     }
 
-    .kv-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 10px;
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 18px;
     }
-    .kv-box {
-      padding: 12px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .kv-label { font-size: 0.78rem; color: var(--text-muted); }
-    .kv-val { font-size: 1.05rem; font-weight: 700; margin-top: 2px; }
-
-    .status-bar { font-size: 0.85rem; color: var(--gold-1); margin-top: 8px; }
+    .panel h2 { font-size: 1.05rem; color: var(--gold-1); margin-bottom: 10px; }
+    .status-line { font-size: 0.85rem; color: var(--gold-1); margin-top: 8px; }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="top-left">
-      <button class="btn" id="menuBtn" aria-label="메뉴 열기">☰ 메뉴</button>
+    <div class="brand-wrap">
+      <button class="btn" id="menuBtn" aria-label="삼선 메뉴 열기">☰ 메뉴</button>
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+        <defs>
+          <linearGradient id="hkGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f7d060" />
+            <stop offset="100%" stop-color="#d49b27" />
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="32" height="32" rx="10" fill="#121d46" stroke="url(#hkGold)" stroke-width="2" />
+        <path d="M10 11v14M10 18h8M18 11v14M22 11l5 7-5 7M27 11v14" stroke="url(#hkGold)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      </svg>
       <div>
-        <div class="brand-title" id="brandTitle">HKWB 디지털 뱅킹</div>
-        <div class="brand-sub" id="brandSub">hkwb.world · 웹3 자산 콘솔 (채굴 모듈 미포함)</div>
+        <div class="brand-title" id="brandTitle">HK 웹3 스마트 빌리지</div>
+        <div class="brand-sub" id="brandSub">8대 분산 연동망 · 60개국 지원 · 채굴 기능 제외</div>
       </div>
     </div>
+
     <div style="display:flex; align-items:center; gap:8px;">
-      <select id="langSelect" aria-label="언어 선택"></select>
-      <button class="btn btn-gold" id="connectPiBtn">Pi 지갑 연결</button>
+      <select id="langSelect" aria-label="60개국 언어 선택"></select>
+      <button class="btn btn-gold" id="connectBtn">연동 상태 확인</button>
     </div>
   </header>
 
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="drawer" id="drawer" aria-label="문서 및 규제 안내">
+  <aside class="drawer" id="drawer" aria-label="거버넌스 및 법적 문서">
     <div class="drawer-head">
-      <strong>HKWB 문서·규제 아코디언</strong>
+      <strong>HK 웹3 스마트 빌리지 문서함</strong>
       <button class="btn" id="closeDrawerBtn">닫기</button>
     </div>
     <div class="drawer-tabs">
@@ -280,58 +311,59 @@
   <main class="container">
     <section class="hero">
       <div>
-        <div class="hero-badge" id="heroBadge">5초 주기 본문 로테이션 · 고정 배경</div>
-        <h1 id="heroTitle">투명한 웹3 예금·정산 콘솔</h1>
-        <p id="heroDesc">배경은 고정한 채 핵심 안내 본문만 5초마다 순환합니다. 파이 채굴 기능은 제거되었으며, 규제 고지와 보안 검증을 통합했습니다.</p>
-        <div class="status-bar" id="walletStatus">지갑 상태: 미연결</div>
+        <div class="hero-badge" id="heroBadge">고정 배경 · 5초 주기 본문 순환</div>
+        <h1 id="heroTitle">어르신도 쉽게 이해하는 웹3 스마트 빌리지</h1>
+        <p id="heroDesc">배경화면은 고정한 채 핵심 본문만 5초마다 바뀝니다. 8대 분산 연동망과 규제 기준을 한 화면에 담았습니다.</p>
+        <div class="status-line" id="connStatus">연동 상태: 대기 중</div>
       </div>
-      <div class="kv-box" style="min-width:210px;">
-        <div class="kv-label" id="totalAssetLabel">총 관리 자산(예시)</div>
-        <div class="kv-val">128,450.00 HKW</div>
-        <div class="kv-label" id="rotateTimerLabel">다음 본문 전환: 5초</div>
+      <div class="tile" style="min-width:210px;">
+        <div class="tile-idx" id="timerLabel">다음 본문 전환: 5초</div>
+        <div class="tile-title" id="langBadge">60개국 언어 슬롯</div>
+        <div class="tile-desc">한국어·영어·일본어 외 57개 코드 등록</div>
       </div>
     </section>
 
-    <section class="grid-2x5" id="grid2x5" aria-label="2x5 서비스 그리드"></section>
+    <section class="grid-2x5" id="grid2x5" aria-label="2x5 구성 그리드"></section>
 
-    <section class="panel-row">
-      <div class="panel">
-        <h2 id="patternHeading">3×3 선긋기 패턴 잠금</h2>
-        <p class="tile-desc" id="patternDesc">순서대로 3개 이상 점을 선택해 잠금 패턴을 확인하세요.</p>
-        <div class="pattern-grid" id="patternGrid"></div>
-        <div style="display:flex; gap:8px;">
-          <button class="btn btn-gold" id="verifyPatternBtn">패턴 검증</button>
-          <button class="btn" id="resetPatternBtn">초기화</button>
-        </div>
-        <div class="status-bar" id="patternStatus">입력 경로: 없음</div>
-      </div>
-
-      <div class="panel">
-        <h2 id="dashHeading">원장·컴플라이언스 요약</h2>
-        <div class="kv-grid">
-          <div class="kv-box">
-            <div class="kv-label" id="whatDeposit">정기 예치 기준</div>
-            <div class="kv-val">6% ~ 25%</div>
-          </div>
-          <div class="kv-box">
-            <div class="kv-label" id="whatPost">중도 해지 기준</div>
-            <div class="kv-val">2% 수수료</div>
-          </div>
-          <div class="kv-box">
-            <div class="kv-label" id="verifyLedger">원장 무결성</div>
-            <div class="kv-val">해시 검증 대기</div>
-          </div>
-          <div class="kv-box">
-            <div class="kv-label">지원 언어 슬롯</div>
-            <div class="kv-val" id="langCountVal">60개국</div>
-          </div>
+    <section class="accordion-5050" aria-label="50:50 QR 및 패턴 아코디언">
+      <div class="acc-card">
+        <button class="acc-trigger" type="button" data-acc="qrPanel">
+          <span>QR 코드 확인 (50:50)</span>
+          <span>열기/닫기</span>
+        </button>
+        <div class="acc-panel open" id="qrPanel">
+          <div class="qr-box" title="HK 웹3 스마트 빌리지 식별 QR"></div>
+          <div class="tile-desc" style="text-align:center;">스마트 빌리지 노드 식별용 QR 코드입니다.</div>
         </div>
       </div>
+
+      <div class="acc-card">
+        <button class="acc-trigger" type="button" data-acc="patternPanel">
+          <span>3×3 선긋기 패턴 잠금 (50:50)</span>
+          <span>열기/닫기</span>
+        </button>
+        <div class="acc-panel open" id="patternPanel">
+          <div class="pattern-grid" id="patternGrid"></div>
+          <div style="display:flex; gap:8px; justify-content:center;">
+            <button class="btn btn-gold" id="verifyPatternBtn" type="button">패턴 확인</button>
+            <button class="btn" id="resetPatternBtn" type="button">초기화</button>
+          </div>
+          <div class="status-line" id="patternStatus" style="text-align:center;">선택 경로: 없음</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>8대 분산 연동망 요약</h2>
+      <p class="tile-desc">
+        1. 신원·권한 검증망 · 2. 원장 무결성 대조망 · 3. 다중 서명 승인망 · 4. 유동성 투명성망 ·
+        5. 이상거래 감시망 · 6. 규제 공시 동기망 · 7. 다국어 안내망 · 8. 비상 복구 백업망
+      </p>
     </section>
   </main>
 
   <script>
-    const LANG_META = [
+    const LANGS_60 = [
       ["ko","한국어"],["en","English"],["ja","日本語"],["zh-CN","简体中文"],["zh-TW","繁體中文"],
       ["es","Español"],["fr","Français"],["de","Deutsch"],["pt","Português"],["ru","Русский"],
       ["ar","العربية"],["hi","हिन्दी"],["vi","Tiếng Việt"],["th","ไทย"],["id","Bahasa Indonesia"],
@@ -342,175 +374,144 @@
       ["sw","Kiswahili"],["ro","Română"],["hu","Magyar"],["bg","Български"],["sr","Српски"],
       ["hr","Hrvatski"],["sk","Slovenčina"],["sl","Slovenščina"],["et","Eesti"],["lv","Latviešu"],
       ["lt","Lietuvių"],["ka","ქართული"],["hy","Հայերեն"],["az","Azərbaycan"],["kk","Қазақша"],
-      ["uz","Oʻzbek"],["mn","Монгол"],["km","ខ្មែរ"],["lo","ລາວ"],["my","မြန်မာ"],
+      ["uz","Oʻzbek"],["mn","Монгол"],["km","ខ្មែរ"],["lo","ລາວ"],["my","မြန်마"],
       ["ne","नेपाली"],["si","සිංහල"],["am","አማርኛ"],["zu","isiZulu"],["af","Afrikaans"]
     ];
 
-    const LOCALE_OVERRIDES = {
+    const UI_TEXT = {
       ko: {
-        menuBtn: "☰ 메뉴",
-        brandSub: "hkwb.world · 웹3 자산 콘솔 (채굴 모듈 미포함)",
-        walletDisconnected: "지갑 상태: 미연결",
-        walletConnected: "지갑 상태: Pi SDK 연결됨",
-        connectPi: "Pi 지갑 연결",
-        heroTitle: "투명한 웹3 예금·정산 콘솔",
-        heroDesc: "배경은 고정한 채 핵심 안내 본문만 5초마다 순환합니다. 파이 채굴 기능은 제거되었으며, 규제 고지와 보안 검증을 통합했습니다.",
-        whatDeposit: "정기 예치 기준",
-        whatPost: "중도 해지 기준",
-        verifyLedger: "원장 무결성",
-        dashHeading: "원장·컴플라이언스 요약",
-        totalAssetLabel: "총 관리 자산(예시)"
+        menu: "☰ 메뉴",
+        sub: "8대 분산 연동망 · 60개국 지원 · 채굴 기능 제외",
+        connect: "연동 상태 확인",
+        idle: "연동 상태: 대기 중",
+        active: "연동 상태: 검증 준비 완료"
       },
       en: {
-        menuBtn: "☰ Menu",
-        brandSub: "hkwb.world · Web3 Asset Console (Mining Removed)",
-        walletDisconnected: "Wallet: Disconnected",
-        walletConnected: "Wallet: Pi SDK Connected",
-        connectPi: "Connect Pi",
-        heroTitle: "Transparent Web3 Deposit & Settlement Console",
-        heroDesc: "Body copy rotates every 5 seconds over a fixed background. Mining is removed, with regulatory notices and security checks integrated.",
-        whatDeposit: "Term Deposit Rate",
-        whatPost: "Early Exit Rate",
-        verifyLedger: "Ledger Integrity",
-        dashHeading: "Ledger & Compliance Summary",
-        totalAssetLabel: "Managed Assets (Sample)"
+        menu: "☰ Menu",
+        sub: "8 Distributed Networks · 60 Languages · No Mining",
+        connect: "Check Link",
+        idle: "Link Status: Idle",
+        active: "Link Status: Ready"
       },
       ja: {
-        menuBtn: "☰ メニュー",
-        brandSub: "hkwb.world · Web3資産コンソール（マイニング削除済）",
-        walletDisconnected: "ウォレット: 未接続",
-        walletConnected: "ウォレット: Pi SDK接続済",
-        connectPi: "Pi連携",
-        heroTitle: "透明性の高いWeb3預金・決済コンソール",
-        heroDesc: "背景は固定のまま本文のみ5秒ごとに切り替わります。マイニング機能は削除し、法令遵守とセキュリティ確認を統合しました。",
-        whatDeposit: "定期預金基準",
-        whatPost: "中途解約基準",
-        verifyLedger: "台帳整合性",
-        dashHeading: "台帳・コンプライアンス概要",
-        totalAssetLabel: "管理資産（例）"
+        menu: "☰ メニュー",
+        sub: "8分散連携網 · 60言語対応 · マイニング除外",
+        connect: "連携確認",
+        idle: "連携状態: 待機中",
+        active: "連携状態: 準備完了"
       }
     };
 
-    const ROTATING_SLIDES = [
-      { title: "투명한 웹3 예금·정산 콘솔", desc: "5초마다 핵심 안내 본문이 전환됩니다. 파이 채굴 기능은 제외되었습니다." },
-      { title: "8대 분산 연동망·실시간 원장 대조", desc: "다중 노드 상태와 정산 무결성을 한 화면에서 점검합니다." },
-      { title: "MiCA·CLARITY 프레임워크 정렬", desc: "투명성 공시, 준비금 구분, 이용자 보호 기준을 문서화했습니다." },
-      { title: "AML/KYC·패턴 잠금 이중 보호", desc: "3×3 선긋기 패턴과 신원 확인 절차를 결합해 오남용을 차단합니다." }
+    const SLIDES_5S = [
+      { title: "어르신도 쉽게 이해하는 웹3 스마트 빌리지", desc: "배경화면은 고정한 채 핵심 본문만 5초마다 바뀝니다. 8대 분산 연동망과 규제 기준을 한 화면에 담았습니다." },
+      { title: "8대 분산 연동망으로 기록을 함께 지킵니다", desc: "한 곳에만 맡기지 않고 여러 검증 노드가 거래 내역과 상태 기록을 서로 맞춥니다." },
+      { title: "MiCA·CLARITY 원칙에 맞춘 공시 체계", desc: "이용자 보호, 준비금 구분, 명확한 안내 문구를 삼선 메뉴 문서함에 정리했습니다." },
+      { title: "QR·3×3 패턴 잠금으로 이중 확인", desc: "50:50 아코디언에서 QR 식별과 선긋기 패턴을 한눈에 점검할 수 있습니다." }
     ];
 
-    const GRID_2X5_ITEMS = [
-      ["01", "예금 콘솔", "만기별 이율 시뮬레이션"],
-      ["02", "정산 허브", "실시간 이체 상태 확인"],
-      ["03", "유동성 풀", "준비금 비율 모니터링"],
-      ["04", "신원 인증", "6단계 KYC/KYB 절차"],
-      ["05", "보안 패턴", "3×3 선긋기 잠금"],
-      ["06", "감사 로그", "원장 해시 검증"],
-      ["07", "다국어 엔진", "60개국 UI 전환"],
-      ["08", "규제 센터", "MiCA·CLARITY 안내"],
-      ["09", "고객 지원", "ASI 상담 안내"],
-      ["10", "홀딩스 공시", "순이익 배분 기준"]
+    const GRID_2X5 = [
+      ["01", "마을 허브", "생활 서비스 안내"],
+      ["02", "연동망 1-2", "신원·원장 대조"],
+      ["03", "연동망 3-4", "승인·유동성 확인"],
+      ["04", "연동망 5-6", "감시·공시 동기"],
+      ["05", "연동망 7-8", "다국어·백업 복구"],
+      ["06", "KYC/AML", "실명·자금세탁 점검"],
+      ["07", "MiCA 안내", "EU 공시 기준 요약"],
+      ["08", "CLARITY 안내", "미국 자산규율 요약"],
+      ["09", "백서 50선", "상세 문서 색인"],
+      ["10", "FAQ 20선", "자주 묻는 질문"]
     ];
 
     const WHITEPAPERS_50 = Array.from({ length: 50 }, (_, i) =>
-      `WP-${String(i + 1).padStart(2, "0")}: HKWB 아키텍처·거버넌스 노트 #${i + 1}`
+      `백서 ${String(i + 1).padStart(2, "0")}: HK 웹3 스마트 빌리지 설계·거버넌스 항목 #${i + 1}`
     );
 
     const FAQ_20 = Array.from({ length: 20 }, (_, i) => ({
-      q: `자주 묻는 질문 ${i + 1}`,
-      a: `HKWB 정책 문서 #${i + 1}에 따라 공시된 기준과 보안 절차를 따릅니다.`
+      q: `FAQ ${i + 1}. 주요 운영 기준은 무엇인가요?`,
+      a: `투명한 공시, 채굴 기능 미포함, 다중 검증 절차를 기준으로 안내합니다.`
     }));
 
-    const DOC_TEXTS = {
-      terms: "<strong>이용약관</strong><p class='doc-item'>본 콘솔은 웹3 디지털 뱅킹 안내 및 시뮬레이션 환경을 제공합니다. 파이 채굴 기능은 제공하지 않으며, 실제 자산 이동은 검증된 SDK 및 정책 승인 후 진행됩니다.</p>",
-      privacy: "<strong>개인정보 처리방침</strong><p class='doc-item'>최소 수집 원칙에 따라 인증·컴플라이언스 목적 외 개인정보를 보관하지 않으며, 법령상 보관 기간 경과 시 파기 절차를 적용합니다.</p>",
-      aml: "<strong>AML / KYC 정책</strong><p class='doc-item'>자금세탁방지(AML) 및 고객확인(KYC) 기준에 따라 고위험 거래를 선별하고, 제재 대상·비정상 패턴을 모니터링합니다.</p>",
-      reg: "<strong>MiCA · CLARITY 디지털 자산법 안내</strong><p class='doc-item'>EU MiCA(암호자산시장법)의 공시·준비금 분리 요건과 미국 CLARITY 계열 디지털 자산 분류·규제 명확화 논의에 맞춰 내부 컴플라이언스 항목을 정리했습니다.</p>"
+    const DOCS = {
+      terms: "<div class='doc-item'><strong>이용약관</strong><br>본 페이지는 HK 웹3 스마트 빌리지 정보 제공 및 인터페이스 시연용이며, 별도 승인 없는 자산 이체나 채굴 기능을 제공하지 않습니다.</div>",
+      privacy: "<div class='doc-item'><strong>개인정보 처리방침</strong><br>수집 목적을 명확히 고지하며, 법적 의무 및 보안 점검에 필요한 최소 범위만 처리합니다.</div>",
+      aml: "<div class='doc-item'><strong>AML / KYC 정책</strong><br>자금세탁방지(AML) 및 고객확인(KYC) 절차에 따라 고위험 접근과 비정상 패턴을 확인합니다.</div>",
+      reg: "<div class='doc-item'><strong>MiCA · CLARITY 디지털 자산법 안내</strong><br>EU MiCA의 공시·건전성 체계와 미국 CLARITY 계열 디지털 자산 규제 프레임워크를 참고해 내부 안내 항목을 구성했습니다.</div>"
     };
 
-    let currentLang = "ko";
-    let walletConnected = false;
-    let slideIdx = 0;
-    let countdown = 5;
-    let patternSeq = [];
+    let langCode = "ko";
+    let isLinked = false;
+    let slideIndex = 0;
+    let secLeft = 5;
+    let pattern = [];
 
     const langSelect = document.getElementById("langSelect");
-    LANG_META.forEach(([code, label]) => {
-      const opt = document.createElement("option");
-      opt.value = code;
-      opt.textContent = `${code} · ${label}`;
-      langSelect.appendChild(opt);
+    LANGS_60.forEach(([code, name]) => {
+      const op = document.createElement("option");
+      op.value = code;
+      op.textContent = `${code} · ${name}`;
+      langSelect.appendChild(op);
     });
-    langSelect.value = currentLang;
+    langSelect.value = langCode;
 
-    function t(key) {
-      return (LOCALE_OVERRIDES[currentLang] && LOCALE_OVERRIDES[currentLang][key])
-        || LOCALE_OVERRIDES.ko[key]
-        || key;
+    function getUI() {
+      return UI_TEXT[langCode] || UI_TEXT.ko;
     }
 
-    function applyLocale() {
-      document.documentElement.lang = currentLang;
-      document.getElementById("menuBtn").textContent = t("menuBtn");
-      document.getElementById("brandSub").textContent = t("brandSub");
-      document.getElementById("connectPiBtn").textContent = t("connectPi");
-      document.getElementById("whatDeposit").textContent = t("whatDeposit");
-      document.getElementById("whatPost").textContent = t("whatPost");
-      document.getElementById("verifyLedger").textContent = t("verifyLedger");
-      document.getElementById("dashHeading").textContent = t("dashHeading");
-      document.getElementById("totalAssetLabel").textContent = t("totalAssetLabel");
-      document.getElementById("walletStatus").textContent = walletConnected ? t("walletConnected") : t("walletDisconnected");
-      document.getElementById("langCountVal").textContent = `${LANG_META.length}개국`;
-      renderSlide();
+    function renderHeaderAndStatus() {
+      const ui = getUI();
+      document.documentElement.lang = langCode;
+      document.getElementById("menuBtn").textContent = ui.menu;
+      document.getElementById("brandSub").textContent = ui.sub;
+      document.getElementById("connectBtn").textContent = ui.connect;
+      document.getElementById("connStatus").textContent = isLinked ? ui.active : ui.idle;
+      document.getElementById("langBadge").textContent = `${LANGS_60.length}개국 언어 슬롯`;
     }
 
     function renderSlide() {
-      const s = ROTATING_SLIDES[slideIdx % ROTATING_SLIDES.length];
-      document.getElementById("heroTitle").textContent = s.title;
-      document.getElementById("heroDesc").textContent = s.desc;
-      document.getElementById("rotateTimerLabel").textContent = `다음 본문 전환: ${countdown}초`;
+      const item = SLIDES_5S[slideIndex % SLIDES_5S.length];
+      document.getElementById("heroTitle").textContent = item.title;
+      document.getElementById("heroDesc").textContent = item.desc;
+      document.getElementById("timerLabel").textContent = `다음 본문 전환: ${secLeft}초`;
     }
 
-    function renderGrid2x5() {
-      const wrap = document.getElementById("grid2x5");
-      wrap.innerHTML = GRID_2X5_ITEMS.map(([idx, title, desc]) => `
+    function renderGrid() {
+      document.getElementById("grid2x5").innerHTML = GRID_2X5.map(([no, title, desc]) => `
         <article class="tile">
-          <div class="tile-idx">#${idx}</div>
+          <div class="tile-idx">#${no}</div>
           <div class="tile-title">${title}</div>
           <div class="tile-desc">${desc}</div>
         </article>
       `).join("");
     }
 
-    function renderPatternGrid() {
-      const grid = document.getElementById("patternGrid");
-      grid.innerHTML = "";
+    function renderPattern() {
+      const el = document.getElementById("patternGrid");
+      el.innerHTML = "";
       for (let i = 1; i <= 9; i++) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "pattern-dot" + (patternSeq.includes(i) ? " active" : "");
-        btn.textContent = String(i);
-        btn.addEventListener("click", () => {
-          if (!patternSeq.includes(i)) {
-            patternSeq.push(i);
-            document.getElementById("patternStatus").textContent = "입력 경로: " + patternSeq.join(" → ");
-            renderPatternGrid();
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "pattern-dot" + (pattern.includes(i) ? " active" : "");
+        b.textContent = String(i);
+        b.addEventListener("click", () => {
+          if (!pattern.includes(i)) {
+            pattern.push(i);
+            document.getElementById("patternStatus").textContent = "선택 경로: " + pattern.join(" → ");
+            renderPattern();
           }
         });
-        grid.appendChild(btn);
+        el.appendChild(b);
       }
     }
 
-    function renderDrawerTab(tab) {
-      document.querySelectorAll(".drawer-tab").forEach(el => {
-        el.classList.toggle("active", el.dataset.tab === tab);
-      });
+    function renderTab(tab) {
+      document.querySelectorAll(".drawer-tab").forEach(t => t.classList.toggle("active", t.dataset.tab === tab));
       const body = document.getElementById("drawerBody");
       if (tab === "whitepaper") {
-        body.innerHTML = WHITEPAPERS_50.map(line => `<div class="doc-item">${line}</div>`).join("");
+        body.innerHTML = WHITEPAPERS_50.map(x => `<div class="doc-item">${x}</div>`).join("");
       } else if (tab === "faq") {
-        body.innerHTML = FAQ_20.map(item => `<div class="doc-item"><strong>${item.q}</strong><br>${item.a}</div>`).join("");
+        body.innerHTML = FAQ_20.map(x => `<div class="doc-item"><strong>${x.q}</strong><br>${x.a}</div>`).join("");
       } else {
-        body.innerHTML = DOC_TEXTS[tab] || "";
+        body.innerHTML = DOCS[tab] || "";
       }
     }
 
@@ -519,54 +520,58 @@
     document.getElementById("menuBtn").addEventListener("click", () => {
       drawer.classList.add("open");
       backdrop.classList.add("open");
-      renderDrawerTab("whitepaper");
+      renderTab("whitepaper");
     });
-    function closeDrawer() {
+    const closeDrawer = () => {
       drawer.classList.remove("open");
       backdrop.classList.remove("open");
-    }
+    };
     document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
     backdrop.addEventListener("click", closeDrawer);
+    document.querySelectorAll(".drawer-tab").forEach(btn => btn.addEventListener("click", () => renderTab(btn.dataset.tab)));
 
-    document.querySelectorAll(".drawer-tab").forEach(btn => {
-      btn.addEventListener("click", () => renderDrawerTab(btn.dataset.tab));
+    document.querySelectorAll(".acc-trigger").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const panel = document.getElementById(btn.dataset.acc);
+        if (panel) panel.classList.toggle("open");
+      });
     });
 
     langSelect.addEventListener("change", (e) => {
-      currentLang = e.target.value;
-      applyLocale();
+      langCode = e.target.value;
+      renderHeaderAndStatus();
     });
 
-    document.getElementById("connectPiBtn").addEventListener("click", () => {
-      walletConnected = !walletConnected;
-      applyLocale();
+    document.getElementById("connectBtn").addEventListener("click", () => {
+      isLinked = !isLinked;
+      renderHeaderAndStatus();
     });
 
     document.getElementById("verifyPatternBtn").addEventListener("click", () => {
-      const status = document.getElementById("patternStatus");
-      status.textContent = patternSeq.length >= 3
-        ? `패턴 검증 완료 (${patternSeq.join(" → ")})`
-        : "최소 3개 점을 순서대로 연결해 주세요.";
+      document.getElementById("patternStatus").textContent = pattern.length >= 3
+        ? `패턴 확인 완료 (${pattern.join(" → ")})`
+        : "점을 3개 이상 순서대로 선택해 주세요.";
     });
 
     document.getElementById("resetPatternBtn").addEventListener("click", () => {
-      patternSeq = [];
-      document.getElementById("patternStatus").textContent = "입력 경로: 없음";
-      renderPatternGrid();
+      pattern = [];
+      document.getElementById("patternStatus").textContent = "선택 경로: 없음";
+      renderPattern();
     });
 
     setInterval(() => {
-      countdown -= 1;
-      if (countdown <= 0) {
-        countdown = 5;
-        slideIdx = (slideIdx + 1) % ROTATING_SLIDES.length;
+      secLeft -= 1;
+      if (secLeft <= 0) {
+        secLeft = 5;
+        slideIndex = (slideIndex + 1) % SLIDES_5S.length;
       }
       renderSlide();
     }, 1000);
 
-    renderGrid2x5();
-    renderPatternGrid();
-    applyLocale();
+    renderGrid();
+    renderPattern();
+    renderHeaderAndStatus();
+    renderSlide();
   </script>
 </body>
 </html>
