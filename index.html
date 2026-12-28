@@ -6,12 +6,12 @@
   <title>스마트 빌리지 · HKWB</title>
   <style>
     :root {
-      --bg: #080d1d;
-      --navy: #0e1630;
-      --purple: #1e1842;
-      --panel: #121b36;
-      --panel-2: #182346;
-      --text: #f2f5ff;
+      --bg: #070c1a;
+      --navy: #0e1733;
+      --purple: #201947;
+      --panel: #111b36;
+      --panel-2: #172344;
+      --text: #f3f6ff;
       --muted: #a6b7dc;
       --line: rgba(255, 255, 255, 0.14);
       --gold: #f5c84c;
@@ -21,20 +21,23 @@
 
     * { box-sizing: border-box; }
 
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-      background: radial-gradient(circle at top right, rgba(124, 58, 237, 0.18), transparent 45%),
-                  linear-gradient(180deg, var(--bg), #060a16);
+      background:
+        radial-gradient(circle at top right, rgba(124, 58, 237, 0.2), transparent 40%),
+        linear-gradient(180deg, var(--bg), #050914);
       color: var(--text);
       line-height: 1.65;
     }
 
     .wrap {
       width: 100%;
-      max-width: 1620px;
-      margin: 0 auto;
-      padding: 20px 28px 80px;
+      max-width: none;
+      padding: 18px 20px 84px;
     }
 
     header.top-bar {
@@ -45,13 +48,13 @@
       padding: 18px 24px;
       background: linear-gradient(90deg, var(--navy), var(--purple));
       border: 1px solid var(--line);
-      border-radius: 18px;
+      border-radius: 16px;
       margin-bottom: 14px;
     }
 
     .brand-title {
       margin: 0;
-      font-size: 1.6rem;
+      font-size: 1.65rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--gold);
@@ -62,12 +65,12 @@
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      gap: 12px;
-      padding: 12px 18px;
+      gap: 16px;
+      padding: 12px 20px;
       background: var(--panel-2);
       border: 1px solid var(--line);
       border-radius: 14px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .toolbar-left { justify-self: start; }
@@ -86,13 +89,18 @@
     }
 
     button:hover { border-color: var(--gold); }
-    button.primary { background: linear-gradient(90deg, var(--gold), #e0a924); color: #0b1020; border: none; }
+    button.primary {
+      background: linear-gradient(90deg, var(--gold), #e0a924);
+      color: #0b1020;
+      border: none;
+    }
 
     .grid-main {
       display: grid;
       grid-template-columns: 1.35fr 1fr;
       gap: 20px;
-      align-items: start;
+      align-items: stretch;
+      margin-bottom: 20px;
     }
 
     .card {
@@ -100,17 +108,18 @@
       border: 1px solid var(--line);
       border-radius: 18px;
       padding: 24px;
+      width: 100%;
     }
 
     .card h2 {
       margin: 0 0 14px;
-      font-size: 1.2rem;
+      font-size: 1.22rem;
       color: var(--gold);
     }
 
     .robot-list {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
       margin-bottom: 16px;
     }
@@ -118,7 +127,7 @@
     .robot-item {
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 14px;
+      padding: 16px;
       background: var(--panel-2);
       cursor: pointer;
     }
@@ -141,7 +150,7 @@
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 14px 16px;
-      min-height: 60px;
+      min-height: 76px;
       font-size: 0.96rem;
     }
 
@@ -149,10 +158,12 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+      height: 100%;
     }
 
     .asi-center-3x {
-      min-height: 350px;
+      flex: 1;
+      min-height: 300px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -188,7 +199,7 @@
       border: 1px solid var(--line);
     }
 
-    .onion-box { margin-top: 20px; }
+    .onion-box { margin-bottom: 20px; }
 
     .onion-trigger {
       width: 100%;
@@ -226,10 +237,10 @@
     }
 
     .doc-section {
-      margin-top: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
     }
 
     .topic-block {
@@ -240,7 +251,7 @@
 
     .topic-title {
       margin: 0 0 10px;
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       color: var(--accent);
     }
 
@@ -260,8 +271,9 @@
       font-size: 0.94rem;
     }
 
-    @media (max-width: 980px) {
-      .grid-main { grid-template-columns: 1fr; }
+    @media (max-width: 1080px) {
+      .grid-main, .doc-section { grid-template-columns: 1fr; }
+      .robot-list { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -289,7 +301,7 @@
         <div class="robot-list" id="robotList"></div>
         <div class="pay-row">
           <label for="qtyInput">수량</label>
-          <input id="qtyInput" type="number" min="1" value="1" style="width:86px; padding:9px; border-radius:8px; border:1px solid var(--line); background:#0b1124; color:#fff;" />
+          <input id="qtyInput" type="number" min="1" value="1" style="width:92px; padding:9px; border-radius:8px; border:1px solid var(--line); background:#0b1124; color:#fff;" />
           <button class="primary" id="payBtn" type="button">로봇 결제</button>
         </div>
         <div class="pay-log" id="payLog">결제 대기 중</div>
@@ -522,7 +534,7 @@
           ["자동으로 화면이 넘어가는 타이머는 왜 없어졌나요?", "읽는 도중 화면이 바뀌어 혼란을 주는 문제를 없애기 위해 자동 타이머를 제거하고, 5초 순환 버튼은 수동 전환용으로만 남겼습니다."],
           ["상단 툴바 버튼 위치는 어떻게 되어 있나요?", "왼쪽에 5초 순환, 중앙에 CSV 내보내기, 오른쪽에 한국어 버튼이 각각 자리하도록 고정했습니다."],
           ["생태계 배분구조나 예금우대 항목이 보이지 않는 이유는 무엇인가요?", "이번 구성에서는 해당 항목들을 완전히 삭제하고 스마트 빌리지 로봇 운영과 문서 중심으로 정리했기 때문입니다."],
-          ["넓은 모니터와 모바일 화면에서 배치가 달라지나요?", "데스크톱에서는 2열 및 넓은 컨테이너로 표시되고, 좁은 화면에서는 세로 스택으로 자동 전환되어 가독성을 유지합니다."]
+          ["넓은 모니터와 모바일 화면에서 배치가 달라지나요?", "데스크톱에서는 전체 폭 2열 및 넓은 컨테이너로 표시되고, 좁은 화면에서는 세로 스택으로 자동 전환되어 가독성을 유지합니다."]
         ]
       },
       {
@@ -574,3 +586,5 @@
   </script>
 </body>
 </html>
+
+
