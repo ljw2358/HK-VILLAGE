@@ -85,9 +85,9 @@
     }
 
     .btn-hero-lg {
-      padding: 12px 22px;
-      font-size: 1.02rem;
-      box-shadow: 0 4px 15px rgba(247, 208, 96, 0.25);
+      padding: 14px 26px;
+      font-size: 1.08rem;
+      box-shadow: 0 4px 15px rgba(247, 208, 96, 0.35);
     }
 
     .drawer-backdrop {
@@ -169,8 +169,15 @@
       background: var(--card-bg);
       border: 1px solid var(--border-soft);
       border-radius: 18px;
-      padding: 22px;
-      margin-bottom: 18px;
+      padding: 24px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      border-left: 4px solid var(--gold-1);
+    }
+
+    .hero-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -178,19 +185,17 @@
       gap: 16px;
     }
 
-    .hero-badge {
-      display: inline-block;
-      font-size: 0.78rem;
-      color: var(--gold-1);
-      background: rgba(247, 208, 96, 0.14);
-      border: 1px solid var(--border-soft);
-      padding: 4px 11px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
+    .hero-info h1 { font-size: clamp(1.4rem, 2.5vw, 2rem); margin-bottom: 6px; }
+    .hero-info p { color: var(--text-muted); max-width: 740px; }
 
-    .hero h1 { font-size: clamp(1.32rem, 2.4vw, 1.88rem); margin-bottom: 6px; }
-    .hero p { color: var(--text-muted); max-width: 740px; }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(247, 208, 96, 0.2);
+    }
 
     .sec-header {
       font-size: 1.15rem;
@@ -220,7 +225,6 @@
       flex-direction: column;
       gap: 6px;
     }
-    .tile-idx { font-size: 0.75rem; color: var(--gold-1); font-weight: 700; }
     .tile-title { font-size: 0.96rem; font-weight: 700; }
     .tile-desc { font-size: 0.82rem; color: var(--text-muted); }
 
@@ -336,9 +340,7 @@
           </linearGradient>
         </defs>
         <rect x="2" y="2" width="38" height="32" rx="10" fill="#121d46" stroke="url(#hkGold)" stroke-width="2" />
-        <!-- H -->
         <path d="M9 10v16M9 18h8M17 10v16" stroke="url(#hkGold)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-        <!-- 반전 K -->
         <path d="M33 10v16M33 18l-8-8M33 18l-8 8" stroke="url(#hkGold)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
       </svg>
       <div>
@@ -371,15 +373,20 @@
 
   <main class="container">
     <section class="hero">
-      <div>
-        <div class="hero-badge" id="heroBadge">고정 배경 · 5초 주기 본문 순환</div>
-        <h1 id="heroTitle">어르신도 쉽게 이해하는 웹3 스마트 빌리지</h1>
-        <p id="heroDesc">배경화면은 고정한 채 핵심 본문만 5초마다 바뀝니다. 다양한 연동망 서비스와 규제 기준을 한 화면에 담았습니다.</p>
+      <div class="hero-top">
+        <div class="hero-info">
+          <h1 id="heroTitle">어르신도 쉽게 이해하는 웹3 스마트 빌리지</h1>
+          <p id="heroDesc">배경화면은 고정한 채 핵심 본문만 5초마다 바뀝니다. 다양한 연동망 서비스와 규제 기준을 한 화면에 담았습니다.</p>
+        </div>
+        <div style="font-size:0.85rem; color:var(--text-muted); text-align:right;">
+          <div id="langBadge">60개국 언어 슬롯</div>
+          <div id="timerLabel" style="color:var(--gold-1); font-weight:700;">다음 본문 전환: 5초</div>
+        </div>
       </div>
-      <div class="tile" style="min-width:210px;">
-        <div class="tile-idx" id="timerLabel">다음 본문 전환: 5초</div>
-        <div class="tile-title" id="langBadge">60개국 언어 슬롯</div>
-        <div class="tile-desc">한국어·영어·일본어 외 57개 코드 등록</div>
+      <div class="hero-actions">
+        <a href="#asi-support" class="btn btn-gold btn-hero-lg" onclick="setStatusNote('ASI 삐니 웹고객센터를 연결합니다.'); return false;">
+          ASI 삐니 고객센터 바로가기
+        </a>
       </div>
     </section>
 
@@ -447,9 +454,6 @@
           <strong style="color:var(--gold-1); font-size:1.1rem; display:block;">ASI 삐니 통합 고객센터</strong>
           <span class="tile-desc">24시간 스마트 대민 지원 및 다국어 안내</span>
         </div>
-        <a href="#asi-support" class="btn btn-gold btn-hero-lg" onclick="setStatusNote('ASI 삐니 웹고객센터 창을 열었습니다.'); return false;">
-          ASI 삐니 고객센터 바로가기
-        </a>
       </div>
       <div style="font-size:0.85rem; color:var(--text-muted);">
         국제사회 지원 채널:
@@ -507,17 +511,17 @@
       ["10", "FAQ 20선", "자주 묻는 질문"]
     ];
 
-    const ROBOT_2X5 = [
-      ["L01", "에너지 효율", "스마트 그리드 관제"],
-      ["L02", "환경 정화", "단지 폐기물 분리"],
-      ["L03", "디지털 안내", "키오스크 도우미"],
-      ["L04", "어르신 이동", "단지 내 셔틀 지원"],
-      ["L05", "시설 점검", "배관·전력 센서 확인"],
-      ["L06", "응급 구호", "이상 감지 즉시 호출"],
-      ["L07", "스마트 영농", "단지 텃밭 식물 케어"],
-      ["L08", "공공 와이파이", "통신망 상시 점검"],
-      ["L09", "중앙 노드", "AI 데이터 동기화"],
-      ["L10", "관제 백업", "비상 데이터 복구"]
+    const ROBOTS = [
+      ["에너지 효율", "스마트 그리드 관제"],
+      ["환경 정화", "단지 폐기물 분리"],
+      ["디지털 안내", "키오스크 도우미"],
+      ["어르신 이동", "단지 내 셔틀 지원"],
+      ["시설 점검", "배관·전력 센서 확인"],
+      ["응급 구호", "이상 감지 즉시 호출"],
+      ["스마트 영농", "단지 텃밭 식물 케어"],
+      ["공공 와이파이", "통신망 상시 점검"],
+      ["중앙 노드", "AI 데이터 동기화"],
+      ["관제 백업", "비상 데이터 복구"]
     ];
 
     const WHITEPAPERS_50 = Array.from({ length: 50 }, (_, i) =>
@@ -569,9 +573,8 @@
     }
 
     function renderRobotGrid() {
-      document.getElementById("robotGrid").innerHTML = ROBOT_2X5.map(([no, title, desc]) => `
+      document.getElementById("robotGrid").innerHTML = ROBOTS.map(([title, desc]) => `
         <article class="tile">
-          <div class="tile-idx">${no}</div>
           <div class="tile-title">${title}</div>
           <div class="tile-desc">${desc}</div>
         </article>
