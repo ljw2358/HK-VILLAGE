@@ -197,25 +197,12 @@
 
   <script>
     const LANGS = [
-      ["ko", "한글"],
-      ["en", "영어"],
-      ["zh", "중국어"],
-      ["ja", "일본어"],
-      ["ru", "러시아어"],
-      ["vi", "베트남어"],
-      ["th", "태국어"],
-      ["id", "인도네시아어"],
-      ["ar-PS", "팔레스타인어"],
-      ["de", "독일어"],
-      ["it", "이태리어"],
-      ["fr", "프랑스어"],
-      ["hi", "힌디어"],
-      ["es", "스페인어"],
-      ["uk", "우크라이나어"]
+      ["ko", "한글"], ["en", "영어"], ["zh", "중국어"], ["ja", "일본어"], ["ru", "러시아어"],
+      ["vi", "베트남어"], ["th", "태국어"], ["id", "인도네시아어"], ["ar-PS", "팔레스타인어"],
+      ["de", "독일어"], ["it", "이태리어"], ["fr", "프랑스어"], ["hi", "힌디어"],
+      ["es", "스페인어"], ["uk", "우크라이나어"]
     ];
-
     const RTL_CODES = new Set(["ar-PS"]);
-
     const WHITEPAPER_50 = Array.from({ length: 50 }, (_, i) =>
       `${String(i + 1).padStart(2, "0")}. HKWB 거버넌스·유동성·보안 명세`
     );
@@ -226,8 +213,7 @@
     const I18N = {
       ko: {
         brandSub: "Web3 디지털 뱅킹 콘솔 · hkwb.world",
-        walletDisconnected: "지갑 미연결 · Pi 연결",
-        walletConnected: "지갑 연결됨 · HKWB",
+        walletDisconnected: "지갑 미연결 · Pi 연결", walletConnected: "지갑 연결됨 · HKWB",
         pause: "일시정지", resume: "재생", nextBody: "다음 본문",
         running: "자동 전환: 5초 주기 · 실행 중", paused: "자동 전환: 일시정지됨",
         whatDeposit: "예치 구조 보기", whatPost: "출품 안내 (Cosmo Hacks 2026)", verifyLedger: "원장 검증",
@@ -249,8 +235,7 @@
       },
       en: {
         brandSub: "Web3 Digital Banking Console · hkwb.world",
-        walletDisconnected: "Wallet Disconnected · Connect Pi",
-        walletConnected: "Wallet Connected · HKWB",
+        walletDisconnected: "Wallet Disconnected · Connect Pi", walletConnected: "Wallet Connected · HKWB",
         pause: "Pause", resume: "Resume", nextBody: "Next Body",
         running: "Auto-rotate: 5s · Running", paused: "Auto-rotate: Paused",
         whatDeposit: "Deposit Structure", whatPost: "Cosmo Hacks 2026", verifyLedger: "Verify Ledger",
@@ -272,8 +257,7 @@
       },
       zh: {
         brandSub: "Web3 数字银行控制台 · hkwb.world",
-        walletDisconnected: "钱包未连接 · 连接 Pi",
-        walletConnected: "已连接 · HKWB",
+        walletDisconnected: "钱包未连接 · 连接 Pi", walletConnected: "已连接 · HKWB",
         pause: "暂停", resume: "继续", nextBody: "下一段正文",
         running: "自动切换：5秒 · 运行中", paused: "自动切换：已暂停",
         whatDeposit: "存款结构", whatPost: "Cosmo Hacks 2026", verifyLedger: "账本验证",
@@ -295,8 +279,7 @@
       },
       ja: {
         brandSub: "Web3デジタルバンキング・コンソール · hkwb.world",
-        walletDisconnected: "ウォレット未接続 · Pi連携",
-        walletConnected: "接続済み · HKWB",
+        walletDisconnected: "ウォレット未接続 · Pi連携", walletConnected: "接続済み · HKWB",
         pause: "一時停止", resume: "再開", nextBody: "次の本文",
         running: "自動切替: 5秒 · 稼働中", paused: "自動切替: 一時停止中",
         whatDeposit: "預金構造", whatPost: "Cosmo Hacks 2026", verifyLedger: "台帳検証",
@@ -318,8 +301,7 @@
       },
       ru: {
         brandSub: "Консоль Web3-банкинга · hkwb.world",
-        walletDisconnected: "Кошелёк не подключён · Pi",
-        walletConnected: "Подключено · HKWB",
+        walletDisconnected: "Кошелёк не подключён · Pi", walletConnected: "Подключено · HKWB",
         pause: "Пауза", resume: "Продолжить", nextBody: "Далее",
         running: "Автосмена: 5 сек · Активно", paused: "Автосмена: Пауза",
         whatDeposit: "Депозиты", whatPost: "Cosmo Hacks 2026", verifyLedger: "Проверка реестра",
@@ -341,8 +323,7 @@
       },
       vi: {
         brandSub: "Bảng điều khiển Web3 · hkwb.world",
-        walletDisconnected: "Chưa kết nối ví · Pi",
-        walletConnected: "Đã kết nối · HKWB",
+        walletDisconnected: "Chưa kết nối ví · Pi", walletConnected: "Đã kết nối · HKWB",
         pause: "Tạm dừng", resume: "Tiếp tục", nextBody: "Nội dung tiếp",
         running: "Tự động: 5 giây · Đang chạy", paused: "Tự động: Tạm dừng",
         whatDeposit: "Cơ cấu gửi", whatPost: "Cosmo Hacks 2026", verifyLedger: "Xác minh sổ cái",
@@ -364,8 +345,7 @@
       },
       th: {
         brandSub: "คอนโซลธนาคาร Web3 · hkwb.world",
-        walletDisconnected: "ยังไม่เชื่อมต่อ · Pi",
-        walletConnected: "เชื่อมต่อแล้ว · HKWB",
+        walletDisconnected: "ยังไม่เชื่อมต่อ · Pi", walletConnected: "เชื่อมต่อแล้ว · HKWB",
         pause: "หยุดชั่วคราว", resume: "ทำต่อ", nextBody: "เนื้อหาถัดไป",
         running: "สลับอัตโนมัติ: 5 วิ · กำลังทำงาน", paused: "สลับอัตโนมัติ: หยุดชั่วคราว",
         whatDeposit: "โครงสร้างเงินฝาก", whatPost: "Cosmo Hacks 2026", verifyLedger: "ตรวจบัญชี",
@@ -387,8 +367,7 @@
       },
       id: {
         brandSub: "Konsol Perbankan Web3 · hkwb.world",
-        walletDisconnected: "Dompet terputus · Pi",
-        walletConnected: "Terhubung · HKWB",
+        walletDisconnected: "Dompet terputus · Pi", walletConnected: "Terhubung · HKWB",
         pause: "Jeda", resume: "Lanjutkan", nextBody: "Teks berikutnya",
         running: "Otomatis: 5d · Aktif", paused: "Otomatis: Dijeda",
         whatDeposit: "Struktur deposit", whatPost: "Cosmo Hacks 2026", verifyLedger: "Verifikasi buku",
@@ -410,8 +389,7 @@
       },
       "ar-PS": {
         brandSub: "منصة مصرفية Web3 · hkwb.world",
-        walletDisconnected: "المحفظة غير متصلة · Pi",
-        walletConnected: "متصل · HKWB",
+        walletDisconnected: "المحفظة غير متصلة · Pi", walletConnected: "متصل · HKWB",
         pause: "إيقاف مؤقت", resume: "استئناف", nextBody: "النص التالي",
         running: "تبديل تلقائي: 5ث · قيد التشغيل", paused: "تبديل تلقائي: متوقف",
         whatDeposit: "هيكلة الودائع", whatPost: "Cosmo Hacks 2026", verifyLedger: "تحقق السجل",
@@ -433,8 +411,7 @@
       },
       de: {
         brandSub: "Web3-Banking-Konsole · hkwb.world",
-        walletDisconnected: "Wallet getrennt · Pi",
-        walletConnected: "Verbunden · HKWB",
+        walletDisconnected: "Wallet getrennt · Pi", walletConnected: "Verbunden · HKWB",
         pause: "Pause", resume: "Fortsetzen", nextBody: "Nächster Text",
         running: "Auto-Wechsel: 5s · Aktiv", paused: "Auto-Wechsel: Pausiert",
         whatDeposit: "Einlagenstruktur", whatPost: "Cosmo Hacks 2026", verifyLedger: "Ledger prüfen",
@@ -456,8 +433,7 @@
       },
       it: {
         brandSub: "Console Bancaria Web3 · hkwb.world",
-        walletDisconnected: "Wallet scollegato · Pi",
-        walletConnected: "Collegato · HKWB",
+        walletDisconnected: "Wallet scollegato · Pi", walletConnected: "Collegato · HKWB",
         pause: "Pausa", resume: "Riprendi", nextBody: "Testo successivo",
         running: "Rotazione: 5s · Attiva", paused: "Rotazione: In pausa",
         whatDeposit: "Depositi", whatPost: "Cosmo Hacks 2026", verifyLedger: "Verifica registro",
@@ -479,8 +455,7 @@
       },
       fr: {
         brandSub: "Console Bancaire Web3 · hkwb.world",
-        walletDisconnected: "Portefeuille déconnecté · Pi",
-        walletConnected: "Connecté · HKWB",
+        walletDisconnected: "Portefeuille déconnecté · Pi", walletConnected: "Connecté · HKWB",
         pause: "Pause", resume: "Reprendre", nextBody: "Texte suivant",
         running: "Rotation : 5s · Actif", paused: "Rotation : En pause",
         whatDeposit: "Dépôts", whatPost: "Cosmo Hacks 2026", verifyLedger: "Vérifier registre",
@@ -502,8 +477,7 @@
       },
       hi: {
         brandSub: "Web3 डिजिटल बैंकिंग कंसोल · hkwb.world",
-        walletDisconnected: "वॉलेट जुड़ा नहीं · Pi",
-        walletConnected: "जुड़ा हुआ · HKWB",
+        walletDisconnected: "वॉलेट जुड़ा नहीं · Pi", walletConnected: "जुड़ा हुआ · HKWB",
         pause: "रोकें", resume: "जारी रखें", nextBody: "अगला भाग",
         running: "ऑटो स्विच: 5s · सक्रिय", paused: "ऑटो स्विच: रुका हुआ",
         whatDeposit: "जमा संरचना", whatPost: "Cosmo Hacks 2026", verifyLedger: "लेज़र जांच",
@@ -525,8 +499,7 @@
       },
       es: {
         brandSub: "Consola Bancaria Web3 · hkwb.world",
-        walletDisconnected: "Sin cartera · Pi",
-        walletConnected: "Conectada · HKWB",
+        walletDisconnected: "Sin cartera · Pi", walletConnected: "Conectada · HKWB",
         pause: "Pausar", resume: "Reanudar", nextBody: "Siguiente texto",
         running: "Auto: 5s · Activo", paused: "Auto: Pausado",
         whatDeposit: "Depósitos", whatPost: "Cosmo Hacks 2026", verifyLedger: "Verificar libro",
@@ -548,8 +521,7 @@
       },
       uk: {
         brandSub: "Консоль Web3-банкінгу · hkwb.world",
-        walletDisconnected: "Гаманець не підключено · Pi",
-        walletConnected: "Підключено · HKWB",
+        walletDisconnected: "Гаманець не підключено · Pi", walletConnected: "Підключено · HKWB",
         pause: "Пауза", resume: "Продовжити", nextBody: "Далі",
         running: "Автозміна: 5с · Активно", paused: "Автозміна: Пауза",
         whatDeposit: "Депозити", whatPost: "Cosmo Hacks 2026", verifyLedger: "Перевірка реєстру",
@@ -577,14 +549,12 @@
       li.textContent = line;
       wpList.appendChild(li);
     });
-
     const faqList = document.getElementById("faqList");
     FAQ_20.forEach((line) => {
       const li = document.createElement("li");
       li.textContent = line;
       faqList.appendChild(li);
     });
-
     const langSelect = document.getElementById("langSelect");
     LANGS.forEach(([code, label]) => {
       const opt = document.createElement("option");
@@ -594,11 +564,7 @@
       langSelect.appendChild(opt);
     });
 
-    let lang = "ko";
-    let bodyIdx = 0;
-    let paused = false;
-    let walletConnected = false;
-
+    let lang = "ko", bodyIdx = 0, paused = false, walletConnected = false;
     const pauseBtn = document.getElementById("pauseBtn");
     const nextBodyBtn = document.getElementById("nextBodyBtn");
     const walletBtn = document.getElementById("walletBtn");
@@ -608,10 +574,8 @@
       const pack = I18N[lang] || I18N.ko;
       document.documentElement.lang = lang;
       document.documentElement.dir = RTL_CODES.has(lang) ? "rtl" : "ltr";
-
       const bodies = pack.bodies;
       bodyIdx = ((bodyIdx % bodies.length) + bodies.length) % bodies.length;
-
       document.getElementById("brandSub").textContent = pack.brandSub;
       walletBtn.textContent = walletConnected ? pack.walletConnected : pack.walletDisconnected;
       pauseBtn.textContent = paused ? pack.resume : pack.pause;
@@ -626,7 +590,6 @@
       document.getElementById("dashHeading").textContent = pack.dashHeading;
       document.getElementById("dashNote").textContent = pack.dashNote;
       document.getElementById("totalAssetLabel").textContent = pack.totalAssetLabel;
-
       document.getElementById("grid2x5").innerHTML = pack.tiles
         .map(([k, v]) => `<div class="card"><div class="k">${k}</div><div class="v">${v}</div></div>`)
         .join("");
@@ -636,11 +599,9 @@
     langSelect.addEventListener("change", (e) => { lang = e.target.value; render(); });
     nextBodyBtn.addEventListener("click", () => { bodyIdx += 1; render(); });
     walletBtn.addEventListener("click", () => { walletConnected = !walletConnected; render(); });
-
     document.getElementById("whatDeposit").addEventListener("click", () => { bodyIdx = 0; render(); });
     document.getElementById("whatPost").addEventListener("click", () => { bodyIdx = 4; render(); });
     document.getElementById("verifyLedger").addEventListener("click", () => { bodyIdx = 2; render(); });
-
     document.getElementById("menuBtn").addEventListener("click", () => drawer.classList.add("open"));
     document.getElementById("closeDrawer").addEventListener("click", () => drawer.classList.remove("open"));
 
@@ -663,16 +624,8 @@
       });
       patternGrid.appendChild(btn);
     }
-
-    setInterval(() => {
-      if (!paused) {
-        bodyIdx += 1;
-        render();
-      }
-    }, 5000);
-
+    setInterval(() => { if (!paused) { bodyIdx += 1; render(); } }, 5000);
     render();
   </script>
 </body>
 </html>
-
