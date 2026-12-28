@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HK 웹3 스마트 빌리지 · HK 월드</title>
+  <title>HK 웹3 스마트 빌리지 · 데모 콘솔</title>
   <style>
     :root {
       --bg: #0b0f19;
@@ -13,6 +13,7 @@
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #e2b857;
+      --accent-grad: linear-gradient(135deg, #f3d27a, #e2b857 52%, #b68324);
       --accent-2: #38bdf8;
       --ok: #22c55e;
       --err: #ef4444;
@@ -22,8 +23,8 @@
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
       background:
-        radial-gradient(circle at 12% 0%, rgba(226, 184, 87, 0.08), transparent 40%),
-        radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.08), transparent 42%),
+        radial-gradient(circle at 12% 0%, rgba(226, 184, 87, 0.11), transparent 40%),
+        radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.1), transparent 42%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -34,9 +35,9 @@
       z-index: 30;
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 14px 20px;
-      background: rgba(11, 15, 25, 0.9);
+      gap: 10px;
+      padding: 13px 18px;
+      background: rgba(11, 15, 25, 0.94);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
@@ -44,7 +45,7 @@
       border: 1px solid var(--line);
       background: var(--surface-2);
       color: var(--text);
-      padding: 9px 14px;
+      padding: 9px 13px;
       border-radius: 10px;
       cursor: pointer;
       font-size: 13px;
@@ -55,29 +56,42 @@
       justify-content: center;
       gap: 6px;
       transition: border-color 0.18s, background 0.18s;
+      white-space: nowrap;
     }
     .btn:hover { border-color: rgba(226, 184, 87, 0.55); }
     .btn.primary {
-      background: linear-gradient(135deg, #e2b857, #c4932d);
+      background: var(--accent-grad);
       color: #0b0f19;
       border-color: transparent;
       font-weight: 800;
     }
-    .brand {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.2px;
-      color: var(--text);
+    .brand-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
     }
-    .brand span { color: var(--accent); }
+    .brand-mark { width: 34px; height: 34px; flex-shrink: 0; }
+    .brand {
+      font-size: clamp(14px, 2.2vw, 17px);
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      background: var(--accent-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     .spacer { flex: 1; }
     select.lang {
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--line);
       border-radius: 10px;
-      padding: 9px 12px;
+      padding: 9px 10px;
       font-size: 13px;
+      max-width: 132px;
     }
 
     .drawer {
@@ -89,12 +103,12 @@
     }
     .drawer.open { display: flex; }
     .drawer-panel {
-      width: min(400px, 92vw);
+      width: min(410px, 92vw);
       height: 100%;
       overflow-y: auto;
       background: var(--surface);
       border-right: 1px solid var(--line);
-      padding: 20px;
+      padding: 22px;
     }
     details {
       border: 1px solid var(--line);
@@ -103,50 +117,71 @@
       margin-bottom: 10px;
       background: rgba(255, 255, 255, 0.02);
     }
-    summary {
+    details > summary {
       cursor: pointer;
       font-weight: 700;
       color: var(--accent);
       font-size: 14px;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
+    details > summary::-webkit-details-marker { display: none; }
+    details > summary::after { content: "+"; font-size: 16px; color: var(--accent-2); font-weight: 800; }
+    details[open] > summary::after { content: "-"; }
 
     main {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 28px 18px 48px;
+      padding: 26px 16px 44px;
       display: grid;
-      gap: 20px;
+      gap: 18px;
     }
     .hero-title {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-    .hero-title h1 {
-      margin: 0;
-      font-size: clamp(22px, 3vw, 30px);
-      letter-spacing: -0.4px;
-    }
-    .hero-title .tag {
+    .hero-title h1 { margin: 0; font-size: clamp(21px, 3vw, 29px); letter-spacing: -0.4px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
       font-size: 12px;
       color: var(--accent);
       border: 1px solid rgba(226, 184, 87, 0.35);
       padding: 4px 10px;
       border-radius: 999px;
       background: rgba(226, 184, 87, 0.08);
+      white-space: nowrap;
+    }
+    .tag.demo {
+      color: var(--accent-2);
+      border-color: rgba(56, 189, 248, 0.4);
+      background: rgba(56, 189, 248, 0.09);
     }
     .quote-banner {
       margin: 0;
-      padding: 16px 22px;
+      padding: 17px 20px;
       border-radius: 14px;
       text-align: center;
       font-size: clamp(15px, 2vw, 18px);
       font-weight: 700;
       color: var(--text);
-      background: linear-gradient(90deg, rgba(226, 184, 87, 0.1), rgba(56, 189, 248, 0.08), rgba(226, 184, 87, 0.1));
-      border: 1px solid rgba(226, 184, 87, 0.28);
+      background: linear-gradient(90deg, rgba(226, 184, 87, 0.14), rgba(56, 189, 248, 0.1), rgba(226, 184, 87, 0.14));
+      border: 1px solid rgba(226, 184, 87, 0.34);
+    }
+    .demo-notice {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #bae6fd;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 14px;
     }
 
     .card {
@@ -155,12 +190,27 @@
       border-radius: 16px;
       padding: 20px;
     }
-    .card h2, .card h3 {
-      margin: 0 0 10px;
-      font-size: 17px;
-      letter-spacing: -0.2px;
-    }
+    .card h2, .card h3 { margin: 0 0 10px; font-size: 17px; letter-spacing: -0.2px; }
     .muted { color: var(--muted); font-size: 13px; }
+
+    .logo-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 760px) { .logo-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .logo-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 700;
+    }
 
     .robot-list {
       display: grid;
@@ -171,8 +221,8 @@
     .robot-item {
       display: flex;
       align-items: center;
-      gap: 14px;
-      padding: 14px 16px;
+      gap: 12px;
+      padding: 13px 15px;
       border-radius: 12px;
       background: var(--surface-2);
       border: 1px solid var(--line);
@@ -181,18 +231,7 @@
     }
     .robot-item:hover { border-color: var(--accent); transform: translateY(-1px); }
     .robot-item.selected { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-    .robot-chip {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 15px;
-      color: #0b0f19;
-      background: var(--accent);
-      flex-shrink: 0;
-    }
+    .robot-logo { width: 42px; height: 42px; flex-shrink: 0; }
     .robot-meta { flex: 1; min-width: 0; }
     .robot-name { font-weight: 700; font-size: 15px; }
     .robot-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
@@ -208,18 +247,25 @@
       justify-content: space-between;
       gap: 12px;
     }
+    .demo-log {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--ok);
+      min-height: 18px;
+    }
 
     .split-50 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      gap: 14px;
     }
     @media (max-width: 760px) { .split-50 { grid-template-columns: 1fr; } }
     .sec-box {
       background: var(--surface-2);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 16px;
+      padding: 14px 16px;
+      margin-bottom: 0;
     }
 
     .pattern-wrap {
@@ -254,19 +300,8 @@
       transform: scale(1.3);
       box-shadow: 0 0 10px rgba(226, 184, 87, 0.7);
     }
-    .pattern-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
-    .pattern-line {
-      stroke: var(--accent);
-      stroke-width: 3.5;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
+    .pattern-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .pattern-line { stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
 
     .chat-box {
       display: flex;
@@ -277,25 +312,16 @@
       border-radius: 14px;
       padding: 16px;
     }
-    .chat-log {
-      max-height: 160px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 13px;
-    }
-    .bubble {
-      padding: 9px 12px;
-      border-radius: 11px;
-      background: rgba(255, 255, 255, 0.06);
-      max-width: 85%;
-    }
+    .chat-log { max-height: 160px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+    .bubble { padding: 9px 12px; border-radius: 11px; background: rgba(255, 255, 255, 0.06); max-width: 85%; }
     .bubble.me {
       align-self: flex-end;
       background: rgba(226, 184, 87, 0.22);
       border: 1px solid rgba(226, 184, 87, 0.35);
     }
+
+    .ngo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .ngo-card { padding: 15px; border-radius: 14px; border: 1px solid rgba(56, 189, 248, 0.3); background: var(--surface-2); }
 
     footer {
       max-width: 1120px;
@@ -333,7 +359,21 @@
 <body>
   <header>
     <button class="btn" id="openDrawer" aria-label="메뉴">☰</button>
-    <div class="brand">HK <span>월드</span></div>
+    <div class="brand-wrap">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <linearGradient id="hkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f3d27a" />
+            <stop offset="55%" stop-color="#e2b857" />
+            <stop offset="100%" stop-color="#38bdf8" />
+          </linearGradient>
+        </defs>
+        <polygon points="20,3 35,11.5 35,28.5 20,37 5,28.5 5,11.5" fill="#121826" stroke="url(#hkGrad)" stroke-width="2.4" />
+        <path d="M13 13v14M27 13v14M13 20h14" stroke="#f3d27a" stroke-width="2.6" stroke-linecap="round" />
+        <circle cx="20" cy="20" r="3" fill="#38bdf8" />
+      </svg>
+      <div class="brand">HK 웹3 스마트 빌리지</div>
+    </div>
     <span class="spacer"></span>
     <select class="lang" id="langSelect" aria-label="언어 선택"></select>
   </header>
@@ -341,14 +381,14 @@
   <div class="drawer" id="drawer">
     <div class="drawer-panel">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-        <strong style="color:var(--accent);">문서 및 규정</strong>
+        <strong style="color:var(--accent);">HK 웹3 스마트 빌리지 규정 및 문서</strong>
         <button class="btn" id="closeDrawer">닫기</button>
       </div>
-      <details open>
+      <details>
         <summary>백서 50선 요약</summary>
-        <p class="muted" style="line-height:1.6;">8대 분산 연동망, 예치 금리 구조(6~25%), VBR(UBI) 연계 및 순이익 배분 기준을 담았습니다.</p>
+        <p class="muted" style="line-height:1.6;">8대 분산 연동망, 예치 금리 구조(6~25%), 가치 연계 및 HK 홀딩스 순이익 배분 기준을 담았습니다.</p>
       </details>
-      <details open>
+      <details>
         <summary>FAQ 20선 요약</summary>
         <p class="muted" style="line-height:1.6;">중도해지 수수료(2%), 6단계 신원확인, ASI 삐니 상담 안내를 제공합니다.</p>
       </details>
@@ -362,57 +402,92 @@
   <main>
     <div class="hero-title">
       <h1>HK 웹3 스마트 빌리지</h1>
-      <span class="tag">Pi Browser 최적화</span>
+      <div class="tag-row">
+        <span class="tag demo">SDK 미연동 데모</span>
+        <span class="tag">모바일 반응형</span>
+      </div>
     </div>
 
     <p class="quote-banner">투명한 블록체인으로 완성되는 안전한 생활 보안</p>
 
     <section class="card">
-      <h2>로봇 선택 및 결제</h2>
-      <p class="muted" id="selectedInfo" style="margin:0 0 14px;">로봇을 선택하면 테스트 비용이 반영됩니다.</p>
+      <h2>로봇 선택 및 데모 결제 시뮬레이션</h2>
+      <div class="demo-notice">
+        <strong>결제 안내:</strong> 본 화면은 외부 지갑 SDK를 제거한 <strong>데모 시뮬레이션 버전</strong>입니다. 버튼을 눌러도 실제 온체인 전송이나 청구는 발생하지 않으며, 화면 흐름과 견적 표기만 확인합니다.
+      </div>
+      <p class="muted" id="selectedInfo" style="margin:0 0 12px;">로봇을 선택하면 데모 기준 금액이 반영됩니다.</p>
+      <div class="logo-strip" id="logoStrip" aria-label="로고 10종 미리보기"></div>
       <div class="robot-list" id="robotList"></div>
       <div class="pay-bar">
-        <div class="muted" id="paySummary">선택 항목: 없음</div>
-        <button class="btn primary" id="payBtn">Pi 테스트 결제 진행</button>
+        <div class="muted" id="paySummary">선택 항목: 없음 · 실제 청구 없음</div>
+        <button class="btn primary" id="payBtn">데모 결제 시뮬레이션 실행</button>
+      </div>
+      <div class="demo-log" id="demoLog"></div>
+    </section>
+
+    <section class="card">
+      <h2>보안 인증 (50:50 · 접기/펼치기)</h2>
+      <div class="split-50">
+        <details class="sec-box">
+          <summary>지갑 QR · 주소 (참고용)</summary>
+          <div style="padding-top:10px;">
+            <p class="muted" style="word-break:break-all;line-height:1.6;margin:0 0 12px;">
+              유동성 풀 참조 지갑<br />
+              <strong style="color:var(--text);">GDDXKZGAX77BE4J3DELSOXNEPR6NUBCVRJSSYY5I2Q4SJXZ5TNUUPJQC</strong>
+            </p>
+            <button class="btn" id="copyWallet">지갑 주소 복사</button>
+          </div>
+        </details>
+
+        <details class="sec-box">
+          <summary>패턴 (3×3 선긋기)</summary>
+          <div style="padding-top:10px;">
+            <div class="pattern-wrap" id="patWrap">
+              <svg class="pattern-svg" id="patSvg">
+                <line class="pattern-line" id="patActive" x1="0" y1="0" x2="0" y2="0" style="display:none;" />
+              </svg>
+              <div class="pattern-dots">
+                <div class="dot" data-i="0"></div>
+                <div class="dot" data-i="1"></div>
+                <div class="dot" data-i="2"></div>
+                <div class="dot" data-i="3"></div>
+                <div class="dot" data-i="4"></div>
+                <div class="dot" data-i="5"></div>
+                <div class="dot" data-i="6"></div>
+                <div class="dot" data-i="7"></div>
+                <div class="dot" data-i="8"></div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
+              <button class="btn" id="patRegister">패턴 등록 (2단계)</button>
+              <button class="btn" id="patVerify">패턴 검증 (1단계)</button>
+              <button class="btn" id="patReset">초기화</button>
+            </div>
+            <p class="muted" id="patStatus" style="text-align:center;margin:10px 0 0;font-weight:700;">대기 중</p>
+          </div>
+        </details>
       </div>
     </section>
 
     <section class="card">
-      <h2>보안 인증 (50:50)</h2>
-      <div class="split-50">
-        <div class="sec-box">
-          <h3>지갑 QR · 주소</h3>
-          <p class="muted" style="word-break:break-all;line-height:1.6;margin:6px 0 12px;">
-            유동성 풀 지갑<br />
-            <strong style="color:var(--text);">GDDXKZGAX77BE4J3DELSOXNEPR6NUBCVRJSSYY5I2Q4SJXZ5TNUUPJQC</strong>
-          </p>
-          <button class="btn" id="copyWallet">지갑 주소 복사</button>
+      <h2>사회적 가치 및 인도주의 지원 연계</h2>
+      <p class="muted" style="margin:0 0 14px;">생태계 수수료 및 순이익 배분과 연동된 글로벌 인도주의 지원 기관을 안내합니다.</p>
+      <div class="ngo-grid">
+        <div class="ngo-card">
+          <strong style="color:var(--accent);">세이브더칠드런</strong>
+          <p class="muted" style="margin:6px 0 0;font-size:12px;">아동 보호·교육·긴급구호 매칭 지원</p>
         </div>
-
-        <div class="sec-box">
-          <h3>3×3 패턴 선긋기</h3>
-          <div class="pattern-wrap" id="patWrap">
-            <svg class="pattern-svg" id="patSvg">
-              <line class="pattern-line" id="patActive" x1="0" y1="0" x2="0" y2="0" style="display:none;" />
-            </svg>
-            <div class="pattern-dots">
-              <div class="dot" data-i="0"></div>
-              <div class="dot" data-i="1"></div>
-              <div class="dot" data-i="2"></div>
-              <div class="dot" data-i="3"></div>
-              <div class="dot" data-i="4"></div>
-              <div class="dot" data-i="5"></div>
-              <div class="dot" data-i="6"></div>
-              <div class="dot" data-i="7"></div>
-              <div class="dot" data-i="8"></div>
-            </div>
-          </div>
-          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-            <button class="btn" id="patRegister">패턴 등록 (2단계)</button>
-            <button class="btn" id="patVerify">패턴 검증 (1단계)</button>
-            <button class="btn" id="patReset">초기화</button>
-          </div>
-          <p class="muted" id="patStatus" style="text-align:center;margin:10px 0 0;font-weight:700;">대기 중</p>
+        <div class="ngo-card">
+          <strong style="color:var(--accent);">유니세프 (UNICEF)</strong>
+          <p class="muted" style="margin:6px 0 0;font-size:12px;">전 세계 어린이를 위한 생존·보호·교육 지원</p>
+        </div>
+        <div class="ngo-card">
+          <strong style="color:var(--accent);">유엔난민기구 (UNHCR)</strong>
+          <p class="muted" style="margin:6px 0 0;font-size:12px;">난민 정착·거주·생계 긴급 지원</p>
+        </div>
+        <div class="ngo-card">
+          <strong style="color:var(--accent);">국경없는의사회 (MSF)</strong>
+          <p class="muted" style="margin:6px 0 0;font-size:12px;">의료 사각지대 및 재난 현장 긴급 의료 구호</p>
         </div>
       </div>
     </section>
@@ -421,7 +496,7 @@
       <h2>ASI 삐니 고객센터</h2>
       <div class="chat-box">
         <div class="chat-log" id="chatLog">
-          <div class="bubble">안녕하세요 혜공 형님, ASI 삐니입니다. 궁금한 점을 남겨 주세요.</div>
+          <div class="bubble">안녕하세요 혜공 형님, ASI 삐니입니다. 데모 화면 안내나 궁금한 점을 남겨 주세요.</div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <input id="chatInput" type="text" placeholder="메시지를 입력하세요..." style="flex:1;min-width:200px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);" />
@@ -452,17 +527,28 @@
     ];
 
     const ROBOTS = [
-      { code: "안", name: "안젤 순찰로봇", cost: "1.8 Pi", desc: "단지 내 순찰 및 관제" },
-      { code: "가", name: "보안 가드로봇", cost: "2.4 Pi", desc: "출입 통제 및 보안 감시" },
-      { code: "생", name: "생활 도우미로봇", cost: "1.2 Pi", desc: "주거 편의 지원 및 돌봄" },
-      { code: "의", name: "의료 안내로봇", cost: "2.0 Pi", desc: "건강 체크 및 응급 안내" },
-      { code: "영", name: "영농 관리로봇", cost: "2.2 Pi", desc: "스마트팜 작물 관리" },
-      { code: "드", name: "드론 순찰대", cost: "1.5 Pi", desc: "하늘길 입체 시설 점검" },
-      { code: "환", name: "환경 정화로봇", cost: "1.1 Pi", desc: "단지 미화 및 폐기물 관리" },
-      { code: "시", name: "시설 안내로봇", cost: "1.4 Pi", desc: "공공시설 길찾기 안내" },
-      { code: "물", name: "물류 배송로봇", cost: "2.6 Pi", desc: "택배 및 물품 자율 배송" },
-      { code: "구", name: "재난 구조로봇", cost: "3.0 Pi", desc: "비상 상황 인명 구조" }
+      { id: "patrol", badge: "L01", name: "안젤 순찰로봇", cost: "1.8 데모단위", desc: "단지 내 순찰 및 관제", color: "#e2b857" },
+      { id: "guard", badge: "L02", name: "보안 가드로봇", cost: "2.4 데모단위", desc: "출입 통제 및 보안 감시", color: "#38bdf8" },
+      { id: "home", badge: "L03", name: "생활 도우미로봇", cost: "1.2 데모단위", desc: "주거 편의 지원 및 돌봄", color: "#f59e0b" },
+      { id: "med", badge: "L04", name: "의료 안내로봇", cost: "2.0 데모단위", desc: "건강 체크 및 응급 안내", color: "#22c55e" },
+      { id: "farm", badge: "L05", name: "영농 관리로봇", cost: "2.2 데모단위", desc: "스마트팜 작물 관리", color: "#a3e635" },
+      { id: "drone", badge: "L06", name: "드론 순찰대", cost: "1.5 데모단위", desc: "하늘길 입체 시설 점검", color: "#60a5fa" },
+      { id: "env", badge: "L07", name: "환경 정화로봇", cost: "1.1 데모단위", desc: "단지 미화 및 폐기물 관리", color: "#2dd4bf" },
+      { id: "guide", badge: "L08", name: "시설 안내로봇", cost: "1.4 데모단위", desc: "공공시설 길찾기 안내", color: "#c084fc" },
+      { id: "cargo", badge: "L09", name: "물류 배송로봇", cost: "2.6 데모단위", desc: "택배 및 물품 자율 배송", color: "#fbbf24" },
+      { id: "rescue", badge: "L10", name: "재난 구조로봇", cost: "3.0 데모단위", desc: "비상 상황 인명 구조", color: "#f87171" }
     ];
+
+    function makeLogoSvg(r, sizeClass) {
+      return `
+        <svg class="${sizeClass}" viewBox="0 0 44 44" aria-hidden="true">
+          <rect x="3" y="3" width="38" height="38" rx="11" fill="#0f172a" stroke="${r.color}" stroke-width="2" />
+          <circle cx="22" cy="18" r="7" fill="none" stroke="${r.color}" stroke-width="2" />
+          <path d="M12 33c2.5-5 6.2-7.5 10-7.5s7.5 2.5 10 7.5" fill="none" stroke="#f1f5f9" stroke-width="2" stroke-linecap="round" />
+          <circle cx="22" cy="18" r="2.2" fill="${r.color}" />
+        </svg>
+      `;
+    }
 
     const showToast = (msg) => {
       const t = document.getElementById("toast");
@@ -485,29 +571,38 @@
     document.getElementById("openDrawer").onclick = () => drawer.classList.add("open");
     document.getElementById("closeDrawer").onclick = () => drawer.classList.remove("open");
 
+    const logoStrip = document.getElementById("logoStrip");
+    ROBOTS.forEach((r) => {
+      const pill = document.createElement("div");
+      pill.className = "logo-pill";
+      pill.innerHTML = `${makeLogoSvg(r, "robot-logo")}<span>${r.badge}</span>`;
+      logoStrip.appendChild(pill);
+    });
+
     let selectedRobot = null;
     const robotList = document.getElementById("robotList");
     const paySummary = document.getElementById("paySummary");
     const selectedInfo = document.getElementById("selectedInfo");
+    const demoLog = document.getElementById("demoLog");
 
     ROBOTS.forEach((r, idx) => {
       const el = document.createElement("div");
       el.className = "robot-item";
       el.innerHTML = `
-        <div class="robot-chip">${r.code}</div>
+        ${makeLogoSvg(r, "robot-logo")}
         <div class="robot-meta">
           <div class="robot-name">${r.name}</div>
           <div class="robot-desc">${r.desc}</div>
         </div>
-        <div class="robot-cost">테스트 ${r.cost}</div>
+        <div class="robot-cost">${r.cost}</div>
       `;
       el.onclick = () => {
         document.querySelectorAll(".robot-item").forEach((c) => c.classList.remove("selected"));
         el.classList.add("selected");
         selectedRobot = r;
-        selectedInfo.textContent = `${r.name} 선택됨 · 테스트 비용: ${r.cost}`;
-        paySummary.textContent = `선택 항목: ${r.name} (${r.cost})`;
-        showToast(`${r.name} 선택 (${r.cost})`);
+        selectedInfo.textContent = `${r.name} 선택됨 · 데모 기준 금액: ${r.cost} (실제 청구 없음)`;
+        paySummary.textContent = `선택 항목: ${r.name} (${r.cost}) · SDK 미연동 데모`;
+        showToast(`${r.name} 선택됨`);
       };
       if (idx === 0) el.click();
       robotList.appendChild(el);
@@ -515,14 +610,16 @@
 
     document.getElementById("payBtn").onclick = () => {
       if (!selectedRobot) return showToast("먼저 로봇을 선택해 주세요.");
-      showToast(`${selectedRobot.name} · ${selectedRobot.cost} 테스트 결제 요청 완료`);
+      const ref = "DEMO-" + Date.now().toString().slice(-6);
+      demoLog.textContent = `[시뮬레이션 완료] ${selectedRobot.name} · ${selectedRobot.cost} · 기록번호 ${ref} (실제 결제 미발생)`;
+      showToast(`데모 시뮬레이션 완료 (${ref})`);
     };
 
     document.getElementById("copyWallet").onclick = async () => {
       const addr = "GDDXKZGAX77BE4J3DELSOXNEPR6NUBCVRJSSYY5I2Q4SJXZ5TNUUPJQC";
       try {
         await navigator.clipboard.writeText(addr);
-        showToast("지갑 주소가 복사되었습니다.");
+        showToast("참조 지갑 주소가 복사되었습니다.");
       } catch {
         showToast("지갑 주소를 직접 복사해 주세요.");
       }
@@ -676,7 +773,7 @@
       chatLog.appendChild(mine);
       const reply = document.createElement("div");
       reply.className = "bubble";
-      reply.textContent = `ASI 삐니: "${text}" 확인했습니다. support@hkwb.world 로도 접수됩니다.`;
+      reply.textContent = `ASI 삐니: "${text}" 확인했습니다. 본 화면은 데모 모드이며 문의는 support@hkwb.world 로 접수됩니다.`;
       chatLog.appendChild(reply);
       chatInput.value = "";
       chatLog.scrollTop = chatLog.scrollHeight;
@@ -686,4 +783,5 @@
   </script>
 </body>
 </html>
+
 
