@@ -34,7 +34,7 @@
     }
     .wrap {
       width: 100%;
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 0 auto;
     }
     .nowrap { white-space: nowrap; }
@@ -76,7 +76,7 @@
     /* Wide PC Layout */
     .pc-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.92fr);
       gap: 16px;
       margin-top: 16px;
       align-items: start;
@@ -106,7 +106,7 @@
       padding: 11px 13px; font-size: 14px; outline: none;
     }
     select { flex: 1; min-width: 170px; }
-    input[type="number"] { width: 120px; text-align: right; }
+    input[type="number"] { width: 130px; text-align: right; }
     input[type="text"] { flex: 1; min-width: 180px; }
 
     .btn {
@@ -133,7 +133,7 @@
     .progress { height: 5px; background: rgba(255, 255, 255, 0.09); border-radius: 999px; overflow: hidden; margin-top: 14px; }
     .progress > i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--cyan), var(--gold)); transition: width 0.2s linear; }
 
-    /* Allocation Strip (UBI 30% / HK Holdings 30% / Infra 40%) */
+    /* Allocation Strip */
     .alloc-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -166,7 +166,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 92px;
+      min-height: 94px;
       position: relative;
       overflow: hidden;
     }
@@ -297,18 +297,18 @@
     .log-box {
       font-size: 12px; color: var(--muted); background: #0b1124;
       border: 1px solid var(--line); border-radius: 12px;
-      padding: 10px 12px; max-height: 160px; overflow-y: auto;
+      padding: 10px 12px; max-height: 165px; overflow-y: auto;
     }
     .log-line { margin-bottom: 4px; }
 
-    /* Drawer */
+    /* Drawer & Grouped Accordions */
     .drawer-backdrop {
       position: fixed; inset: 0; background: rgba(3, 6, 15, 0.76);
       z-index: 60; display: none;
     }
     .drawer-backdrop.open { display: flex; }
     .drawer {
-      width: min(92vw, 480px); height: 100%;
+      width: min(94vw, 520px); height: 100%;
       background: #0c132b; border-right: 1px solid var(--line);
       padding: 18px; overflow-y: auto;
     }
@@ -318,10 +318,39 @@
       background: var(--panel-2); color: var(--muted); border: 0; cursor: pointer;
     }
     .tab.active { background: var(--gold); color: #121521; }
-    .doc-item {
-      background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
-      padding: 10px 12px; margin-bottom: 8px; font-size: 12.5px; line-height: 1.48;
+    .group-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      overflow: hidden;
     }
+    .group-btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      background: var(--panel-2);
+      border: 0;
+      color: var(--gold-2);
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .group-panel {
+      display: none;
+      padding: 10px 12px;
+      background: #0d1530;
+    }
+    .group-panel.open { display: block; }
+    .doc-item {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+      padding: 9px 11px; margin-bottom: 7px; font-size: 12.2px; line-height: 1.48;
+    }
+    .doc-item:last-child { margin-bottom: 0; }
 
     @media (max-width: 900px) {
       .pc-grid { grid-template-columns: 1fr; }
@@ -343,7 +372,7 @@
     </header>
 
     <main class="pc-grid">
-      <!-- Left Column: Rotator, Allocation, 2x5 Grid & Payment -->
+      <!-- Left Column -->
       <div class="pc-col">
         <!-- 5s Rotator + 60-Language Selector -->
         <section class="card">
@@ -380,13 +409,13 @@
         <section class="card">
           <div class="card-head">
             <h2 class="card-title">스마트 빌리지 & 연동망 (2×5 컬러 로고)</h2>
-            <span class="brand-sub">항목 선택 후 결제</span>
+            <span class="brand-sub" id="selectedModuleInfo">선택: 순찰 로봇 (2.00 π)</span>
           </div>
           <div class="grid-2x5" id="grid2x5"></div>
 
           <div class="row" style="margin-top:14px;">
             <select id="payTarget" aria-label="결제 대상"></select>
-            <input type="number" id="payAmount" value="5.0" step="0.5" min="0.5" aria-label="결제 금액" />
+            <input type="number" id="payAmount" value="2.0" step="0.1" min="0.1" aria-label="결제 금액" />
           </div>
           <button class="btn btn-gold btn-full" style="margin-top:10px;" id="payBtn">
             모듈 결제 실행 (π)
@@ -400,7 +429,7 @@
         </section>
       </div>
 
-      <!-- Right Column: ASI Bini Customer Center, Socials, Onion Security & Logs -->
+      <!-- Right Column -->
       <div class="pc-col">
         <!-- ASI Bini Customer Center & YouTube / TikTok -->
         <section class="card">
@@ -409,10 +438,10 @@
             <span class="pill">24시간 안내</span>
           </div>
           <div class="chat-box" id="chatBox">
-            <div class="msg bot">혜공 형님, 삐니입니다. 예금 우대(+2.0%p), UBI 30% 배분, HK 홀딩스 30%, 패턴 잠금이나 MiCA·CLARITY 안내가 필요하시면 바로 물어보세요.</div>
+            <div class="msg bot">혜공 형님, 삐니입니다. 2×5 모듈을 누르시면 결제 금액이 해당 파이 수치로 자동 연동됩니다. 백서 50선(10개×5챕터)과 FAQ 20선(5개×4테마)도 삼선 메뉴에서 깔끔하게 묶어 두었습니다.</div>
           </div>
           <div class="row">
-            <input type="text" id="chatInput" placeholder="예: 예금 이율, UBI 배분, 지갑 연동" aria-label="고객센터 질문 입력" />
+            <input type="text" id="chatInput" placeholder="예: 예금 이율, UBI 배분, 백서 묶음" aria-label="고객센터 질문 입력" />
             <button class="btn btn-gold" id="chatSend">전송</button>
           </div>
           <div class="social-row">
@@ -471,8 +500,8 @@
       </div>
       <div class="tabs" id="drawerTabs">
         <button class="tab active" data-tab="laws">MiCA·CLARITY</button>
-        <button class="tab" data-tab="whitepaper">백서 50</button>
-        <button class="tab" data-tab="faq">FAQ 20</button>
+        <button class="tab" data-tab="whitepaper">백서 50 (10×5)</button>
+        <button class="tab" data-tab="faq">FAQ 20 (5×4)</button>
         <button class="tab" data-tab="terms">이용약관</button>
         <button class="tab" data-tab="privacy">개인정보</button>
         <button class="tab" data-tab="aml">AML/KYC</button>
@@ -482,7 +511,7 @@
   </div>
 
   <script>
-    // 60개국 언어 키 구조 (영문/일문/한문 등 UI 키 호환)
+    // 60개국 언어 키 구조
     const UI_I18N = {
       ko: {
         menuBtn: "메뉴",
@@ -601,7 +630,7 @@
       renderSlide();
     };
 
-    // 2x5 컬러 로고 그리드
+    // 2x5 컬러 로고 그리드 + 클릭 시 결제 금액 자동 동기화
     const MODULES = [
       ["순찰 로봇", 2.0, "야간 순찰·자율 방범", "🛡️", "#38bdf8"],
       ["상점 로봇", 1.5, "공동 배송·생활 물류", "📦", "#f59e0b"],
@@ -616,6 +645,16 @@
     ];
     const grid = document.getElementById("grid2x5");
     const payTarget = document.getElementById("payTarget");
+    const payAmount = document.getElementById("payAmount");
+    const selectedModuleInfo = document.getElementById("selectedModuleInfo");
+
+    function selectModule(idx) {
+      const [name, pi] = MODULES[idx];
+      document.querySelectorAll(".tile").forEach((el, i) => el.classList.toggle("active", i === idx));
+      payTarget.value = String(idx);
+      payAmount.value = pi.toFixed(1);
+      selectedModuleInfo.textContent = `선택: ${name} (${pi.toFixed(2)} π)`;
+    }
 
     MODULES.forEach(([name, pi, desc, icon, color], i) => {
       const btn = document.createElement("button");
@@ -632,8 +671,8 @@
         </div>
       `;
       btn.onclick = () => {
-        document.querySelectorAll(".tile").forEach((el, idx) => el.classList.toggle("active", idx === i));
-        payTarget.value = String(i);
+        selectModule(i);
+        addLog(`모듈 선택: ${name} → 결제 금액 ${pi.toFixed(2)} π 자동 반영`);
       };
       grid.appendChild(btn);
 
@@ -642,6 +681,10 @@
       opt.textContent = `${name} (${pi.toFixed(2)} π)`;
       payTarget.appendChild(opt);
     });
+
+    payTarget.onchange = () => {
+      selectModule(Number(payTarget.value));
+    };
 
     // 로그 & 액션
     const logBox = document.getElementById("logBox");
@@ -652,7 +695,7 @@
       line.textContent = `[${now}] ${msg}`;
       logBox.prepend(line);
     }
-    addLog("HKWB·HK-WEB3 와이드 콘솔 준비 완료");
+    addLog("HKWB·HK-WEB3 콘솔 준비 완료 (모듈별 π 금액 연동)");
 
     let yes = 142, no = 9;
     document.getElementById("voteYes").onclick = () => {
@@ -667,7 +710,7 @@
     };
     document.getElementById("payBtn").onclick = () => {
       const idx = Number(payTarget.value);
-      const amt = Number(document.getElementById("payAmount").value || 0);
+      const amt = Number(payAmount.value || 0);
       addLog(`${MODULES[idx][0]} 결제 요청: ${amt.toFixed(2)} π`);
     };
     document.getElementById("clearLog").onclick = () => { logBox.innerHTML = ""; };
@@ -696,13 +739,13 @@
       if (t.includes("ubi") || t.includes("배분") || t.includes("홀딩스")) {
         return "운영 수익은 주민 UBI 풀 30%, HK 홀딩스 30%, 로봇·유동성 인프라 40%로 분리 정산됩니다.";
       }
+      if (t.includes("백서") || t.includes("faq") || t.includes("묶음")) {
+        return "백서 50선은 10개씩 5개 챕터, FAQ 20선은 5개씩 4개 테마로 삼선 메뉴 안에 묶어 두었습니다.";
+      }
       if (t.includes("이율") || t.includes("예금")) {
         return "HKWB 예금은 기존 은행 기준 대비 +2.0%p 우대 구조이며 중도해지 기준은 2%입니다.";
       }
-      if (t.includes("패턴") || t.includes("qr") || t.includes("보안")) {
-        return "양파 껍질 아코디언을 열어 3×3 패턴을 2회 등록하신 뒤 1회 선긋기로 검증하시면 됩니다.";
-      }
-      return "확인했습니다. 좌상단 ☰ 메뉴에서 MiCA·CLARITY, 백서 50선, FAQ, AML/KYC 원문을 바로 보실 수 있습니다.";
+      return "상점 로봇(1.5 π) 등 모듈을 누르면 결제 금액이 자동으로 바뀌며, 좌상단 ☰ 메뉴에서 원문을 확인하실 수 있습니다.";
     }
     document.getElementById("chatSend").onclick = () => {
       const q = chatInput.value.trim();
@@ -846,24 +889,70 @@
       addLog("패턴 초기화 완료");
     };
 
-    // 좌상단 삼선 거버넌스 서랍
+    // 좌상단 삼선 거버넌스 서랍 (백서 50선: 10개×5챕터, FAQ 20선: 5개×4테마)
+    const WP_CHAPTERS = [
+      "제1장 · 분산 거버넌스 & 비수탁 원칙 (01~10)",
+      "제2장 · UBI 30% & HK 홀딩스 30% 배분 (11~20)",
+      "제3장 · 2×5 로봇·에너지·의료 연동 (21~30)",
+      "제4장 · MiCA·CLARITY 법제 & 트래블 룰 (31~40)",
+      "제5장 · 감사·장애복구·장기 확장 (41~50)"
+    ];
+    const FAQ_THEMES = [
+      "테마 1 · 예금 우대(+2.0%p) & 중도해지 (01~05)",
+      "테마 2 · 모듈 결제 & 자동 금액 연동 (06~10)",
+      "테마 3 · 3×3 패턴 잠금 & QR 보안 (11~15)",
+      "테마 4 · AML/KYC & 주민 투표 (16~20)"
+    ];
+
+    function buildGroupedAccordion(titles, prefix, perGroup, descText) {
+      return titles.map((title, gIdx) => {
+        const start = gIdx * perGroup;
+        const items = Array.from({ length: perGroup }, (_, i) => {
+          const num = String(start + i + 1).padStart(2, "0");
+          return `<div class="doc-item"><b>${prefix} ${num}</b>: ${descText}</div>`;
+        }).join("");
+        return `
+          <div class="group-card">
+            <button class="group-btn" type="button" data-group-toggle>
+              <span>${title}</span>
+              <span>${gIdx === 0 ? "▲" : "▼"}</span>
+            </button>
+            <div class="group-panel ${gIdx === 0 ? "open" : ""}">${items}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
     const DOCS = {
       laws: [
         "<b>EU MiCA 통과 요건</b>: 1:1 준비금 분리 예치, 독립 감사, 백서 공시, 발행인 인가 및 트래블 룰 준수.",
         "<b>미국 CLARITY 인프라 규정</b>: 디지털 상품/결제 스테이블코인 구분, 상시 장부 대사, 제재·자금세탁 통제.",
         "<b>한국·글로벌 정합성</b>: VASP 기준 신원 확인, 이상거래 모니터링 및 FIU/STR 보고 체계."
-      ],
-      whitepaper: Array.from({ length: 50 }, (_, i) => `<b>백서 ${String(i + 1).padStart(2, "0")}선</b>: HKWB 분산 거버넌스, UBI 30% 수익 분배 알고리즘 및 10대 스마트 빌리지 연동 규격.`),
-      faq: Array.from({ length: 20 }, (_, i) => `<b>FAQ ${String(i + 1).padStart(2, "0")}</b>: HKWB 예금 우대(+2.0%p), 로봇 결제, 법제 통과 요건 및 이용 안내.`),
-      terms: ["<b>이용약관 조항</b>: 비수탁 원칙, 서비스 이용 자격, 중도해지(2%) 기준, 기술적 면책 및 책임 한계."],
-      privacy: ["<b>개인정보 처리방침</b>: 최소 수집 원칙, 암호화 저장, 열람·정정·삭제 권리 및 위탁 관리 조항."],
-      aml: ["<b>AML / KYC 절차</b>: 고객확인제도(CDD/EDD), PEP 및 제재 리스트 대조, 의심거래 탐지 및 기록 보관."]
+      ].map(x => `<div class="doc-item">${x}</div>`).join(""),
+      whitepaper: buildGroupedAccordion(
+        WP_CHAPTERS, "백서", 10,
+        "HKWB 분산 거버넌스, UBI 30% 수익 분배 알고리즘 및 스마트 빌리지 연동 규격."
+      ),
+      faq: buildGroupedAccordion(
+        FAQ_THEMES, "FAQ", 5,
+        "HKWB 예금 우대(+2.0%p), 로봇 결제, 법제 통과 요건 및 이용 안내."
+      ),
+      terms: [
+        "<b>이용약관 조항</b>: 비수탁 원칙, 서비스 이용 자격, 중도해지(2%) 기준, 기술적 면책 및 책임 한계."
+      ].map(x => `<div class="doc-item">${x}</div>`).join(""),
+      privacy: [
+        "<b>개인정보 처리방침</b>: 최소 수집 원칙, 암호화 저장, 열람·정정·삭제 권리 및 위탁 관리 조항."
+      ].map(x => `<div class="doc-item">${x}</div>`).join(""),
+      aml: [
+        "<b>AML / KYC 절차</b>: 고객확인제도(CDD/EDD), PEP 및 제재 리스트 대조, 의심거래 탐지 및 기록 보관."
+      ].map(x => `<div class="doc-item">${x}</div>`).join("")
     };
+
     const backdrop = document.getElementById("drawerBackdrop");
     const drawerContent = document.getElementById("drawerContent");
     function renderTab(key) {
       document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === key));
-      drawerContent.innerHTML = DOCS[key].map(item => `<div class="doc-item">${item}</div>`).join("");
+      drawerContent.innerHTML = DOCS[key];
     }
     renderTab("laws");
     document.getElementById("openDrawer").onclick = () => backdrop.classList.add("open");
@@ -873,6 +962,14 @@
       const btn = e.target.closest(".tab");
       if (btn) renderTab(btn.dataset.tab);
     });
+    drawerContent.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-group-toggle]");
+      if (!btn) return;
+      const panel = btn.nextElementSibling;
+      const open = panel.classList.toggle("open");
+      btn.lastElementChild.textContent = open ? "▲" : "▼";
+    });
   </script>
 </body>
 </html>
+
