@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HKWB · Web3 디지털 뱅크</title>
+  <title>HK-WEB3 · 디지털 뱅크 (HKWB)</title>
   <script>
     (function loadPiSdkSafely() {
-      window.__HKWB_PI_SDK_READY__ = false;
+      window.__HK_WEB3_PI_READY__ = false;
       const script = document.createElement("script");
       script.src = "https://sdk.minepi.com/pi-sdk.js";
       script.async = true;
@@ -14,14 +14,14 @@
         if (window.Pi && typeof window.Pi.init === "function") {
           try {
             window.Pi.init({ version: "2.0", sandbox: false });
-            window.__HKWB_PI_SDK_READY__ = true;
-          } catch (e) {
-            window.__HKWB_PI_SDK_READY__ = false;
+            window.__HK_WEB3_PI_READY__ = true;
+          } catch (err) {
+            window.__HK_WEB3_PI_READY__ = false;
           }
         }
       };
       script.onerror = function () {
-        window.__HKWB_PI_SDK_READY__ = false;
+        window.__HK_WEB3_PI_READY__ = false;
       };
       document.head.appendChild(script);
     })();
@@ -50,6 +50,7 @@
       transition: background 0.8s ease;
     }
 
+    /* 상단 헤더: 왼쪽 삼선 메뉴, 오른쪽 끝 언어 선택 */
     header {
       position: sticky; top: 0; z-index: 40;
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -82,6 +83,7 @@
       cursor: pointer; min-width: 176px; box-shadow: 0 0 12px rgba(139, 92, 246, 0.25);
     }
 
+    /* 삼선 드로어 */
     .drawer-backdrop {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); display: none; z-index: 60;
     }
@@ -144,6 +146,7 @@
     .stat-label { font-size: 13px; color: var(--text-muted); margin-bottom: 6px; }
     .stat-value { font-size: 22px; font-weight: 800; color: var(--accent-1); text-shadow: 0 0 12px var(--accent-glow); }
 
+    /* 스마트 빌리지 2x5 그리드 */
     .grid-2x5 {
       display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-bottom: 26px;
     }
@@ -161,6 +164,7 @@
     .tile-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; color: #ffffff; }
     .tile-desc { font-size: 12px; color: var(--text-muted); line-height: 1.35; }
 
+    /* 50:50 보안 아코디언 */
     .accordion-box {
       border-radius: 20px; background: var(--card-bg); border: 1px solid var(--border-color);
       box-shadow: 0 0 20px var(--accent-glow); overflow: hidden; margin-bottom: 24px;
@@ -196,6 +200,7 @@
     .tab-content.active { display: block; }
     .status-note { font-size: 13px; color: var(--text-muted); margin-top: 8px; }
 
+    /* 고객센터 ASI 삐니 & 소셜 링크 */
     .support-box {
       padding: 20px; border-radius: 18px; background: var(--card-bg);
       border: 1px solid var(--border-color); box-shadow: 0 0 20px var(--accent-glow); margin-bottom: 20px;
@@ -233,8 +238,8 @@
     <div class="header-left">
       <button class="hamburger-btn" id="openDrawerBtn" aria-label="메뉴">☰</button>
       <div>
-        <div class="brand-title">HKWB</div>
-        <div class="brand-sub" data-i18n="brandSub">Web3 디지털 뱅크 · hkwb.world</div>
+        <div class="brand-title">HK-WEB3</div>
+        <div class="brand-sub" data-i18n="brandSub">HKWB 디지털 뱅크 · hkwb.world</div>
       </div>
     </div>
     <div class="header-right">
@@ -250,7 +255,7 @@
     </div>
     <details class="doc-item">
       <summary>백서 (Whitepaper)</summary>
-      <p>HKWB는 Web2 HK-BANK(4~23%) 대비 2% 상향된 6~25% 기간별 예치 구조와 8대 분산 연동망 투명 원장을 결합한 Web3 디지털 뱅킹 콘솔입니다.</p>
+      <p>HK-WEB3(HKWB)는 HK-BANK(4~23%) 대비 2% 상향된 6~25% 기간별 예치 구조와 8대 분산 연동망 투명 원장을 결합한 디지털 뱅킹 콘솔입니다.</p>
     </details>
     <details class="doc-item" open>
       <summary>FAQ 20선 (자주 묻는 질문)</summary>
@@ -277,9 +282,9 @@
   <main>
     <section class="hero">
       <div>
-        <h1 data-i18n="heroTitle">혜공 형님, HKWB 디지털 뱅킹 콘솔</h1>
+        <h1 data-i18n="heroTitle">혜공 형님, HK-WEB3 디지털 뱅킹 콘솔</h1>
         <p data-i18n="heroDesc">
-          어르신도 쉽게 이해하는 8대 분산 연동망, 5초마다 한 가지씩 색상·밝기가 바뀌는 5단계 자동 데모, 그리고 50:50 QR·패턴 선긋기 보안을 한 화면에 담았습니다.
+          8대 분산 연동망, 5초마다 색상·밝기가 바뀌는 5단계 자동 데모, 50:50 QR·패턴 선긋기 보안을 한 화면에 담았습니다.
         </p>
       </div>
       <div class="demo-controls">
@@ -344,7 +349,7 @@
     <section class="support-box">
       <h2 data-i18n="dashHeading">고객센터 ASI 삐니</h2>
       <div class="chat-log" id="chatLog">
-        <div><strong>ASI 삐니:</strong> 안녕하세요 혜공 형님! Pi SDK는 자동 로더와 안전 폴백으로 묶어 두어서 없어도 화면이 멈추지 않습니다.</div>
+        <div><strong>ASI 삐니:</strong> 안녕하세요 혜공 형님! HK-WEB3 콘솔이 준비되었습니다. SDK가 없어도 화면과 보안 기능은 그대로 동작합니다.</div>
       </div>
       <form class="chat-row" id="chatForm">
         <input type="text" id="chatInput" placeholder="궁금한 점을 입력하세요..." />
@@ -361,14 +366,14 @@
 
     <footer>
       <div><a href="mailto:support@hkwb.world">support@hkwb.world</a></div>
-      <div>© 2026 HKWB · ljw2358.github.io/HKWB</div>
+      <div>© 2026 HK-WEB3 (HKWB) · ljw2358.github.io/HKWB</div>
     </footer>
   </main>
 
   <script>
     const FAQ_20 = [
-      ["1. HKWB는 어떤 서비스인가요?", "Web2 HK-BANK 기반에 Pi SDK 연동과 8대 분산 연동망 투명 원장을 결합한 Web3 디지털 뱅킹 콘솔입니다."],
-      ["2. SDK가 없어도 열리나요?", "네. 외부 Pi SDK 로드가 막히거나 없어도 안전 폴백으로 화면과 보안 UI가 정상 작동합니다."],
+      ["1. HK-WEB3는 어떤 서비스인가요?", "HK-BANK 기반에 8대 분산 연동망 투명 원장과 보안 UI를 결합한 디지털 뱅킹 콘솔입니다."],
+      ["2. SDK가 없어도 열리나요?", "네. 외부 SDK가 없거나 차단되어도 안전 폴백으로 화면과 보안 UI가 정상 작동합니다."],
       ["3. 중도 해지 수수료는 얼마인가요?", "약정 기간 전 해지 시 2% 중도 해지 기준이 적용됩니다."],
       ["4. 비밀구절을 입력하나요?", "절대 입력하지 않습니다."],
       ["5. 6단계 본인확인은 무엇인가요?", "얼굴 인식·신분증 대조 등 다단계 보안 절차입니다."],
@@ -379,7 +384,7 @@
       ["10. 패턴락 방식은?", "3×3 노드 위를 드래그해 선을 긋는 방식입니다."],
       ["11. QR 코드는 어디 있나요?", "50:50 아코디언 탭에서 전환합니다."],
       ["12. 순이익 30% 기준은?", "HK 홀딩스 정책에 따라 관리됩니다."],
-      ["13. HK-BANK와 차이는?", "Pi SDK·온체인 검증 결합 여부입니다."],
+      ["13. HK-BANK와 차이는?", "온체인 검증 및 다국어·보안 콘솔 결합 여부입니다."],
       ["14. HK-NEXUS 연동은?", "30g 스마트글래스·자율 장보기 콘셉트와 연결됩니다."],
       ["15. GitHub Pages 배포는?", "단일 index.html로 바로 올릴 수 있습니다."],
       ["16. Pi Browser 외 접속은?", "UI·데모는 열리며 실제 서명은 Pi Browser가 필요합니다."],
@@ -411,12 +416,12 @@
       ["hy", "Հայերեն"], ["az", "Azərbaycan"], ["kk", "Қазақ тілі"], ["uz", "Oʻzbek"], ["mn", "Монгол"]
     ];
     const BASE_I18N = {
-      ko: { menuBtn: "규정 및 안내 문서", brandSub: "Web3 디지털 뱅크 · hkwb.world", walletDisconnected: "지갑 연결 상태", connectPi: "Pi 지갑 연동", heroTitle: "혜공 형님, HKWB 디지털 뱅킹 콘솔", heroDesc: "어르신도 쉽게 이해하는 8대 분산 연동망, 5초마다 한 가지씩 색상·밝기가 바뀌는 5단계 자동 데모, 그리고 50:50 QR·패턴 선긋기 보안을 한 화면에 담았습니다.", whatDeposit: "기간별 예치(6~25%)", whatPost: "8대 분산 연동망", verifyLedger: "투명 원장 검증", dashHeading: "고객센터 ASI 삐니", totalAssetLabel: "총 예치·운용 자산" },
-      en: { menuBtn: "Policies & Docs", brandSub: "Web3 Digital Bank · hkwb.world", walletDisconnected: "Wallet Status", connectPi: "Connect Pi", heroTitle: "HKWB Digital Banking Console", heroDesc: "8 linked distributed networks, a 5-second 5-step color/brightness auto demo, and 50:50 QR + line-drawing pattern security.", whatDeposit: "Term Deposits (6–25%)", whatPost: "8 Linked Networks", verifyLedger: "Ledger Verification", dashHeading: "ASI Bini Support", totalAssetLabel: "Total Assets" },
-      ja: { menuBtn: "規約・案内文書", brandSub: "Web3デジタルバンク · hkwb.world", walletDisconnected: "ウォレット状態", connectPi: "Pi連携", heroTitle: "HKWB デジタルバンキング", heroDesc: "8つの分散連携網、5秒ごとの5段階色・明るさデモ、QRと線描きパターン認証を統合しました。", whatDeposit: "定期預金 (6〜25%)", whatPost: "8大分散連携網", verifyLedger: "透明台帳照合", dashHeading: "カスタマー ASI ピーニ", totalAssetLabel: "総資産" }
+      ko: { menuBtn: "규정 및 안내 문서", brandSub: "HKWB 디지털 뱅크 · hkwb.world", walletDisconnected: "지갑 연결 상태", connectPi: "Pi 지갑 연동", heroTitle: "혜공 형님, HK-WEB3 디지털 뱅킹 콘솔", heroDesc: "8대 분산 연동망, 5초마다 색상·밝기가 바뀌는 5단계 자동 데모, 50:50 QR·패턴 선긋기 보안을 한 화면에 담았습니다.", whatDeposit: "기간별 예치(6~25%)", whatPost: "8대 분산 연동망", verifyLedger: "투명 원장 검증", dashHeading: "고객센터 ASI 삐니", totalAssetLabel: "총 예치·운용 자산" },
+      en: { menuBtn: "Policies & Docs", brandSub: "HK-WEB3 Digital Bank · hkwb.world", walletDisconnected: "Wallet Status", connectPi: "Connect Pi", heroTitle: "HK-WEB3 Digital Banking Console", heroDesc: "8 linked distributed networks, a 5-second 5-step color/brightness auto demo, and 50:50 QR + line-drawing pattern security.", whatDeposit: "Term Deposits (6–25%)", whatPost: "8 Linked Networks", verifyLedger: "Ledger Verification", dashHeading: "ASI Bini Support", totalAssetLabel: "Total Assets" },
+      ja: { menuBtn: "規約・案内文書", brandSub: "HK-WEB3デジタルバンク · hkwb.world", walletDisconnected: "ウォレット状態", connectPi: "Pi連携", heroTitle: "HK-WEB3 デジタルバンキング", heroDesc: "8つの分散連携網、5秒ごとの5段階色・明るさデモ、QRと線描きパターン認証を統合しました。", whatDeposit: "定期預金 (6〜25%)", whatPost: "8大分散連携網", verifyLedger: "透明台帳照合", dashHeading: "カスタマー ASI ピーニ", totalAssetLabel: "総資産" }
     };
     const I18N = {};
-    LANG_LIST.forEach(([code, label]) => { I18N[code] = BASE_I18N[code] || { ...BASE_I18N.en, brandSub: `HKWB · ${label}` }; });
+    LANG_LIST.forEach(([code, label]) => { I18N[code] = BASE_I18N[code] || { ...BASE_I18N.en, brandSub: `HK-WEB3 · ${label}` }; });
     const langSelect = document.getElementById("langSelect");
     LANG_LIST.forEach(([code, label]) => {
       const opt = document.createElement("option");
@@ -430,9 +435,9 @@
       });
       document.documentElement.lang = code;
       document.documentElement.dir = ["ar", "he", "fa", "ur"].includes(code) ? "rtl" : "ltr";
-      localStorage.setItem("hkwb_lang", code);
+      localStorage.setItem("hk_web3_lang", code);
     }
-    const savedLang = localStorage.getItem("hkwb_lang") || "ko";
+    const savedLang = localStorage.getItem("hk_web3_lang") || "ko";
     langSelect.value = I18N[savedLang] ? savedLang : "ko";
     applyLanguage(langSelect.value);
     langSelect.addEventListener("change", (e) => applyLanguage(e.target.value));
@@ -630,8 +635,9 @@
       const input = document.getElementById("chatInput");
       const msg = input.value.trim(); if (!msg) return;
       appendChat("혜공 형님", msg); input.value = "";
-      appendChat("ASI 삐니", "확인했습니다. SDK가 없어도 화면과 보안 기능은 그대로 동작합니다.");
+      appendChat("ASI 삐니", "확인했습니다. HK-WEB3 화면과 보안 기능은 그대로 동작합니다.");
     });
   </script>
 </body>
 </html>
+
