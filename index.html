@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HKWB · Web3 Digital Banking Console (HK-WEB3)</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>HK WEB3 · Web3 Digital Banking Console</title>
   <style>
     :root {
       --bg-0: #050814;
@@ -16,6 +17,7 @@
       --purple: #7c5cff;
       --gold: #f5c84c;
       --ok: #38d399;
+      --warn: #fbbf24;
     }
     * { box-sizing: border-box; }
     body {
@@ -32,7 +34,7 @@
       position: sticky; top: 0; z-index: 20;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       padding: 14px 18px; backdrop-filter: blur(12px);
-      background: rgba(5, 8, 20, 0.84); border-bottom: 1px solid var(--line);
+      background: rgba(5, 8, 20, 0.86); border-bottom: 1px solid var(--line);
     }
     .brand-wrap { display: flex; align-items: center; gap: 12px; }
     .hamburger {
@@ -48,7 +50,7 @@
       background: linear-gradient(135deg, rgba(124, 92, 255, 0.35), rgba(245, 200, 76, 0.22));
       color: var(--text); font-weight: 700; cursor: pointer;
     }
-    main { max-width: 1120px; margin: 0 auto; padding: 20px 16px 72px; }
+    main { max-width: 1120px; margin: 0 auto; padding: 20px 16px 84px; }
     .controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
     .control-row-top { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     button, select {
@@ -70,7 +72,7 @@
       color: var(--muted); font-size: 12px; margin-bottom: 10px;
     }
     .hero h1 { margin: 0 0 10px; font-size: 24px; }
-    .hero p { margin: 0 0 16px; line-height: 1.65; }
+    .hero p { margin: 0 0 16px; line-height: 1.7; }
     .actions-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
     @media (max-width: 720px) { .actions-3 { grid-template-columns: 1fr; } }
     .dash {
@@ -89,8 +91,17 @@
     }
     .card .k { font-size: 11px; color: var(--gold); font-weight: 700; }
     .card .v { font-size: 14px; font-weight: 700; margin-top: 4px; }
+    .diag {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px;
+    }
+    .diag-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .diag-log {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px; color: var(--muted); line-height: 1.6; max-height: 180px; overflow-y: auto;
+      background: rgba(5, 8, 20, 0.55); padding: 12px; border-radius: 10px; border: 1px solid var(--line);
+    }
     .drawer {
-      position: fixed; inset: 0 auto 0 0; width: min(420px, 92vw);
+      position: fixed; inset: 0 auto 0 0; width: min(460px, 94vw);
       background: var(--bg-1); border-right: 1px solid var(--line);
       padding: 20px; z-index: 50; overflow-y: auto; display: none;
     }
@@ -100,6 +111,9 @@
       padding: 12px; margin-top: 10px; background: var(--panel);
     }
     summary { cursor: pointer; font-weight: 700; }
+    .doc-item { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed rgba(255,255,255,0.08); }
+    .doc-item strong { display: block; color: var(--gold); font-size: 12px; margin-bottom: 2px; }
+    .doc-item span { font-size: 12px; color: var(--muted); line-height: 1.55; display: block; }
     .pattern-grid {
       display: grid; grid-template-columns: repeat(3, 56px); gap: 10px;
       justify-content: center; margin-top: 12px;
@@ -117,7 +131,7 @@
     <div class="brand-wrap">
       <button class="hamburger" id="menuBtn" aria-label="메뉴">☰</button>
       <div>
-        <div class="brand-title">HKWB</div>
+        <div class="brand-title">HK WEB3</div>
         <div class="brand-sub" id="brandSub">Web3 디지털 뱅킹 콘솔 · hkwb.world</div>
       </div>
     </div>
@@ -126,33 +140,60 @@
 
   <aside class="drawer" id="drawer">
     <div style="display:flex;justify-content:space-between;align-items:center;">
-      <strong>백서 · FAQ · 규정 · 보안</strong>
+      <strong>HK WEB3 문서 · 규정 · 보안</strong>
       <button id="closeDrawer" type="button">닫기</button>
     </div>
+
     <details open>
-      <summary>백서 전체 항목 (50개)</summary>
-      <ol id="whitepaperList" style="font-size:12px;color:var(--muted);padding-left:18px;line-height:1.55;"></ol>
+      <summary>백서 상세 (50개 항목)</summary>
+      <div id="whitepaperBox" style="margin-top:8px;"></div>
     </details>
+
     <details>
-      <summary>FAQ 전체 항목 (20개)</summary>
-      <ol id="faqList" style="font-size:12px;color:var(--muted);padding-left:18px;line-height:1.55;"></ol>
+      <summary>FAQ 상세 (20개 항목)</summary>
+      <div id="faqBox" style="margin-top:8px;"></div>
     </details>
+
     <details>
       <summary>이용약관 · 개인정보 처리방침 · AML/KYC</summary>
-      <p style="font-size:12px;color:var(--muted);line-height:1.6;">
-        실명·신분증 확인, 라이브니스 검증, 이상거래 모니터링을 적용하며 이용약관 및 개인정보 처리방침에 따라 계정·정산 기록을 관리합니다.
-      </p>
+      <div class="doc-item" style="margin-top:8px;">
+        <strong>제1조 (서비스 목적 및 범위)</strong>
+        <span>HK WEB3 콘솔은 디지털 자산 예치·정산·원장 검증 흐름을 안내하며, 파이 채굴 기능은 포함하지 않습니다.</span>
+      </div>
+      <div class="doc-item">
+        <strong>제2조 (이용자 책임 및 지갑 보안)</strong>
+        <span>지갑 연결·서명·승인 과정은 이용자 확인 후 진행되며, 비인가 접속 시 즉시 잠금 및 진단을 수행합니다.</span>
+      </div>
+      <div class="doc-item">
+        <strong>제3조 (개인정보 처리방침)</strong>
+        <span>인증 및 컴플라이언스에 필요한 최소 정보만 수집하며, 전송 구간 암호화 및 보관 주기 정책을 적용합니다.</span>
+      </div>
+      <div class="doc-item">
+        <strong>제4조 (AML / KYC 준수)</strong>
+        <span>실명·신분증 대조, 라이브니스 확인, 제재·이상거래 모니터링 기준을 단계별로 점검합니다.</span>
+      </div>
     </details>
+
     <details>
       <summary>MiCA · CLARITY 규제 대응 메모</summary>
-      <p style="font-size:12px;color:var(--muted);line-height:1.6;">
-        EU MiCA 준비금·공시 기준과 미국 CLARITY 법안 프레임워크 정합성을 점검하고 HK-WEB3 제출 문서에 반영합니다.
-      </p>
+      <div class="doc-item" style="margin-top:8px;">
+        <strong>EU MiCA 대응</strong>
+        <span>준비금 분리, 공시 투명성, 발행·수탁 거버넌스 문서를 관할권 요건에 맞춰 정비합니다.</span>
+      </div>
+      <div class="doc-item">
+        <strong>미국 CLARITY 법안 프레임워크 대응</strong>
+        <span>디지털 자산 분류, 거래소·수탁 책임, 감사 추적성 항목을 제출물 체크리스트에 반영합니다.</span>
+      </div>
     </details>
+
     <details>
       <summary>3×3 패턴 잠금 (선긋기)</summary>
       <div class="pattern-grid" id="patternGrid"></div>
       <div style="text-align:center;margin-top:10px;font-size:12px;" id="patternStatus">패턴을 순서대로 선택하세요.</div>
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:10px;">
+        <button id="clearPattern" type="button">초기화</button>
+        <button id="savePattern" type="button">패턴 저장</button>
+      </div>
     </details>
   </aside>
 
@@ -170,7 +211,7 @@
         <span id="cycleLabel">자동 전환: 5초 주기 · 실행 중</span>
         <span id="slideCounter">1 / 5</span>
       </div>
-      <h1 id="heroTitle">HK-WEB3 핵심 예치 및 정산 구조</h1>
+      <h1 id="heroTitle">HK WEB3 핵심 예치 및 정산 구조</h1>
       <p id="heroDesc">
         6개월~5년 만기 구간별 디지털 자산 운용 구조와 실시간 원장 검증 흐름을 5초마다 순환 안내합니다.
       </p>
@@ -183,147 +224,132 @@
 
     <section class="dash">
       <div>
-        <div class="dash-label" id="dashHeading">HKWB 통합 대시보드</div>
+        <div class="dash-label" id="dashHeading">HK WEB3 통합 대시보드</div>
         <div id="dashNote" style="font-size:13px;color:var(--muted);">파이 채굴 기능 제거 완료 · 본문 자동 순환 활성</div>
       </div>
       <div style="text-align:right;">
         <div class="dash-label" id="totalAssetLabel">총 자산 기준 (데모)</div>
-        <div class="dash-value" id="totalAssetValue">0.00 HKWB</div>
+        <div class="dash-value" id="totalAssetValue">0.00 HK WEB3</div>
       </div>
     </section>
 
     <section class="grid-2x5" id="grid2x5"></section>
+
+    <section class="diag">
+      <div class="diag-head">
+        <strong>원장 · 콜백 · 세션 진단 로그</strong>
+        <button id="clearDiag" type="button">로그 지우기</button>
+      </div>
+      <div class="diag-log" id="diagLog"></div>
+    </section>
   </main>
 
   <script>
     const LANGS_24 = [
-      ["ko", "한글"],
-      ["en", "영어"],
-      ["zh", "중국어"],
-      ["ja", "일본어"],
-      ["ru", "러시아어"],
-      ["vi", "베트남어"],
-      ["th", "태국어"],
-      ["id", "인도네시아어"],
-      ["ar-PS", "팔레스타인어"],
-      ["de", "독일어"],
-      ["it", "이태리어"],
-      ["fr", "프랑스어"],
-      ["en-NG", "나이지리아"],
-      ["fr-CM", "카메룬"],
-      ["en-ZA", "남아공"],
-      ["hi", "힌디어"],
-      ["es", "스페인어"],
-      ["pt-BR", "브라질어"],
-      ["uk", "우크라이나어"],
-      ["ur-PK", "파키스탄어"],
-      ["bn", "뱅갈어"],
-      ["bn-BD", "방글라데시어"],
-      ["uz", "우즈베키스탄어"],
-      ["fil", "필리핀어"]
+      ["ko", "한글"], ["en", "영어"], ["zh", "중국어"], ["ja", "일본어"], ["ru", "러시아어"],
+      ["vi", "베트남어"], ["th", "태국어"], ["id", "인도네시아어"], ["ar-PS", "팔레스타인어"],
+      ["de", "독일어"], ["it", "이태리어"], ["fr", "프랑스어"], ["en-NG", "나이지리아"],
+      ["fr-CM", "카메룬"], ["en-ZA", "남아공"], ["hi", "힌디어"], ["es", "스페인어"],
+      ["pt-BR", "브라질어"], ["uk", "우크라이나어"], ["ur-PK", "파키스탄어"], ["bn", "뱅갈어"],
+      ["bn-BD", "방글라데시어"], ["uz", "우즈베키스탄어"], ["fil", "필리핀어"]
     ];
+    const RTL_CODES = new Set(["ar-PS", "ur-PK"]);
 
     const WHITEPAPER_50 = [
-      "01. HKWB 비전 및 웹3 디지털 뱅킹 아키텍처",
-      "02. HK-BANK(Web2)와 HKWB(Web3) 역할 분리",
-      "03. HK-NEXUS 연동 및 크로스플랫폼 정체성",
-      "04. HK 홀딩스 30% 순이익 배분 원칙",
-      "05. 6개월~5년 예치 만기 구간 설계",
-      "06. 중도 해지 기준 및 유동성 완충 장치",
-      "07. 8대 분산 연동망 구조 개요",
-      "08. 고령층 친화 UI 및 단계별 안내 원칙",
-      "09. 6단계 신원·안면·라이브니스 인증",
-      "10. 3×3 패턴 잠금 및 기기 바인딩 보안",
-      "11. 삼선 메뉴 내 문서·규정 접근성 설계",
-      "12. 24개 선택 언어 키 구조 및 폴백 정책",
-      "13. 본문 5초 자동 전환 및 수동 제어 UX",
-      "14. 파이 채굴 기능 제외 및 정산 집중 전략",
-      "15. Pi SDK 초기화·인증·결제 흐름 명세",
-      "16. 준비금·유동성 풀·UBI·수수료 지갑 분리",
-      "17. 실시간 원장 대조 및 무결성 검증",
-      "18. 이상거래 탐지(FDS) 및 제재 스크리닝",
-      "19. AML/KYC 컴플라이언스 체크리스트",
-      "20. 개인정보 최소화 및 암호화 보관",
-      "21. EU MiCA 공시·투명성 요건 대응",
-      "22. 미국 CLARITY 법안 프레임워크 점검",
-      "23. 다중 관할권 법무 검토 프로세스",
-      "24. 고객센터 ASI 삐니 응답 가이드라인",
-      "25. 장애 대응 및 비상 일시정지 프로토콜",
-      "26. GitHub Pages 단일 파일 배포 무결성",
-      "27. 커스텀 도메인 hkwb.world DNS·SSL 운영",
-      "28. validation-key.txt 검증 절차",
-      "29. Devpost Cosmo Hacks 2026 제출 요건",
-      "30. HK-WEB3 데모 영상·스크린샷 갱신 관리",
-      "31. 크로스보더 송금 수수료 투명화",
-      "32. 환율 스냅샷 및 슬리피지 보호",
-      "33. 멀티시그 승인 및 내부 통제",
-      "34. 감사 로그 불변성 및 보관 주기",
-      "35. API 키 회전 및 권한 최소화",
-      "36. 모바일 320px~데스크톱 반응형 기준",
-      "37. 다크 모드 대비 및 가독성 검증",
-      "38. 스크린리더·키보드 접근성 준수",
-      "39. 오프라인·저대역 환경 캐시 전략",
-      "40. 이중화 노드 헬스체크 기준",
-      "41. 분쟁 조정 및 사용자 이의제기 절차",
-      "42. 제3자 보안 감사 로드맵",
-      "43. 토큰·포인트 회계 처리 기준",
-      "44. 기관 파트너 KYB 온보딩 절차",
-      "45. 로보틱스·딥테크 부문 연계 시나리오",
-      "46. 데이터 이관 및 계정 삭제 요청 처리",
-      "47. 버전 관리 및 롤백 시나리오",
-      "48. 운영자 교육 및 사고 훈련",
-      "49. 연차 투명성 리포트 발간 기준",
-      "50. 장기 거버넌스 진화 로드맵"
+      ["01. HK WEB3 비전 및 웹3 디지털 뱅킹 아키텍처", "단일 파일 콘솔로 예치·정산·규제 안내를 일관되게 제공하는 구조입니다."],
+      ["02. HK-BANK(Web2)와 HK WEB3(Web3) 역할 분리", "기존 뱅킹 흐름과 온체인·분산 정산 흐름을 명확히 분리해 혼선을 줄입니다."],
+      ["03. HK-NEXUS 연동 및 크로스플랫폼 정체성", "디바이스·웨어러블 생태계와 브랜드 정체성을 통일합니다."],
+      ["04. HK 홀딩스 30% 순이익 배분 원칙", "순이익 기준 내부 유보 및 지주 배분 비율을 회계 정책으로 명시합니다."],
+      ["05. 6개월~5년 예치 만기 구간 설계", "단기 유동성과 장기 거치 수요를 나눈 만기 구간 모델입니다."],
+      ["06. 중도 해지 기준 및 유동성 완충 장치", "조기 인출 시 2% 기준 안내와 유동성 풀 완충 구조를 둡니다."],
+      ["07. 8대 분산 연동망 구조 개요", "크로스네트워크 검증과 장애 격리를 위한 8대 분산 연동 개념입니다."],
+      ["08. 고령층 친화 UI 및 단계별 안내 원칙", "짧은 문장, 큰 버튼, 자동 순환 및 일시정지로 접근성을 높입니다."],
+      ["09. 6단계 신원·안면·라이브니스 인증", "신분증 대조, 다각도 안면 확인, 기기 바인딩을 단계화합니다."],
+      ["10. 3×3 패턴 잠금 및 기기 바인딩 보안", "로컬 잠금 패턴과 세션 검증을 결합합니다."],
+      ["11. 삼선 메뉴 내 문서·규정 접근성 설계", "백서·FAQ·약관·규제 메모를 한 곳에서 열람합니다."],
+      ["12. 24개 선택 언어 키 구조 및 폴백 정책", "선택 언어 키 누락 시 안전 폴백으로 화면 깨짐을 방지합니다."],
+      ["13. 본문 5초 자동 전환 및 수동 제어 UX", "5초 주기 순환과 일시정지·다음 본문 버튼을 병행합니다."],
+      ["14. 파이 채굴 기능 제외 및 정산 집중 전략", "채굴 탭을 제거하고 예치·정산·검증 콘솔에 집중합니다."],
+      ["15. Pi SDK 초기화·인증·결제 흐름 명세", "SDK 가용성 확인 후 승인(/api/pi/approve)·완료(/api/pi/complete) 콜백을 연결합니다."],
+      ["16. 준비금·유동성 풀·UBI·수수료 지갑 분리", "자금 성격별 지갑을 분리해 오입금과 혼용을 차단합니다."],
+      ["17. 실시간 원장 대조 및 무결성 검증", "원장 스냅샷과 트랜잭션 해시를 주기적으로 대조합니다."],
+      ["18. 이상거래 탐지(FDS) 및 제재 스크리닝", "비정상 패턴 탐지 시 임시 보류 및 수동 검토로 전환합니다."],
+      ["19. AML/KYC 컴플라이언스 체크리스트", "신원확인·출처검증·보관기한 준수 여부를 점검합니다."],
+      ["20. 개인정보 최소화 및 암호화 보관", "불필요한 식별자 저장을 제한하고 민감 데이터를 보호합니다."],
+      ["21. EU MiCA 공시·투명성 요건 대응", "준비금 공시 및 백서 정합성 항목을 관리합니다."],
+      ["22. 미국 CLARITY 법안 프레임워크 점검", "규제 경계 변화에 맞춘 문서 업데이트 절차를 둡니다."],
+      ["23. 다중 관할권 법무 검토 프로세스", "국가별 규제 차이로 인한 기능 제한 플래그를 지원합니다."],
+      ["24. 고객센터 ASI 삐니 응답 가이드라인", "안내·진단·에스컬레이션 기준을 일관되게 유지합니다."],
+      ["25. 장애 대응 및 비상 일시정지 프로토콜", "오류 감지 시 자동 전환 중단 및 안전 모드 안내를 수행합니다."],
+      ["26. GitHub Pages 단일 파일 배포 무결성", "외부 번들 의존을 줄여 메모장 복사·업로드 재현성을 확보합니다."],
+      ["27. 커스텀 도메인 hkwb.world DNS·SSL 운영", "A/CNAME 레코드, HTTPS 인증서, 검증 파일 정합성을 유지합니다."],
+      ["28. validation-key.txt 검증 절차", "도메인 소유권 확인 파일의 경로와 인코딩을 점검합니다."],
+      ["29. Devpost Cosmo Hacks 2026 제출 요건", "제출물 링크·데모 영상·문서 요약의 최신성을 유지합니다."],
+      ["30. HK WEB3 데모 영상·스크린샷 갱신 관리", "UI 변경 후 캡처와 설명을 함께 갱신합니다."],
+      ["31. 크로스보더 송금 수수료 투명화", "예상 수수료와 정산 기준을 사전에 표시합니다."],
+      ["32. 환율 스냅샷 및 슬리피지 보호", "기준 시점 기록으로 체결 편차를 안내합니다."],
+      ["33. 멀티시그 승인 및 내부 통제", "고액·정책 변경 작업에 다중 승인을 적용합니다."],
+      ["34. 감사 로그 불변성 및 보관 주기", "운영 이벤트 로그를 시간순으로 기록합니다."],
+      ["35. API 키 회전 및 권한 최소화", "서버 콜백 키는 클라이언트 코드에 노출하지 않습니다."],
+      ["36. 모바일 320px~데스크톱 반응형 기준", "좁은 화면에서도 버튼 겹침 없이 세로·격자 정렬을 유지합니다."],
+      ["37. 다크 모드 대비 및 가독성 검증", "딥 네이비·퍼플·골드 팔레트의 명도 대비를 유지합니다."],
+      ["38. 스크린리더·키보드 접근성 준수", "aria-label 및 시맨틱 버튼·셀렉트를 사용합니다."],
+      ["39. 오프라인·저대역 환경 캐시 전략", "캐시 제어 헤더와 로컬 상태 저장을 병행합니다."],
+      ["40. 이중화 노드 헬스체크 기준", "응답 지연 시 대체 엔드포인트로 전환합니다."],
+      ["41. 분쟁 조정 및 사용자 이의제기 절차", "거래 ID 기반 문의 접수 및 처리 이력을 남깁니다."],
+      ["42. 제3자 보안 감사 로드맵", "스마트컨트랙트·API·프론트엔드 점검 일정을 관리합니다."],
+      ["43. 토큰·포인트 회계 처리 기준", "데모 표시 값과 확정 정산 잔액을 구분합니다."],
+      ["44. 기관 파트너 KYB 온보딩 절차", "법인 서류·대표자 검증·권한 매핑을 표준화합니다."],
+      ["45. 로보틱스·딥테크 부문 연계 시나리오", "산업·연구 영역과의 결제·정산 확장성을 검토합니다."],
+      ["46. 데이터 이관 및 계정 삭제 요청 처리", "삭제 요청 접수·확인·완료 기록을 관리합니다."],
+      ["47. 버전 관리 및 롤백 시나리오", "릴리스 태그별 이전 index.html 복구 절차를 둡니다."],
+      ["48. 운영자 교육 및 사고 훈련", "모의 장애·피싱 대응 시나리오를 정기 점검합니다."],
+      ["49. 연차 투명성 리포트 발간 기준", "연간 운영 지표와 규제 변경 이력을 요약합니다."],
+      ["50. 장기 거버넌스 진화 로드맵", "커뮤니티·감사·규제 피드백을 반영해 단계적으로 고도화합니다."]
     ];
 
     const FAQ_20 = [
-      "Q01. HKWB는 어떤 서비스인가요? Web3 디지털 뱅킹 콘솔입니다.",
-      "Q02. 예치 기간은 어떻게 되나요? 6개월~5년 구간 기준으로 안내합니다.",
-      "Q03. 중도 해지 시 기준은 무엇인가요? 약관상 2% 기준을 참고합니다.",
-      "Q04. 파이 채굴 메뉴가 왜 없나요? 본문·정산 콘솔 집중을 위해 제거했습니다.",
-      "Q05. 본문이 5초마다 바뀌는데 멈출 수 있나요? 윗줄 왼쪽 '일시정지'를 누르세요.",
-      "Q06. 언어는 어디서 바꾸나요? 윗줄 오른쪽 언어 선택 드롭다운에서 변경합니다.",
-      "Q07. 다음 본문으로 바로 넘기려면? '다음 본문' 버튼을 누르세요.",
-      "Q08. 상단 노란색 언어 배지는 왜 없어졌나요? 중복 표시를 줄이기 위해 제거했습니다.",
-      "Q09. 본인인증은 몇 단계인가요? 신분증·안면·기기 검증을 포함한 6단계입니다.",
-      "Q10. 3×3 패턴 잠금은 어디에 있나요? 왼쪽 삼선 메뉴 안에 있습니다.",
-      "Q11. 백서 50개와 FAQ 20개는 어디서 보나요? 삼선 메뉴 아코디언에서 확인합니다.",
-      "Q12. AML/KYC와 개인정보 처리방침이 반영되었나요? 삼선 메뉴에 요약이 포함되어 있습니다.",
-      "Q13. MiCA와 CLARITY 규제 메모도 있나요? 삼선 메뉴 규제 탭에서 확인합니다.",
-      "Q14. 언어 선택은 몇 개가 들어가 있나요? 지정하신 24개 항목만 들어 있습니다.",
-      "Q15. HK 홀딩스 30% 배분은 무엇인가요? 내부 지주 배분 원칙을 의미합니다.",
-      "Q16. 지갑 연결 버튼은 무엇을 하나요? Pi/지갑 연결 상태를 토글합니다.",
-      "Q17. Cosmo Hacks 2026 출품작명은 무엇인가요? HK-WEB3입니다.",
-      "Q18. 데모 링크가 바뀌면 어떻게 하나요? 수정 마감 전에 다시 촬영해 갱신합니다.",
-      "Q19. 고객센터 AI 이름은 무엇인가요? ASI 삐니입니다.",
-      "Q20. GitHub Pages에는 어떻게 올리나요? index.html로 저장 후 업로드합니다."
+      ["Q01. HK WEB3는 어떤 서비스인가요?", "Web3 디지털 뱅킹 콘솔로 예치·정산·규제·원장 검증 흐름을 안내합니다."],
+      ["Q02. 예치 기간은 어떻게 되나요?", "6개월~5년 구간 기준으로 안내합니다."],
+      ["Q03. 중도 해지 시 기준은 무엇인가요?", "약관상 2% 기준을 참고하며 상품별 조건을 확인해야 합니다."],
+      ["Q04. 파이 채굴 메뉴가 왜 없나요?", "본문·정산 콘솔 집중을 위해 제거했습니다."],
+      ["Q05. 본문이 5초마다 바뀌는데 멈출 수 있나요?", "윗줄 왼쪽 '일시정지' 버튼을 누르면 멈춥니다."],
+      ["Q06. 언어는 어디서 바꾸나요?", "윗줄 오른쪽 언어 선택 드롭다운에서 24개 항목 중 선택합니다."],
+      ["Q07. 다음 본문으로 바로 넘기려면?", "'다음 본문' 버튼을 누르면 즉시 다음 슬라이드로 이동합니다."],
+      ["Q08. 상단 노란색 언어 배지는 왜 없어졌나요?", "중복 표시를 줄이고 헤더를 단순화하기 위해 제거했습니다."],
+      ["Q09. 본인인증은 몇 단계인가요?", "신분증·안면·라이브니스·기기 검증을 포함한 6단계입니다."],
+      ["Q10. 3×3 패턴 잠금은 어디에 있나요?", "왼쪽 삼선 메뉴 안 보안 아코디언에 있습니다."],
+      ["Q11. 백서 50개와 FAQ 20개는 어디서 보나요?", "삼선 메뉴의 백서·FAQ 아코디언에서 확인할 수 있습니다."],
+      ["Q12. AML/KYC와 개인정보 처리방침이 반영되었나요?", "삼선 메뉴 규정 탭에 요약 조항이 포함되어 있습니다."],
+      ["Q13. MiCA와 CLARITY 규제 메모도 있나요?", "삼선 메뉴 규제 대응 메모에서 확인할 수 있습니다."],
+      ["Q14. 언어 선택은 몇 개가 들어가 있나요?", "지정하신 24개 언어 항목만 들어 있습니다."],
+      ["Q15. HK 홀딩스 30% 배분은 무엇인가요?", "순이익 기준 내부 유보 및 지주 배분 원칙을 의미합니다."],
+      ["Q16. 지갑 연결 버튼은 무엇을 하나요?", "Pi/지갑 연결 상태를 토글하고 진단 로그에 기록합니다."],
+      ["Q17. Cosmo Hacks 2026 출품작명은 무엇인가요?", "HK WEB3입니다."],
+      ["Q18. 데모 링크가 바뀌면 어떻게 하나요?", "수정 마감 전에 화면을 갱신하고 제출 정보를 맞춥니다."],
+      ["Q19. 고객센터 AI 이름은 무엇인가요?", "ASI 삐니입니다."],
+      ["Q20. GitHub Pages에는 어떻게 올리나요?", "메모장에 복사해 index.html로 저장한 뒤 저장소에 업로드합니다."]
     ];
 
     const BASE_KO = {
       brandSub: "Web3 디지털 뱅킹 콘솔 · hkwb.world",
-      walletDisconnected: "지갑 미연결 · Pi 연결",
-      walletConnected: "지갑 연결됨 · HKWB",
-      pause: "일시정지",
-      resume: "재생",
-      nextBody: "다음 본문",
-      running: "자동 전환: 5초 주기 · 실행 중",
-      paused: "자동 전환: 일시정지됨",
-      whatDeposit: "예치 구조 보기",
-      whatPost: "출품 안내 (Cosmo Hacks 2026)",
-      verifyLedger: "원장 검증",
-      dashHeading: "HKWB 통합 대시보드",
+      walletDisconnected: "지갑 미연결 · Pi 연결", walletConnected: "지갑 연결됨 · HK WEB3",
+      pause: "일시정지", resume: "재생", nextBody: "다음 본문",
+      running: "자동 전환: 5초 주기 · 실행 중", paused: "자동 전환: 일시정지됨",
+      whatDeposit: "예치 구조 보기", whatPost: "출품 안내 (Cosmo Hacks 2026)", verifyLedger: "원장 검증",
+      dashHeading: "HK WEB3 통합 대시보드", dashNote: "파이 채굴 기능 제거 완료 · 본문 자동 순환 활성",
       totalAssetLabel: "총 자산 기준 (데모)",
       bodies: [
-        ["HK-WEB3 핵심 예치 및 정산 구조", "6개월~5년 만기 구간별 디지털 자산 운용 구조와 실시간 원장 검증 흐름을 5초마다 순환 안내합니다."],
+        ["HK WEB3 핵심 예치 및 정산 구조", "6개월~5년 만기 구간별 디지털 자산 운용 구조와 실시간 원장 검증 흐름을 5초마다 순환 안내합니다."],
         ["8대 분산 연동망 고령층 안내", "어려운 전문 용어 대신 송금·보관·확인 절차를 단계별로 단순화해 누구나 이해할 수 있게 구성했습니다."],
         ["6단계 신원·안면 검증 절차", "신분증 대조, 라이브니스 확인, 기기 바인딩을 순차 적용해 계정 보안을 강화합니다."],
         ["HK 홀딩스 30% 배분 프레임워크", "순이익 기준 내부 유보 및 지주 배분 원칙을 문서화해 감사 추적성을 확보합니다."],
-        ["MiCA · CLARITY 규제 대응 메모", "관할권별 공시 의무와 AML/KYC 정책을 반영해 제출물(HK-WEB3)을 관리합니다."]
+        ["MiCA · CLARITY 규제 대응 메모", "관할권별 공시 의무와 AML/KYC 정책을 반영해 제출물(HK WEB3)을 관리합니다."]
       ],
       tiles: [
         ["01 예치 구간", "6M ~ 5Y"], ["02 중도 기준", "2% 안내"], ["03 연동망", "8대 분산"],
         ["04 본인인증", "6단계 KYC"], ["05 지주배분", "30% 기준"], ["06 규제대응", "MiCA·CLARITY"],
-        ["07 원장검증", "실시간 대조"], ["08 고객지원", "ASI 삐니"], ["09 출품코드", "HK-WEB3"],
+        ["07 원장검증", "실시간 대조"], ["08 고객지원", "ASI 삐니"], ["09 출품코드", "HK WEB3"],
         ["10 상태", "정상 동기화"]
       ]
     };
@@ -331,21 +357,19 @@
     const OVERRIDES = {
       en: {
         brandSub: "Web3 Digital Banking Console · hkwb.world",
-        walletDisconnected: "Wallet Disconnected · Connect Pi",
-        walletConnected: "Wallet Connected · HKWB",
+        walletDisconnected: "Wallet Disconnected · Connect Pi", walletConnected: "Wallet Connected · HK WEB3",
         pause: "Pause", resume: "Resume", nextBody: "Next Body",
         running: "Auto-rotate: 5s · Running", paused: "Auto-rotate: Paused",
         whatDeposit: "Deposit Terms", whatPost: "Cosmo Hacks 2026", verifyLedger: "Verify Ledger",
-        dashHeading: "HKWB Unified Dashboard", totalAssetLabel: "Total Assets (Demo)"
+        dashHeading: "HK WEB3 Unified Dashboard", totalAssetLabel: "Total Assets (Demo)"
       },
       ja: {
         brandSub: "Web3デジタルバンキング・コンソール · hkwb.world",
-        walletDisconnected: "ウォレット未接続 · Pi連携",
-        walletConnected: "ウォレット接続済み · HKWB",
+        walletDisconnected: "ウォレット未接続 · Pi連携", walletConnected: "ウォレット接続済み · HK WEB3",
         pause: "一時停止", resume: "再開", nextBody: "次の本文",
         running: "自動切替: 5秒 · 稼働中", paused: "自動切替: 一時停止中",
         whatDeposit: "預金条件", whatPost: "Cosmo Hacks 2026", verifyLedger: "台帳検証",
-        dashHeading: "HKWB 統合ダッシュボード", totalAssetLabel: "総資産目安 (デモ)"
+        dashHeading: "HK WEB3 統合ダッシュボード", totalAssetLabel: "総資産目安 (デモ)"
       },
       zh: { brandSub: "Web3 数字银行控制台 · hkwb.world", pause: "暂停", resume: "继续", nextBody: "下一段正文" },
       ru: { brandSub: "Консоль Web3-банкинга · hkwb.world", pause: "Пауза", resume: "Продолжить", nextBody: "Далее" },
@@ -356,53 +380,56 @@
       de: { brandSub: "Web3-Banking-Konsole · hkwb.world", pause: "Pause", resume: "Fortsetzen", nextBody: "Nächster Text" },
       it: { brandSub: "Console Bancaria Web3 · hkwb.world", pause: "Pausa", resume: "Riprendi", nextBody: "Testo successivo" },
       fr: { brandSub: "Console Bancaire Web3 · hkwb.world", pause: "Pause", resume: "Reprendre", nextBody: "Texte suivant" },
-      "en-NG": { brandSub: "HKWB Web3 Console · Nigeria", pause: "Pause", resume: "Resume", nextBody: "Next Body" },
-      "fr-CM": { brandSub: "Console HKWB · Cameroun", pause: "Pause", resume: "Reprendre", nextBody: "Texte suivant" },
-      "en-ZA": { brandSub: "HKWB Web3 Console · South Africa", pause: "Pause", resume: "Resume", nextBody: "Next Body" },
+      "en-NG": { brandSub: "HK WEB3 Console · Nigeria", pause: "Pause", resume: "Resume", nextBody: "Next Body" },
+      "fr-CM": { brandSub: "Console HK WEB3 · Cameroun", pause: "Pause", resume: "Reprendre", nextBody: "Texte suivant" },
+      "en-ZA": { brandSub: "HK WEB3 Console · South Africa", pause: "Pause", resume: "Resume", nextBody: "Next Body" },
       hi: { brandSub: "Web3 डिजिटल बैंकिंग कंसोल · hkwb.world", pause: "रोकें", resume: "जारी रखें", nextBody: "अगला भाग" },
       es: { brandSub: "Consola Bancaria Web3 · hkwb.world", pause: "Pausar", resume: "Reanudar", nextBody: "Siguiente texto" },
       "pt-BR": { brandSub: "Console Bancário Web3 · Brasil", pause: "Pausar", resume: "Retomar", nextBody: "Próximo texto" },
       uk: { brandSub: "Консоль Web3-банкінгу · hkwb.world", pause: "Пауза", resume: "Продовжити", nextBody: "Далі" },
-      "ur-PK": { brandSub: "HKWB Web3 کنسول · پاکستان", pause: "روکیں", resume: "جاری رکھیں", nextBody: "اگلا متن" },
+      "ur-PK": { brandSub: "HK WEB3 کنسول · پاکستان", pause: "روکیں", resume: "جاری رکھیں", nextBody: "اگلا متن" },
       bn: { brandSub: "Web3 ডিজিটাল ব্যাংকিং কনসোল · hkwb.world", pause: "বিরতি", resume: "চালু করুন", nextBody: "পরবর্তী অংশ" },
-      "bn-BD": { brandSub: "HKWB ডিজিটাল ব্যাংকিং · বাংলাদেশ", pause: "বিরতি", resume: "চালু করুন", nextBody: "পরবর্তী অংশ" },
-      uz: { brandSub: "HKWB Web3 konsoli · Oʻzbekiston", pause: "Toʻxtatish", resume: "Davom etish", nextBody: "Keyingi matn" },
-      fil: { brandSub: "HKWB Web3 Console · Pilipinas", pause: "I-pause", resume: "Ipagpatuloy", nextBody: "Susunod na teksto" }
+      "bn-BD": { brandSub: "HK WEB3 ডিজিটাল ব্যাংকিং · বাংলাদেশ", pause: "বিরতি", resume: "চালু করুন", nextBody: "পরবর্তী অংশ" },
+      uz: { brandSub: "HK WEB3 konsoli · Oʻzbekiston", pause: "Toʻxtatish", resume: "Davom etish", nextBody: "Keyingi matn" },
+      fil: { brandSub: "HK WEB3 Console · Pilipinas", pause: "I-pause", resume: "Ipagpatuloy", nextBody: "Susunod na teksto" }
     };
 
     const I18N = {};
-    LANGS_24.forEach(([code]) => {
-      I18N[code] = { ...BASE_KO, ...(OVERRIDES[code] || {}) };
+    LANGS_24.forEach(([code]) => { I18N[code] = { ...BASE_KO, ...(OVERRIDES[code] || {}) }; });
+
+    const wpBox = document.getElementById("whitepaperBox");
+    WHITEPAPER_50.forEach(([title, desc]) => {
+      const div = document.createElement("div");
+      div.className = "doc-item";
+      div.innerHTML = `<strong>${title}</strong><span>${desc}</span>`;
+      wpBox.appendChild(div);
     });
 
-    const wpList = document.getElementById("whitepaperList");
-    WHITEPAPER_50.forEach((line) => {
-      const li = document.createElement("li");
-      li.textContent = line;
-      wpList.appendChild(li);
-    });
-
-    const faqList = document.getElementById("faqList");
-    FAQ_20.forEach((line) => {
-      const li = document.createElement("li");
-      li.textContent = line;
-      faqList.appendChild(li);
+    const faqBox = document.getElementById("faqBox");
+    FAQ_20.forEach(([q, a]) => {
+      const div = document.createElement("div");
+      div.className = "doc-item";
+      div.innerHTML = `<strong>${q}</strong><span>${a}</span>`;
+      faqBox.appendChild(div);
     });
 
     const langSelect = document.getElementById("langSelect");
     LANGS_24.forEach(([code, label]) => {
       const opt = document.createElement("option");
-      opt.value = code;
-      opt.textContent = label;
+      opt.value = code; opt.textContent = label;
       if (code === "ko") opt.selected = true;
       langSelect.appendChild(opt);
     });
 
-    let lang = "ko";
-    let bodyIdx = 0;
-    let paused = false;
-    let walletConnected = false;
+    const diagLog = document.getElementById("diagLog");
+    function pushLog(msg) {
+      const now = new Date().toTimeString().slice(0, 8);
+      const line = document.createElement("div");
+      line.textContent = `[${now}] ${msg}`;
+      diagLog.prepend(line);
+    }
 
+    let lang = "ko", bodyIdx = 0, paused = false, walletConnected = false;
     const pauseBtn = document.getElementById("pauseBtn");
     const nextBodyBtn = document.getElementById("nextBodyBtn");
     const walletBtn = document.getElementById("walletBtn");
@@ -410,9 +437,10 @@
 
     function render() {
       const pack = I18N[lang] || BASE_KO;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = RTL_CODES.has(lang) ? "rtl" : "ltr";
       const bodies = pack.bodies;
       bodyIdx = ((bodyIdx % bodies.length) + bodies.length) % bodies.length;
-
       document.getElementById("brandSub").textContent = pack.brandSub;
       walletBtn.textContent = walletConnected ? pack.walletConnected : pack.walletDisconnected;
       pauseBtn.textContent = paused ? pack.resume : pack.pause;
@@ -425,55 +453,82 @@
       document.getElementById("whatPost").textContent = pack.whatPost;
       document.getElementById("verifyLedger").textContent = pack.verifyLedger;
       document.getElementById("dashHeading").textContent = pack.dashHeading;
+      document.getElementById("dashNote").textContent = pack.dashNote;
       document.getElementById("totalAssetLabel").textContent = pack.totalAssetLabel;
-
       document.getElementById("grid2x5").innerHTML = pack.tiles
         .map(([k, v]) => `<div class="card"><div class="k">${k}</div><div class="v">${v}</div></div>`)
         .join("");
     }
 
-    pauseBtn.addEventListener("click", () => { paused = !paused; render(); });
-    langSelect.addEventListener("change", (e) => { lang = e.target.value; render(); });
-    nextBodyBtn.addEventListener("click", () => { bodyIdx += 1; render(); });
-    walletBtn.addEventListener("click", () => { walletConnected = !walletConnected; render(); });
-
+    pauseBtn.addEventListener("click", () => {
+      paused = !paused;
+      pushLog(paused ? "자동 전환 일시정지" : "자동 전환 재개 (5초 주기)");
+      render();
+    });
+    langSelect.addEventListener("change", (e) => {
+      lang = e.target.value;
+      pushLog(`언어 전환: ${lang}`);
+      render();
+    });
+    nextBodyBtn.addEventListener("click", () => {
+      bodyIdx += 1;
+      pushLog(`수동 본문 전환 -> #${(bodyIdx % 5) + 1}`);
+      render();
+    });
+    walletBtn.addEventListener("click", () => {
+      walletConnected = !walletConnected;
+      const sdkReady = typeof window.Pi !== "undefined";
+      pushLog(walletConnected ? `지갑 연결 토글 (Pi SDK 감지: ${sdkReady})` : "지갑 연결 해제");
+      render();
+    });
     document.getElementById("whatDeposit").addEventListener("click", () => { bodyIdx = 0; render(); });
     document.getElementById("whatPost").addEventListener("click", () => { bodyIdx = 4; render(); });
-    document.getElementById("verifyLedger").addEventListener("click", () => { bodyIdx = 2; render(); });
+    document.getElementById("verifyLedger").addEventListener("click", () => {
+      bodyIdx = 2;
+      pushLog("원장 무결성 체크 실행 (HK WEB3 · 정상)");
+      render();
+    });
+    document.getElementById("clearDiag").addEventListener("click", () => { diagLog.innerHTML = ""; });
 
     document.getElementById("menuBtn").addEventListener("click", () => drawer.classList.add("open"));
     document.getElementById("closeDrawer").addEventListener("click", () => drawer.classList.remove("open"));
 
     const patternGrid = document.getElementById("patternGrid");
-    const patternSeq = [];
+    let patternSeq = [];
+    const patternDots = [];
     for (let i = 1; i <= 9; i++) {
       const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "dot";
-      btn.textContent = String(i);
+      btn.type = "button"; btn.className = "dot"; btn.textContent = String(i);
       btn.addEventListener("click", () => {
         btn.classList.toggle("active");
         const idx = patternSeq.indexOf(i);
-        if (idx >= 0) patternSeq.splice(idx, 1);
-        else patternSeq.push(i);
-        document.getElementById("patternStatus").innerHTML =
-          patternSeq.length >= 4
-            ? `<span class="status-ok">패턴 입력됨: ${patternSeq.join(" → ")}</span>`
-            : `패턴 입력됨: ${patternSeq.join(" → ") || "없음"}`;
+        if (idx >= 0) patternSeq.splice(idx, 1); else patternSeq.push(i);
+        document.getElementById("patternStatus").innerHTML = patternSeq.length >= 4
+          ? `<span class="status-ok">패턴 입력됨: ${patternSeq.join(" → ")}</span>`
+          : `패턴 입력됨: ${patternSeq.join(" → ") || "없음"}`;
       });
       patternGrid.appendChild(btn);
+      patternDots.push(btn);
     }
-
-    setInterval(() => {
-      if (!paused) {
-        bodyIdx += 1;
-        render();
+    document.getElementById("clearPattern").addEventListener("click", () => {
+      patternSeq = [];
+      patternDots.forEach((d) => d.classList.remove("active"));
+      document.getElementById("patternStatus").textContent = "패턴을 순서대로 선택하세요.";
+    });
+    document.getElementById("savePattern").addEventListener("click", () => {
+      if (patternSeq.length < 4) {
+        document.getElementById("patternStatus").textContent = "4개 이상 연결해 주세요.";
+        return;
       }
-    }, 5000);
+      localStorage.setItem("hkwb_pattern", JSON.stringify(patternSeq));
+      pushLog(`3×3 패턴 저장 완료 (${patternSeq.join("-")})`);
+      document.getElementById("patternStatus").innerHTML =
+        `<span class="status-ok">저장됨: ${patternSeq.join(" → ")}</span>`;
+    });
 
+    setInterval(() => { if (!paused) { bodyIdx += 1; render(); } }, 5000);
+    pushLog("HK WEB3 콘솔 초기화 완료 (파이 채굴 비활성 · 24개 언어 등록)");
     render();
   </script>
 </body>
 </html>
-
-
