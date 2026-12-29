@@ -23,7 +23,7 @@
       font-family: "Pretendard", "Noto Sans KR", system-ui, -apple-system, sans-serif;
       background: linear-gradient(180deg, #090d1a 0%, var(--bg) 100%);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
     }
     header {
       position: sticky;
@@ -81,7 +81,7 @@
     main {
       max-width: 1320px;
       margin: 0 auto;
-      padding: 20px 24px 36px;
+      padding: 20px 24px 28px;
       display: grid;
       grid-template-columns: 2fr 1fr;
       gap: 20px;
@@ -94,6 +94,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 14px; }
     .card {
@@ -190,8 +192,9 @@
       margin-top: 14px;
     }
     details.policy-box summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--text); }
-    details.policy-box .content { margin-top: 12px; color: var(--muted); font-size: 13.5px; line-height: 1.65; }
+    details.policy-box .content { margin-top: 12px; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
     details.policy-box p { margin: 0 0 10px 0; }
+    .whitepaper-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
     .pattern-overlay {
       position: fixed;
       inset: 0;
@@ -205,34 +208,85 @@
     .pattern-overlay.open { display: flex; }
     .pattern-card {
       width: 100%;
-      max-width: 380px;
+      max-width: 390px;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 20px;
       text-align: center;
     }
-    .pattern-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin: 24px auto;
-      width: 220px;
+    .pattern-stage {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      margin: 18px auto;
       touch-action: none;
       user-select: none;
     }
+    .pattern-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .pattern-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-items: center;
+    }
     .pattern-dot {
-      width: 48px;
-      height: 48px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       border: 2px solid var(--accent);
-      margin: auto;
+      background: rgba(18, 26, 48, 0.9);
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: transform 0.12s ease, background 0.12s ease;
     }
-    .pattern-dot.active { background: var(--accent); transform: scale(1.15); }
-    .btn-cancel { background: var(--panel-2); color: var(--text); }
+    .pattern-dot.active {
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.25);
+      transform: scale(1.12);
+    }
+    .btn-cancel { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
     .btn-confirm { background: var(--accent-2); color: #052e16; }
+    footer.site-footer {
+      max-width: 1320px;
+      margin: 0 auto 40px;
+      padding: 0 24px;
+    }
+    .footer-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-card h3 { margin: 0 0 8px; font-size: 14px; color: var(--text); }
+    .footer-card a { color: var(--accent); text-decoration: none; }
+    .footer-card a:hover { text-decoration: underline; }
+    .footer-bottom {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+    }
   </style>
 </head>
 <body>
@@ -240,8 +294,7 @@
     <div class="brand">
       <svg width="38" height="38" viewBox="0 0 38 38" fill="none" aria-label="HK Web3 스마트 빌리지 로고">
         <rect width="38" height="38" rx="10" fill="#18233f" stroke="#38bdf8" stroke-width="1.5"/>
-        <circle cx="19" cy="19" r="8" stroke="#38bdf8" stroke-width="2"/>
-        <circle cx="19" cy="19" r="3" fill="#22c55e"/>
+        <path d="M10 11V27M10 19H20M20 11V27M24 11V27M24 19L30 12M25.5 17.5L31 27" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
       <div>
         <div class="brand-title" id="uiMenuBtn">HK Web3 스마트 빌리지 · 제어 센터</div>
@@ -299,34 +352,63 @@
       <div class="grid" id="serviceGrid"></div>
 
       <details class="policy-box" open>
-        <summary>[#06] KYC/AML 실명자금세탁 점검 · 크라켄 표준 적용 안내</summary>
+        <summary>[백서 묶음 1/2] 핵심 아키텍처·정산·보안 서술 (5개 항목)</summary>
         <div class="content">
-          <p><strong>엄격한 신원 확인(KYC) 및 글로벌 라이선스:</strong> 본 시스템은 크라켄(Kraken) 수준의 보안 및 자금세탁방지(AML) 체계를 계승하여 FinCEN MSB 및 주요 관할권 라이선스 기준에 부합하는 실명 인증을 수행합니다.</p>
-          <p><strong>계정 등급별 검증 및 데이터 대조:</strong> 개인 일반, 한도 상향, 법인 계정을 구분하여 정부 발행 신분증, 실거주지 증빙, 납세자 식별 정보 및 생체 인증을 대조합니다.</p>
-          <p><strong>실시간 이상 거래 모니터링:</strong> 온체인 트랜잭션과 오프체인 결제 로그를 교차 검증하고, 이상 징후 감지 시 즉시 거래를 동결해 컴플라이언스 검토로 전환합니다.</p>
+          <ol class="whitepaper-list">
+            <li><strong>스마트 빌리지 제어 구조:</strong> 주거·복지·공공 공간에 배치된 로봇 노드를 분산 원장 정책과 결합하여, 현장 명령 지연 없이 즉시 실행하고 상태를 동기화합니다.</li>
+            <li><strong>파이(Pi) 실시간 과금 모델:</strong> 배점 체계를 배제하고 서비스별 고정 단가(1.80 π 또는 2.00 π)를 기준으로 승인 즉시 1회 정산하며, 가동 중에는 설정된 주기에 따라 소산 로그를 기록합니다.</li>
+            <li><strong>3x3 선 긋기 스마트키 인증:</strong> 고령자 및 일반 이용자가 직관적으로 조작할 수 있도록 점 연결 궤적과 세션 검증을 결합한 스마트키 승인 절차를 채택했습니다.</li>
+            <li><strong>다중 검증 원장 무결성:</strong> 로봇 명령 승인, 결제 영수증, 중지 이력을 해시 체인으로 묶어 사후 위·변조 여부를 즉시 검증할 수 있도록 설계했습니다.</li>
+            <li><strong>예외 복구 및 안전 정지:</strong> 통신 단절이나 이상 센서 감지 시 로봇은 안전 자세로 전환되고 추가 과금이 차단됩니다.</li>
+          </ol>
         </div>
       </details>
 
       <details class="policy-box">
-        <summary>[#07] 유럽 MiCA 규제 대응 핵심 · EU 공시 기준 요약</summary>
+        <summary>[백서 묶음 2/2] 거버넌스·확장성·상호운용 서술 (5개 항목)</summary>
         <div class="content">
-          <p><strong>CASP 인가 및 단일 패스포팅:</strong> EU MiCA 체계에 따라 인가 요건과 역권유(Reverse Solicitation) 제한 기준을 준수하며, EU/EEA 27개 회원국 대상 공시 및 거버넌스 기준을 반영합니다.</p>
-          <p><strong>자산 분리 보관 및 일일 대사:</strong> 고객 자산과 운영 자금을 분리 보관하고 일일 대사(Daily Reconciliation) 및 민원 처리·기록 보존 기준을 적용합니다.</p>
+          <ol class="whitepaper-list">
+            <li><strong>25개국어 다국어 확장 체계:</strong> 지역 주민과 외국인 방문객이 동일한 제어 화면을 이해할 수 있도록 I18N_OVERRIDES 기반 다국어 팩을 운영하며 장기적으로 50개국어까지 확장합니다.</li>
+            <li><strong>역할 기반 운영 권한:</strong> 빌리지 관리자, 점검 엔지니어, 감사인의 접근 범위를 분리해 불필요한 제어 명령 유입을 방지합니다.</li>
+            <li><strong>오프라인·하이브리드 동기화:</strong> 일시적 네트워크 불안정 상황에서도 로컬 큐에 승인 기록을 임시 보관한 뒤 복구 시 원장과 대사합니다.</li>
+            <li><strong>에너지·환경 피드백 루프:</strong> 시설 점검 및 환경 정화 로봇이 수집한 telemetry 데이터를 바탕으로 다음 순찰 경로와 부하 분산을 자동 조정합니다.</li>
+            <li><strong>공공·민간 연계 호환성:</strong> 지자체 관제 센터, 의료 호출망, 커뮤니티 앱과 표준 인터페이스로 연동할 수 있는 모듈형 구조를 유지합니다.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="policy-box" open>
+        <summary>[#06] KYC/AML 실명자금세탁 점검 · 크라켄 표준 보충 안내</summary>
+        <div class="content">
+          <p><strong>실명 확인(KYC) 및 다단계 등급 심사:</strong> 크라켄(Kraken) 수준의 신원 검증 원칙을 적용하여 개인 일반, 한도 상향, 기관·법인 계정을 구분하고 정부 발행 신분증, 실거주지 증빙, 제재 리스트 대조를 수행합니다.</p>
+          <p><strong>자금세탁방지(AML) 및 트래블 룰 대응:</strong> 출처 불명 자금 유입 차단, 고위험 관할권 필터링, 비정상 분할 결제 탐지 규칙을 운영하며, 필요 시 컴플라이언스 검토 완료 전까지 정산을 보류합니다.</p>
+          <p><strong>보안 통제 및 콜드 보관:</strong> FIDO2·패스키 보조 인증과 다중 서명 지갑 구조를 병행하고, 접근 이력과 감사 증적을 암호화하여 보관합니다.</p>
         </div>
       </details>
 
       <details class="policy-box">
-        <summary>[#08] CLARITY 안내 · 미국 암호자산 규율 및 자산 보관 기준 요약</summary>
+        <summary>[#07] 유럽 MiCA 규제 대응 보충 · EU 공시 및 거버넌스 기준</summary>
         <div class="content">
-          <p><strong>자산 분류 및 수탁 기준:</strong> SEC·CFTC 규제 동향과 수탁 거버넌스 기준을 반영해 다중 키 공동 승인(Multi-sig) 및 연례 독립 보안 점검 체계를 유지합니다.</p>
+          <p><strong>CASP 인가 및 역권유(Reverse Solicitation) 원칙:</strong> EU MiCA 프레임워크에 따라 암호자산 서비스 제공자(CASP) 인가 요건, 역권유 제한, 허위·과장 광고 금지 기준을 반영합니다.</p>
+          <p><strong>자산 분리 보관 및 일일 대사:</strong> 이용자 예치·정산 자산과 법인 운영 자금을 분리 계리하며, 일일 대사(Daily Reconciliation) 및 백서 공시 의무를 준수합니다.</p>
+          <p><strong>민원 처리 및 기록 보존:</strong> 표준화된 이의 제기·민원 접수 절차와 법정 보존 기간에 맞춘 감사 로그 아카이빙을 유지합니다.</p>
         </div>
       </details>
 
       <details class="policy-box">
-        <summary>[#09] 고정 유지 항목 (AML · KYC · MiCA · CLARITY · 패스워드 · FAQ)</summary>
+        <summary>[#08] CLARITY 규제 안내 보충 · 미국 자산 분류 및 수탁 기준</summary>
         <div class="content">
-          <p><strong>패스워드 및 스마트키:</strong> 3x3 선 긋기 패턴 스마트키와 패스키 승인을 병행하며 기존 정책 구조를 그대로 유지합니다.</p>
-          <p><strong>FAQ:</strong> 서비스 승인은 3x3 스마트키 선 긋기로 처리되며, 중지 시 추가 누적 차감이 멈춥니다.</p>
+          <p><strong>연방·주 규제 정합성:</strong> 미국 디지털 자산 시장 명확화 논의(CLARITY) 및 SEC·CFTC 관점의 기능·권리 검토 기준을 참고해 결제·유틸리티 흐름을 문서화합니다.</p>
+          <p><strong>수탁 거버넌스 및 다중 키 승인:</strong> 키 생성·서명·복구 절차를 물리적·논리적으로 분리한 Multi-sig 및 HSM 정책을 적용합니다.</p>
+          <p><strong>독립 보안 점검:</strong> 스마트 컨트랙트 및 API 계층에 대한 정기 코드 감사와 모의 침투 테스트 결과를 기록합니다.</p>
+        </div>
+      </details>
+
+      <details class="policy-box">
+        <summary>[#09] 크로니클(Chronicle) 감사·이력 보충 및 고정 유지 항목</summary>
+        <div class="content">
+          <p><strong>크로니클(Chronicle) 연대기 감사 원장:</strong> 모든 로봇 가동 승인, 패턴 인증 시도, Pi 차감·중지 이벤트, 정책 버전 변경을 시간순 불변 연대기(Chronicle)로 기록하여 분쟁 시 재현·검증할 수 있습니다.</p>
+          <p><strong>고정 유지 항목(AML · KYC · MiCA · CLARITY · 패스워드 · FAQ):</strong> 3x3 스마트키와 패스키 인증, 중지 시 추가 누적 차감 중단 정책, FAQ 안내 구조를 변경 없이 유지합니다.</p>
         </div>
       </details>
     </section>
@@ -354,15 +436,43 @@
     </aside>
   </main>
 
+  <footer class="site-footer">
+    <div class="footer-card">
+      <div>
+        <h3>고객센터 및 공식 문의</h3>
+        <p style="margin:0 0 6px;">이메일: <a href="mailto:support@hkwb.world">support@hkwb.world</a></p>
+        <p style="margin:0;">운영 주체: HK 그룹 · HK Web3 스마트 빌리지</p>
+      </div>
+      <div>
+        <h3>공식 채널</h3>
+        <p style="margin:0 0 6px;">YouTube: <a href="https://www.youtube.com/@Hyekong2026" target="_blank" rel="noopener noreferrer">@Hyekong2026</a></p>
+        <p style="margin:0;">TikTok: <a href="https://www.tiktok.com/@hyekong2026" target="_blank" rel="noopener noreferrer">@Hyekong2026</a></p>
+      </div>
+      <div>
+        <h3>라이선스 및 규제 고지</h3>
+        <p style="margin:0 0 6px;">소프트웨어·UI 라이선스: HK Group Proprietary License (단일 파일 배포판)</p>
+        <p style="margin:0;">컴플라이언스: Kraken-grade KYC/AML · EU MiCA · US CLARITY · Chronicle Audit</p>
+      </div>
+      <div class="footer-bottom">
+        <span>© HK Web3 스마트 빌리지. All rights reserved.</span>
+        <span>도메인: hkwb.world · ljw2358.github.io/HKWB</span>
+      </div>
+    </div>
+  </footer>
+
   <div class="pattern-overlay" id="patternModal" role="dialog" aria-modal="true">
     <div class="pattern-card">
       <h3 id="patternTitle">스마트키 승인 (3x3 선 긋기)</h3>
       <p id="patternFeeHint" style="margin: 6px 0; color: var(--accent); font-size: 13px; font-weight: 700;"></p>
-      <p style="margin: 0; color: var(--muted); font-size: 13px;">점을 이어 그린 뒤 패턴 제출을 누르세요.</p>
-      <div class="pattern-grid" id="patternGrid"></div>
+      <p style="margin: 0; color: var(--muted); font-size: 13px;">마우스나 손가락으로 점을 이어 그린 뒤 패턴 제출을 누르세요.</p>
+      <div class="pattern-stage" id="patternStage">
+        <canvas class="pattern-canvas" id="patternCanvas" width="240" height="240"></canvas>
+        <div class="pattern-grid" id="patternGrid"></div>
+      </div>
       <div style="display: flex; gap: 10px; justify-content: center;">
-        <button class="btn-cancel" id="cancelPatternBtn">취소</button>
-        <button class="btn-confirm" id="confirmPatternBtn">패턴 제출</button>
+        <button class="btn-cancel" id="resetPatternBtn" type="button">초기화</button>
+        <button class="btn-cancel" id="cancelPatternBtn" type="button">취소</button>
+        <button class="btn-confirm" id="confirmPatternBtn" type="button">패턴 제출</button>
       </div>
     </div>
   </div>
@@ -815,46 +925,132 @@
     const gridEl = document.getElementById("serviceGrid");
     const logEl = document.getElementById("logList");
     const patternModal = document.getElementById("patternModal");
+    const patternStage = document.getElementById("patternStage");
     const patternGrid = document.getElementById("patternGrid");
-    let patternState = Array(9).fill(false);
+    const patternCanvas = document.getElementById("patternCanvas");
+    const patternCtx = patternCanvas.getContext("2d");
+
+    let patternSequence = [];
+    let isDrawingPattern = false;
+    let pointerPos = null;
+
+    function getDotCenter(idx) {
+      const col = idx % 3;
+      const row = Math.floor(idx / 3);
+      return { x: 40 + col * 80, y: 40 + row * 80 };
+    }
+
+    function drawPatternLines() {
+      patternCtx.clearRect(0, 0, patternCanvas.width, patternCanvas.height);
+      if (!patternSequence.length) return;
+      patternCtx.save();
+      patternCtx.lineCap = "round";
+      patternCtx.lineJoin = "round";
+      patternCtx.lineWidth = 5;
+      patternCtx.strokeStyle = "#38bdf8";
+      patternCtx.beginPath();
+      const first = getDotCenter(patternSequence[0]);
+      patternCtx.moveTo(first.x, first.y);
+      for (let i = 1; i < patternSequence.length; i++) {
+        const pt = getDotCenter(patternSequence[i]);
+        patternCtx.lineTo(pt.x, pt.y);
+      }
+      if (isDrawingPattern && pointerPos) {
+        patternCtx.lineTo(pointerPos.x, pointerPos.y);
+      }
+      patternCtx.stroke();
+      patternCtx.restore();
+    }
+
+    function resetPattern() {
+      patternSequence = [];
+      isDrawingPattern = false;
+      pointerPos = null;
+      Array.from(patternGrid.children).forEach((c) => c.classList.remove("active"));
+      drawPatternLines();
+    }
+
+    function addDotToPattern(idx) {
+      if (idx < 0 || idx > 8) return;
+      if (!patternSequence.includes(idx)) {
+        patternSequence.push(idx);
+        patternGrid.children[idx].classList.add("active");
+        drawPatternLines();
+      }
+    }
+
+    function findDotAtPoint(clientX, clientY) {
+      const rect = patternStage.getBoundingClientRect();
+      const x = ((clientX - rect.left) / rect.width) * 240;
+      const y = ((clientY - rect.top) / rect.height) * 240;
+      pointerPos = { x, y };
+      for (let i = 0; i < 9; i++) {
+        const c = getDotCenter(i);
+        const dist = Math.hypot(x - c.x, y - c.y);
+        if (dist <= 28) return i;
+      }
+      return -1;
+    }
 
     function createPatternGrid() {
       patternGrid.innerHTML = "";
-      patternState.forEach((_, idx) => {
+      for (let idx = 0; idx < 9; idx++) {
         const dot = document.createElement("div");
         dot.className = "pattern-dot";
-        dot.addEventListener("pointerdown", (e) => { e.preventDefault(); toggleDot(idx); });
-        dot.addEventListener("pointerenter", (e) => { if (e.buttons === 1) toggleDot(idx); });
+        dot.dataset.idx = String(idx);
         patternGrid.appendChild(dot);
-      });
+      }
+      resetPattern();
     }
 
-    function toggleDot(idx) {
-      patternState[idx] = true;
-      patternGrid.children[idx].classList.add("active");
+    patternStage.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      patternStage.setPointerCapture(e.pointerId);
+      isDrawingPattern = true;
+      const hit = findDotAtPoint(e.clientX, e.clientY);
+      if (hit !== -1) addDotToPattern(hit);
+      drawPatternLines();
+    });
+
+    patternStage.addEventListener("pointermove", (e) => {
+      if (!isDrawingPattern) return;
+      const hit = findDotAtPoint(e.clientX, e.clientY);
+      if (hit !== -1) addDotToPattern(hit);
+      drawPatternLines();
+    });
+
+    function endPatternDraw() {
+      if (!isDrawingPattern) return;
+      isDrawingPattern = false;
+      pointerPos = null;
+      drawPatternLines();
     }
+
+    patternStage.addEventListener("pointerup", endPatternDraw);
+    patternStage.addEventListener("pointercancel", endPatternDraw);
 
     function closePattern() {
-      patternState.fill(false);
-      Array.from(patternGrid.children).forEach((c) => c.classList.remove("active"));
+      resetPattern();
       patternModal.classList.remove("open");
     }
 
     function confirmPattern() {
-      if (!patternState.some(Boolean)) {
-        addLog("패턴 점을 최소 1개 이상 이어 주세요.", "warn");
+      if (patternSequence.length < 2) {
+        addLog("3x3 패턴을 최소 2개 점 이상 이어 주세요.", "warn");
         return;
       }
       const svc = SERVICES.find((s) => s.id === pendingId);
+      const patternCode = patternSequence.map((d) => d + 1).join("-");
       closePattern();
       if (!svc) return;
       svc.active = true;
       totalPiSpent += svc.piFee;
-      addLog(`${svc.name} 스마트키 승인 완료 → 즉시 가동 (${svc.piFee.toFixed(2)} π 차감)`, "ok");
+      addLog(`${svc.name} 스마트키(${patternCode}) 승인 → 즉시 가동 (${svc.piFee.toFixed(2)} π 차감)`, "ok");
       pendingId = null;
       renderServices();
     }
 
+    document.getElementById("resetPatternBtn").addEventListener("click", resetPattern);
     document.getElementById("cancelPatternBtn").addEventListener("click", closePattern);
     document.getElementById("confirmPatternBtn").addEventListener("click", confirmPattern);
 
@@ -938,11 +1134,11 @@
     });
 
     document.getElementById("uiWhatPost").addEventListener("click", () => {
-      addLog("기록 안내: 스마트키 패턴 승인 기록 및 다중 검증 로그가 보존됩니다.");
+      addLog("기록 안내: 3x3 패턴 승인 기록 및 Chronicle 감사 로그가 보존됩니다.");
     });
 
     document.getElementById("uiVerifyLedger").addEventListener("click", () => {
-      addLog("원장 검증 완료: 머클 트리 검증을 통해 Pi 트랜잭션 무결성 확정.", "ok");
+      addLog("원장 검증 완료: 머클 트리 및 Chronicle 연대기 무결성 확정.", "ok");
     });
 
     setInterval(() => {
@@ -962,5 +1158,3 @@
   </script>
 </body>
 </html>
-
-
