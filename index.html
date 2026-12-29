@@ -3,1008 +3,841 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HK WEB3 — 글로벌 디지털 뱅킹 콘솔</title>
-  <!-- Pi SDK v2.0 -->
-  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
-  <script>
-    window.Pi && window.Pi.init({ version: "2.0", sandbox: false });
-  </script>
+  <title>HK 웹3 스마트 빌리지 · 통합 콘솔</title>
   <style>
     :root {
-      --bg: #060a14;
-      --panel: #0d1529;
-      --panel-2: #14203d;
-      --line: rgba(148, 163, 184, 0.22);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --gold: #f5b942;
-      --violet: #7c5cff;
-      --cyan: #22d3ee;
-      --ok: #22c55e;
-      --warn: #f97316;
+      --bg-deep: #070b1a;
+      --bg-navy: #0f1838;
+      --bg-purple: #28154e;
+      --gold-1: #f7d060;
+      --gold-2: #d49b27;
+      --text-main: #f4f6ff;
+      --text-muted: #a9b4d9;
+      --border-soft: rgba(247, 208, 96, 0.3);
+      --card-bg: rgba(16, 25, 60, 0.84);
     }
-    * { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: radial-gradient(circle at 18% 0%, #1c1649 0%, var(--bg) 55%);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 14% 16%, rgba(118, 68, 206, 0.36), transparent 45%),
+        radial-gradient(circle at 86% 18%, rgba(247, 208, 96, 0.16), transparent 42%),
+        linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-navy) 52%, var(--bg-purple) 100%);
+      background-attachment: fixed;
       min-height: 100vh;
+      line-height: 1.55;
     }
-    header {
+
+    .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 12px 16px;
-      background: rgba(6, 10, 20, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
-    }
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .pi-logo { width: 40px; height: 40px; flex: 0 0 auto; }
-    .brand-name { font-size: 16px; font-weight: 800; letter-spacing: 0.4px; }
-    .brand-sub { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    select, button, input {
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 8px 11px;
-      font-size: 13px;
-    }
-    button { cursor: pointer; font-weight: 700; transition: transform 0.12s ease, border-color 0.15s ease; }
-    button:hover { border-color: var(--gold); }
-    button:active { transform: scale(0.98); }
-    .btn-gold { background: linear-gradient(135deg, #fde047, #d97706); color: #080c14; border: none; }
-    main { max-width: 1160px; margin: 0 auto; padding: 18px 16px 64px; }
-    .hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; margin-bottom: 16px; }
-    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
-    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px; margin-bottom: 16px; }
-    .hero-title { margin: 0 0 8px; font-size: 22px; line-height: 1.25; }
-    .hero-desc { margin: 0 0 12px; color: #cbd5e1; font-size: 14px; line-height: 1.55; }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .pill {
-      font-size: 12px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(124, 92, 255, 0.18);
-      border: 1px solid rgba(124, 92, 255, 0.45);
-      color: #e2e8f0;
-    }
-    .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .kpi-box { background: var(--panel-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
-    .kpi-label { font-size: 12px; color: var(--muted); }
-    .kpi-val { margin-top: 6px; font-size: 17px; font-weight: 800; color: var(--gold); }
-    .stage-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
-    .stage-title { margin: 0; font-size: 18px; }
-    .stage-sub { color: var(--muted); font-size: 13px; margin-top: 3px; }
-    .grid-2x5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-    @media (max-width: 960px) { .grid-2x5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .slot {
-      background: var(--panel-2);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .slot-top { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
-    .slot-name { font-size: 14px; font-weight: 800; }
-    .slot-rate {
-      text-align: center;
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--gold);
-      background: rgba(245, 185, 66, 0.14);
-      border: 1px solid rgba(245, 185, 66, 0.35);
-      border-radius: 999px;
-      padding: 5px 8px;
-    }
-    .slot-desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
-    .pager { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .pager button.active { background: var(--violet); border-color: var(--cyan); }
-    .info-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    @media (max-width: 820px) { .info-grid { grid-template-columns: 1fr; } }
-    .info-box { background: var(--panel-2); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
-    .info-box h3 { margin: 0 0 6px; font-size: 15px; color: var(--cyan); }
-    .info-box p { margin: 0; font-size: 13px; color: #cbd5e1; line-height: 1.5; }
-
-    /* 스마트 빌리지 채굴 참여 & 이윤 챕터 */
-    .chapter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
-    @media (max-width: 780px) { .chapter-grid { grid-template-columns: 1fr; } }
-    .chapter-box { background: var(--panel-2); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
-    .chapter-box h3 { margin: 0 0 8px; font-size: 15px; color: var(--gold); }
-    .chapter-box p { margin: 0; font-size: 13px; color: #cbd5e1; line-height: 1.58; }
-    .member-stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 12px;
-    }
-    @media (max-width: 700px) { .member-stats { grid-template-columns: 1fr; } }
-    .stat-card {
-      background: #080e1d;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px;
-    }
-    .stat-card .v { font-size: 18px; font-weight: 800; color: var(--cyan); margin-top: 4px; }
-    .id-bar {
-      display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 12px;
+      padding: 12px 18px;
+      background: rgba(7, 11, 26, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .brand-wrap {
+      display: flex;
       align-items: center;
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 12px;
-      background: #080e1d;
-      border: 1px solid var(--line);
+      gap: 12px;
+      min-width: 0;
+      flex: 1 1 260px;
+    }
+    .brand-title { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.01em; }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-left: auto;
     }
 
-    /* 4대 국제 구호단체 */
-    .ngo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
-    @media (max-width: 960px) { .ngo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 560px) { .ngo-grid { grid-template-columns: 1fr; } }
-    .ngo-card { background: var(--panel-2); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
-    .ngo-tag { display: inline-block; font-size: 11px; color: var(--cyan); font-weight: 700; margin-bottom: 6px; }
-    .ngo-card h3 { margin: 0 0 6px; font-size: 15px; }
-    .ngo-card p { margin: 0; font-size: 12.5px; color: #cbd5e1; line-height: 1.55; }
-
-    /* QR 코드 & 번호 없는 3x3 점 선긋기 */
-    .qr-pattern-grid { display: grid; grid-template-columns: 260px 1fr; gap: 18px; align-items: center; }
-    @media (max-width: 780px) { .qr-pattern-grid { grid-template-columns: 1fr; } }
-    .qr-box {
-      width: 240px;
-      margin: 0 auto;
-      padding: 14px;
-      border-radius: 16px;
-      background: #080e1d;
-      border: 1px solid var(--line);
-      text-align: center;
-    }
-    .hideable-zone.hidden { display: none; }
-    .pattern-wrap { display: grid; grid-template-columns: 296px 1fr; gap: 18px; align-items: center; }
-    @media (max-width: 760px) { .pattern-wrap { grid-template-columns: 1fr; } }
-    .pattern-board {
-      position: relative;
-      width: 280px;
-      height: 280px;
-      margin: 0 auto;
-      border-radius: 18px;
-      background: #080e1d;
-      border: 1px solid var(--line);
-      touch-action: none;
-      user-select: none;
-    }
-    .pattern-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-    .pattern-dots {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      height: 100%;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(3, 1fr);
-      place-items: center;
-    }
-    .dot-btn {
-      width: 28px;
-      height: 28px;
-      padding: 0;
-      border-radius: 50%;
-      background: rgba(148, 163, 184, 0.25);
-      border: 2px solid rgba(248, 250, 252, 0.6);
-    }
-    .dot-btn.active {
-      background: var(--gold);
-      border-color: #ffffff;
-      transform: scale(1.22);
-      box-shadow: 0 0 14px rgba(245, 185, 66, 0.8);
+    .btn, select, input {
+      background: rgba(25, 36, 78, 0.92);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    /* 햄버거(삼선) 드로어 */
-    .backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.68); z-index: 55; display: none; }
-    .backdrop.open { display: block; }
+    input[type="text"] {
+      cursor: text;
+      flex: 1 1 260px;
+      min-width: 180px;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+      color: #141006;
+      font-weight: 700;
+      border: none;
+    }
+
+    .btn-hero-lg {
+      padding: 14px 26px;
+      font-size: 1.08rem;
+      box-shadow: 0 4px 15px rgba(247, 208, 96, 0.35);
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 60;
+      display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+
     .drawer {
       position: fixed;
       top: 0;
-      right: -490px;
-      width: min(470px, 95vw);
+      left: 0;
+      width: min(460px, 94vw);
       height: 100vh;
-      background: #0a1122;
-      border-left: 1px solid var(--line);
-      z-index: 65;
-      overflow-y: auto;
-      padding: 18px;
-      transition: right 0.22s ease;
+      background: #0b132e;
+      border-right: 1px solid var(--border-soft);
+      z-index: 70;
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
     }
-    .drawer.open { right: 0; }
+    .drawer.open { transform: translateX(0); }
+
     .drawer-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 12px;
-      margin-bottom: 14px;
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border-soft);
+      flex-shrink: 0;
     }
-    details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
-    summary { cursor: pointer; padding: 12px 14px; font-weight: 700; list-style: none; }
-    summary::-webkit-details-marker { display: none; }
-    .detail-body { padding: 0 14px 14px; font-size: 13px; line-height: 1.62; color: #cbd5e1; }
-    .hub-item {
+
+    .drawer-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
+    }
+
+    .drawer-tab {
+      font-size: 0.78rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .drawer-tab.active {
+      color: var(--gold-1);
+      border-color: var(--border-soft);
+      background: rgba(247, 208, 96, 0.14);
+    }
+
+    .drawer-body {
+      padding: 15px 18px;
+      overflow-y: auto;
+      flex: 1;
+      font-size: 0.87rem;
+    }
+
+    .doc-item {
+      padding: 9px 11px;
+      margin-bottom: 7px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 22px 18px 56px; }
+
+    .hero {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      border-left: 4px solid var(--gold-1);
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-info h1 { font-size: clamp(1.4rem, 2.5vw, 2rem); margin-bottom: 6px; }
+    .hero-info p { color: var(--text-muted); max-width: 740px; }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(247, 208, 96, 0.2);
+    }
+
+    .sec-header {
+      font-size: 1.15rem;
+      color: var(--gold-1);
+      margin: 24px 0 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 8px;
-      padding: 8px 10px;
-      border-radius: 9px;
-      background: var(--panel-2);
-      margin-bottom: 7px;
-      font-size: 13px;
     }
-    .scroll-box {
-      max-height: 270px;
+
+    .grid-2x5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 980px) { .grid-2x5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .tile {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tile-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tile-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(247, 208, 96, 0.12);
+      border: 1px solid rgba(247, 208, 96, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .tile-title { font-size: 0.96rem; font-weight: 700; }
+    .tile-desc { font-size: 0.82rem; color: var(--text-muted); }
+
+    .hub-strip {
+      background: rgba(16, 25, 60, 0.92);
+      border: 1.5px solid var(--gold-2);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .hub-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(247, 208, 96, 0.25);
+      padding-bottom: 10px;
+    }
+
+    .hub-links { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .chat-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: rgba(7, 11, 26, 0.65);
+      border: 1px solid rgba(247, 208, 96, 0.22);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .chat-log {
+      max-height: 170px;
       overflow-y: auto;
-      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.85rem;
+    }
+    .msg-user {
+      align-self: flex-end;
+      background: rgba(247, 208, 96, 0.18);
+      border: 1px solid rgba(247, 208, 96, 0.4);
+      padding: 6px 10px;
       border-radius: 10px;
-      padding: 10px;
-      background: #060b17;
+      max-width: 85%;
     }
-    .topic-head {
-      margin: 10px 0 6px;
-      padding: 5px 8px;
-      border-radius: 7px;
-      background: rgba(124, 92, 255, 0.22);
-      color: #fde047;
-      font-weight: 800;
-      font-size: 12px;
+    .msg-bot {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 6px 10px;
+      border-radius: 10px;
+      max-width: 85%;
+      color: var(--text-main);
     }
-    .topic-head:first-child { margin-top: 0; }
-    .doc-row { padding: 6px 0; border-bottom: 1px dashed rgba(148, 163, 184, 0.18); font-size: 12px; }
-    .doc-row:last-child { border-bottom: none; }
-    .ok { color: var(--ok); font-weight: 700; }
-    .warn { color: var(--warn); font-weight: 700; }
-    .muted { color: var(--muted); font-size: 12px; }
-    a { color: var(--cyan); }
+    .chat-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .accordion-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 820px) { .accordion-grid { grid-template-columns: 1fr; } }
+
+    .acc-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .acc-trigger {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--gold-1);
+      border: none;
+      padding: 14px 16px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .acc-panel { display: none; padding: 16px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    .acc-panel.open { display: block; }
+
+    .qr-box {
+      width: 124px;
+      height: 124px;
+      margin: 6px auto 10px;
+      border-radius: 12px;
+      background:
+        repeating-linear-gradient(90deg, #f4f6ff 0 10px, #0b132e 10px 20px),
+        repeating-linear-gradient(0deg, rgba(244,246,255,0.85) 0 10px, rgba(11,19,46,0.92) 10px 20px);
+      background-blend-mode: difference;
+      border: 3px solid var(--gold-1);
+    }
+
+    .pattern-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 60px);
+      gap: 10px;
+      justify-content: center;
+      margin: 10px 0 12px;
+    }
+    .pattern-dot {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 2px solid var(--border-soft);
+      color: var(--text-main);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pattern-dot.active {
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+      color: #141006;
+      border-color: var(--gold-1);
+    }
+
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .status-line { font-size: 0.85rem; color: var(--gold-1); margin-top: 8px; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <svg class="pi-logo" viewBox="0 0 64 64" aria-label="HK WEB3 파이 로고">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <button class="btn" id="menuBtn" type="button" aria-label="메뉴 열기">☰</button>
+      <svg width="46" height="38" viewBox="0 0 46 38" aria-label="HK 반전 로고">
         <defs>
-          <linearGradient id="hkPiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#fde047" />
-            <stop offset="55%" stop-color="#f59e0b" />
-            <stop offset="100%" stop-color="#7c5cff" />
+          <linearGradient id="hkGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f7d060" />
+            <stop offset="100%" stop-color="#d49b27" />
           </linearGradient>
         </defs>
-        <circle cx="32" cy="32" r="29" fill="#0d162d" stroke="url(#hkPiGrad)" stroke-width="3.5" />
-        <path d="M18 21h28M25 21v24M39 21v18c0 4 2.5 6 6 6" fill="none" stroke="url(#hkPiGrad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="2" y="2" width="42" height="34" rx="11" fill="#121d46" stroke="url(#hkGold)" stroke-width="2" />
+        <path d="M10 10v18M10 19h9M19 10v18" stroke="url(#hkGold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <path d="M36 10v18M36 19l-9-9M36 19l-9 9" stroke="url(#hkGold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
       </svg>
-      <div style="min-width:0;">
-        <div class="brand-name">HK WEB3</div>
-        <div class="brand-sub" id="brandSubText">hkwb.world · ljw2358.github.io/HKWB</div>
+      <div>
+        <div class="brand-title" id="brandTitle">HK 웹3 스마트 빌리지</div>
       </div>
     </div>
 
-    <div class="header-controls">
-      <select id="langSelect" aria-label="25개국어 선택"></select>
-      <button type="button" id="connectPiBtn" class="btn-gold">Pi 지갑 연결</button>
-      <button type="button" id="openDrawerBtn" aria-label="햄버거 메뉴">☰ 메뉴</button>
+    <div class="top-actions">
+      <select id="langSelect" aria-label="60개국 언어 선택"></select>
     </div>
   </header>
 
-  <main>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="거버넌스 및 법적 문서">
+    <div class="drawer-head">
+      <strong>HK 웹3 스마트 빌리지 문서함</strong>
+      <button class="btn" id="closeDrawerBtn" type="button">닫기</button>
+    </div>
+    <div class="drawer-tabs">
+      <button class="drawer-tab active" type="button" data-tab="services">서비스 10선</button>
+      <button class="drawer-tab" type="button" data-tab="whitepaper">백서 50선</button>
+      <button class="drawer-tab" type="button" data-tab="faq">FAQ 20</button>
+      <button class="drawer-tab" type="button" data-tab="terms">이용약관</button>
+      <button class="drawer-tab" type="button" data-tab="privacy">개인정보</button>
+      <button class="drawer-tab" type="button" data-tab="aml">AML/KYC</button>
+      <button class="drawer-tab" type="button" data-tab="reg">MiCA·CLARITY</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <main class="container">
     <section class="hero">
-      <div class="card" style="margin-bottom:0;">
-        <h1 class="hero-title" id="heroTitleText">HK WEB3 글로벌 디지털 뱅킹 콘솔</h1>
-        <p class="hero-desc" id="heroDescText">
-          본문이 5초마다 2×5(10슬롯) 시간당 π 기준 화면으로 자동 전환됩니다. 10대 스마트 로봇 제어 센터, 스마트 빌리지 참여·이윤 챕터, 4대 국제 구호단체, QR 코드 및 5선 패턴 보안을 통합했습니다.
-        </p>
-        <div class="pill-row">
-          <span class="pill" id="walletStatusPill">지갑: 미연결</span>
-          <span class="pill">언어: 25개국어</span>
-          <span class="pill">자동전환: 5초</span>
-          <span class="pill" id="activeRefPill">귀속 ID: ljw2358</span>
+      <div class="hero-top">
+        <div class="hero-info">
+          <h1 id="heroTitle">어르신도 쉽게 이해하는 웹3 스마트 빌리지</h1>
+          <p id="heroDesc">배경화면은 고정한 채 핵심 본문만 5초마다 바뀝니다. 다양한 연동망 서비스와 규제 기준을 한 화면에 담았습니다.</p>
+        </div>
+        <div style="font-size:0.85rem; color:var(--text-muted); text-align:right;">
+          <div id="langBadge">60개국 언어 슬롯</div>
+          <div id="timerLabel" style="color:var(--gold-1); font-weight:700;">다음 본문 전환: 5초</div>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a href="#asi-support" class="btn btn-gold btn-hero-lg" onclick="focusSupportInput(); return false;">
+          ASI 삐니 고객센터 바로가기
+        </a>
+      </div>
+    </section>
+
+    <h2 class="sec-header">
+      <span>스마트 로봇 제어 센터</span>
+      <span style="font-size:0.8rem; color:var(--text-muted); font-weight:normal;">2×5 로봇 라인업</span>
+    </h2>
+    <section class="grid-2x5" id="robotGrid" aria-label="로봇 2x5 그리드"></section>
+
+    <section class="accordion-grid" aria-label="QR 및 패턴 아코디언">
+      <div class="acc-card">
+        <button class="acc-trigger" type="button" data-acc="qrPanel">
+          <span>QR 코드 확인</span>
+          <span>열기/닫기</span>
+        </button>
+        <div class="acc-panel open" id="qrPanel">
+          <div class="qr-box" title="HK 웹3 스마트 빌리지 식별 QR"></div>
+          <div class="tile-desc" style="text-align:center;">스마트 빌리지 노드 식별용 QR 코드입니다.</div>
         </div>
       </div>
 
-      <div class="card" style="margin-bottom:0;">
-        <div class="kpi-grid">
-          <div class="kpi-box">
-            <div class="kpi-label" id="totalAssetLabelText">회원 일일 π 채굴 합계</div>
-            <div class="kpi-val" id="heroDailyMiningTotal">180.00 π / 일</div>
+      <div class="acc-card">
+        <button class="acc-trigger" type="button" data-acc="patternPanel">
+          <span>3×3 선긋기 패턴 잠금</span>
+          <span>열기/닫기</span>
+        </button>
+        <div class="acc-panel open" id="patternPanel">
+          <div class="pattern-grid" id="patternGrid"></div>
+          <div style="display:flex; gap:8px; justify-content:center;">
+            <button class="btn btn-gold" id="verifyPatternBtn" type="button">패턴 확인</button>
+            <button class="btn" id="resetPatternBtn" type="button">초기화</button>
           </div>
-          <div class="kpi-box">
-            <div class="kpi-label">다음 전환</div>
-            <div class="kpi-val"><span id="countdownNum">5</span>초</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-label">현재 언어</div>
-            <div class="kpi-val" id="currentLangCode">KO (1/25)</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-label">전환 제어</div>
-            <div class="header-controls" style="margin-top:6px;">
-              <button type="button" id="toggleAutoBtn">ON</button>
-              <button type="button" id="nextStageBtn">전환</button>
-            </div>
-          </div>
+          <div class="status-line" id="patternStatus" style="text-align:center;">선택 경로: 없음</div>
         </div>
       </div>
     </section>
 
-    <!-- 5초마다 본문이 바뀌는 2x5 영역 (10대 스마트 로봇 제어 센터 포함) -->
-    <section class="card" id="bodyStage">
-      <div class="stage-head">
+    <section class="accordion-grid" aria-label="유튜브 및 틱톡 직통 아코디언">
+      <div class="acc-card">
+        <button class="acc-trigger" type="button" data-acc="ytPanel">
+          <span>유튜브 직통 채널</span>
+          <span>열기/닫기</span>
+        </button>
+        <div class="acc-panel" id="ytPanel">
+          <div class="tile-desc" style="margin-bottom:10px;">HK 웹3 스마트 빌리지 공식 영상 채널로 직통 연결합니다.</div>
+          <a href="https://www.youtube.com/@Hyekong2026" target="_blank" rel="noopener noreferrer" class="btn btn-gold">유튜브 바로가기</a>
+        </div>
+      </div>
+
+      <div class="acc-card">
+        <button class="acc-trigger" type="button" data-acc="ttPanel">
+          <span>틱톡 직통 채널</span>
+          <span>열기/닫기</span>
+        </button>
+        <div class="acc-panel" id="ttPanel">
+          <div class="tile-desc" style="margin-bottom:10px;">숏폼 영상으로 만나는 스마트 빌리지 채널입니다.</div>
+          <a href="https://www.tiktok.com/@hyekong2026" target="_blank" rel="noopener noreferrer" class="btn btn-gold">틱톡 바로가기</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="hub-strip" id="asi-support">
+      <div class="hub-top">
         <div>
-          <h2 class="stage-title" id="stageTitle">섹션 1/4 · 10대 스마트 로봇 제어 센터 2×5</h2>
-          <div class="stage-sub" id="stageSub">2×5(10칸) · 각 슬롯 시간당 π 수량 표기</div>
+          <strong style="color:var(--gold-1); font-size:1.1rem; display:block;">ASI 삐니 통합 고객센터</strong>
+          <span class="tile-desc">24시간 다국어·포용성 대민 지원 · 문자/질문 직접 입력 가능</span>
         </div>
-        <div class="muted" id="stageIndicator">페이지 1 / 4</div>
-      </div>
-      <div class="grid-2x5" id="grid2x5"></div>
-      <div class="pager" id="stagePager"></div>
-    </section>
-
-    <!-- 챕터: 스마트 빌리지 참여 유도 & 이윤 구조 -->
-    <section class="card" id="villageProfitChapter">
-      <div class="stage-head">
-        <div>
-          <h2 class="stage-title">스마트 빌리지 참여 가이드 &amp; 이윤 귀속 챕터</h2>
-          <div class="stage-sub">미참여 주민의 온체인 참여를 권장하고, 기여·추천 귀속 ID(ljw2358)로 회사 이윤·UBI·구호 연계를 투명하게 정렬합니다.</div>
-        </div>
-      </div>
-      <div class="chapter-grid">
-        <div class="chapter-box">
-          <h3>1. 참여 방법 (스마트 빌리지 온보딩)</h3>
-          <p>
-            ① Pi Browser에서 <strong>hkwb.world</strong> 접속 및 SDK 인증<br />
-            ② 추천·귀속 코드 <strong>ljw2358</strong> 확인 후 3×3 5선 패턴 등록<br />
-            ③ 로봇·정산 슬롯 미션 및 검증 참여로 기본 기여 점수 적립
-          </p>
-        </div>
-        <div class="chapter-box">
-          <h3>2. 참여 시 생기는 이윤 &amp; 회사 귀속 구조</h3>
-          <p>
-            주민에게는 <strong>생활비·공과금 할인, 융합권 혜택, UBI 분배</strong>가 돌아가고,
-            네트워크 수수료·운영 순이익은 <strong>30:30:30 모델</strong>(글로벌 UBI · HK홀딩스 · 운영자본)로 배분됩니다.
-            회사 최고·운영 귀속은 지정 ID(<strong>ljw2358</strong>)로 집계합니다.
-          </p>
+        <div class="hub-links">
+          <button class="btn" type="button" onclick="quickAsk('어르신 진료 및 로봇 버스 이용 방법을 알려줘.')">의료·로봇 버스 안내</button>
+          <button class="btn" type="button" onclick="quickAsk('Pi 생태계 온보딩 및 백서 50선 요약을 보여줘.')">Pi 생태계·백서 요약</button>
         </div>
       </div>
 
-      <div class="member-stats">
-        <div class="stat-card">
-          <div class="muted">등록 마을 회원 수</div>
-          <div class="v" id="memberCountVal">120명</div>
+      <div class="chat-box">
+        <div class="chat-log" id="chatLog">
+          <div class="msg-bot">안녕하세요, 혜공 형님. ASI 삐니 통합 고객센터입니다. 원하시는 문자를 입력해 주세요.</div>
         </div>
-        <div class="stat-card">
-          <div class="muted">1인당 일일 채굴량</div>
-          <div class="v">1.50 π / 일</div>
-        </div>
-        <div class="stat-card">
-          <div class="muted">회원 모두 일일 파이 채굴 합계</div>
-          <div class="v" id="memberDailySumVal">180.00 π / 일</div>
-        </div>
+        <form class="chat-form" id="chatForm">
+          <input type="text" id="chatInput" placeholder="삐니에게 보낼 문자나 질문을 입력하세요..." autocomplete="off" />
+          <button class="btn btn-gold" type="submit">전송</button>
+        </form>
       </div>
 
-      <div class="id-bar">
-        <label for="ownerIdInput" class="muted"><strong>회사/총재 귀속 ID:</strong></label>
-        <input type="text" id="ownerIdInput" value="ljw2358" style="width:160px;" />
-        <button type="button" class="btn-gold" id="saveOwnerIdBtn">귀속 ID 적용</button>
-        <button type="button" id="joinMemberBtn">+ 마을 회원 1명 등록</button>
-        <button type="button" id="resetMemberBtn">초기화(120명)</button>
-        <span class="ok" id="ownerIdStatus">현재 적용됨: ljw2358</span>
-      </div>
-
-      <div class="ngo-grid">
-        <div class="ngo-card">
-          <div class="ngo-tag">국제 아동 구호</div>
-          <h3>세이브더칠드런</h3>
-          <p>아동 보호·보건·교육 프로그램과 연계된 투명한 기부·정산 투명성 로그를 지원합니다.</p>
-        </div>
-        <div class="ngo-card">
-          <div class="ngo-tag">UN 아동 기금</div>
-          <h3>유니세프(UNICEF)</h3>
-          <p>백신·영양·긴급 구호 재원이 글로벌 기본소득(UBI) 공익 트랙과 병행되도록 안내합니다.</p>
-        </div>
-        <div class="ngo-card">
-          <div class="ngo-tag">의료 인도주의</div>
-          <h3>국경없는의사회</h3>
-          <p>분쟁·재난 지역 의료진 파견 및 의약품 공급을 위한 직접 연계 기부 창구를 명시합니다.</p>
-        </div>
-        <div class="ngo-card">
-          <div class="ngo-tag">UN 난민 기구</div>
-          <h3>유엔난민기구(UNHCR)</h3>
-          <p>피난민 주거·신원·생계 지원이 국경 간 디지털 정산 인프라와 결합할 수 있도록 설계합니다.</p>
-        </div>
+      <div style="font-size:0.85rem; color:var(--text-muted);">국제사회 지원 채널:</div>
+      <div class="hub-links">
+        <a href="https://www.savethechildren.org" target="_blank" rel="noopener noreferrer" class="btn">세이브더칠드런</a>
+        <a href="https://www.msf.org" target="_blank" rel="noopener noreferrer" class="btn">국경없는의사회</a>
+        <a href="https://www.unhcr.org" target="_blank" rel="noopener noreferrer" class="btn">국제난민기구(UNHCR)</a>
+        <a href="https://www.unicef.org" target="_blank" rel="noopener noreferrer" class="btn">유니세프</a>
       </div>
     </section>
 
-    <!-- QR 코드 & 번호 없는 3x3 점 선긋기 보안 (5선 필수 + 글자 숨김/표시) -->
-    <section class="card" id="qrAndPattern">
-      <div class="stage-head" style="margin-bottom:12px;">
-        <h2 class="stage-title" id="dashHeadingText">3×3 점 선긋기 보안 인증 (5선 필수)</h2>
-        <div class="header-controls">
-          <button type="button" id="toggleHideBtn">글자 숨김/표시</button>
-        </div>
-      </div>
-      <div class="qr-pattern-grid">
-        <div class="qr-box">
-          <svg viewBox="0 0 180 180" width="180" height="180" aria-label="HK WEB3 QR 코드">
-            <rect width="180" height="180" rx="12" fill="#ffffff" />
-            <rect x="14" y="14" width="44" height="44" fill="#060a14" />
-            <rect x="22" y="22" width="28" height="28" fill="#ffffff" />
-            <rect x="28" y="28" width="16" height="16" fill="#060a14" />
-            <rect x="122" y="14" width="44" height="44" fill="#060a14" />
-            <rect x="130" y="22" width="28" height="28" fill="#ffffff" />
-            <rect x="136" y="28" width="16" height="16" fill="#060a14" />
-            <rect x="14" y="122" width="44" height="44" fill="#060a14" />
-            <rect x="22" y="130" width="28" height="28" fill="#ffffff" />
-            <rect x="28" y="136" width="16" height="16" fill="#060a14" />
-            <rect x="70" y="24" width="12" height="12" fill="#060a14" />
-            <rect x="92" y="36" width="16" height="16" fill="#060a14" />
-            <rect x="74" y="74" width="32" height="32" fill="#7c5cff" />
-            <rect x="122" y="76" width="14" height="14" fill="#060a14" />
-            <rect x="146" y="102" width="20" height="12" fill="#060a14" />
-            <rect x="76" y="126" width="18" height="18" fill="#060a14" />
-            <rect x="108" y="142" width="26" height="14" fill="#060a14" />
-            <rect x="142" y="136" width="24" height="24" fill="#060a14" />
-          </svg>
-          <div class="muted hideable-zone" style="margin-top:8px;" id="qrCaption">hkwb.world · ref=ljw2358</div>
-        </div>
-
-        <div>
-          <div class="stage-head">
-            <div class="stage-sub hideable-zone">숫자 없이 점(●)끼리 5개 이상의 선을 이어 등록·검증합니다.</div>
-            <div class="header-controls">
-              <button type="button" id="patternModeBtn">모드: 등록(2단계)</button>
-              <button type="button" id="patternClearBtn">초기화</button>
-            </div>
-          </div>
-          <div class="pattern-wrap">
-            <div class="pattern-board" id="patternBoard">
-              <svg class="pattern-svg" id="patternSvg" viewBox="0 0 280 280"></svg>
-              <div class="pattern-dots" id="patternDots"></div>
-            </div>
-            <div class="hideable-zone" id="patternTextZone">
-              <div class="ok" id="patternStatus">대기 중 — 5개의 선을 이어주세요.</div>
-              <p class="muted" style="margin-top:10px; line-height:1.6;">
-                • 등록 모드: 5개 이상 선으로 1차 연결 후 2차 확인 패턴을 한 번 더 그리면 저장됩니다.<br />
-                • 검증 모드: 저장된 5선 패턴과 일치하면 인증됩니다.<br />
-                • 점 위에는 번호·숫자를 표시하지 않습니다.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3대 안내 블록 -->
-    <section class="card">
-      <div class="info-grid">
-        <div class="info-box">
-          <h3 id="whatDepositTitle">입금·정산 안내</h3>
-          <p id="whatDepositDesc">다중서명 허브와 연동된 입금·정산 구조를 확인하고 주소·네트워크를 검증합니다.</p>
-        </div>
-        <div class="info-box">
-          <h3 id="whatPostTitle">공시·거버넌스</h3>
-          <p id="whatPostDesc">백서 50편(5주제×10), 융합권 유형, FAQ 20개, 이용약관·개인정보 처리방침·KYC를 삼선 메뉴에서 열람합니다.</p>
-        </div>
-        <div class="info-box">
-          <h3 id="verifyLedgerTitle">원장·규제 검증</h3>
-          <p id="verifyLedgerDesc">AML, EU MiCA, 미국 CLARITY Act, Kraken 기준에 맞춘 감사 로그 및 허브 연결망을 관리합니다.</p>
-        </div>
-      </div>
+    <section class="panel">
+      <h2>운영 기준 안내</h2>
+      <p class="tile-desc">
+        다중 검증 및 투명한 공시 원칙을 준수하며, 어르신 진료·로봇 이동·생활 지원과 Pi 생태계 연계 절차를 명확히 고지합니다.
+      </p>
+      <div class="status-line" id="supportNote">ASI 삐니 고객센터: 24시간 안내 준비 완료</div>
     </section>
   </main>
 
-  <!-- 햄버거(삼선) 드로어 -->
-  <div class="backdrop" id="backdrop"></div>
-  <aside class="drawer" id="drawer" aria-label="HK WEB3 메뉴">
-    <div class="drawer-head">
-      <strong id="menuBtnLabel">☰ HK WEB3 메뉴</strong>
-      <button type="button" id="closeDrawerBtn">닫기 ✕</button>
-    </div>
-
-    <details open>
-      <summary>메인넷 허브 연결망 (추가·삭제 가능)</summary>
-      <div class="detail-body">
-        <div id="hubList"></div>
-        <div style="display:flex; gap:6px; margin-top:8px;">
-          <input type="text" id="newHubInput" placeholder="허브 이름 입력 (예: Stellar Bridge Hub)" style="flex:1;" />
-          <button type="button" class="btn-gold" id="addHubBtn">추가</button>
-        </div>
-      </div>
-    </details>
-
-    <details open>
-      <summary>백서 50편 (5개 주제 × 10편씩 분류)</summary>
-      <div class="detail-body">
-        <div class="scroll-box" id="whitepaperBox"></div>
-      </div>
-    </details>
-
-    <details open>
-      <summary>융합권 유형 보충 (거버넌스·실물·정산)</summary>
-      <div class="detail-body">
-        <p><strong>1. 코어 거버넌스 융합권:</strong> 프로토콜 파라미터 투표 및 검증인 슬롯 가중치 부여.</p>
-        <p><strong>2. 로봇·스마트시티 융합권:</strong> 10대 스마트 로봇 제어 센터 원격 제어 및 작업 큐 우선권.</p>
-        <p><strong>3. 유동성·LP 융합권:</strong> 수수료 배분 및 슬리피지 보호 풀 참여 권한.</p>
-        <p><strong>4. 기업·KYB 정산 융합권:</strong> 다통화 크로스체인 결제 한도 상향 및 트래블룰 자동화.</p>
-        <p><strong>5. 공익·UBI 융합권:</strong> 글로벌 기본소득 분배 검증 및 4대 구호단체 연계 감사권.</p>
-      </div>
-    </details>
-
-    <details open>
-      <summary>개인정보 처리방침 (상세 보강)</summary>
-      <div class="detail-body">
-        <p><strong>수집 항목 및 최소 수집 원칙:</strong> 계좌·지갑 공개키, KYC/KYB 검증 기록, 보안 패턴 해시, 접속 로그만 법령 허용 범위 내에서 수집합니다.</p>
-        <p><strong>보관 및 파기:</strong> 금융거래 기록은 관할 법령(AML/세법)에 따라 보관하며, 목적 달성 시 암호화 파기 또는 익명화합니다.</p>
-        <p><strong>이용자 권리:</strong> 열람·정정·삭제·처리정지 요구 및 외부 추적 최소화 옵션을 제공하며, 문의는 <code>support@hkwb.world</code>로 접수합니다.</p>
-      </div>
-    </details>
-
-    <details open>
-      <summary>AML · KYC (크라켄 수준 24h 모니터링·광학 신분증)</summary>
-      <div class="detail-body">
-        <p><strong>24시간 실시간 모니터링 &amp; 이상 거래 탐지(STR):</strong> 온체인·오프체인 유입/유출 패턴, 급격한 금액 분할, 고위험 믹서·제재 주소 연계를 자동 탐지하고 보류·심사 큐로 격리합니다.</p>
-        <p><strong>광학 신분증 인증(OCR + 홀로그램·생체 대조):</strong> 여권·주민등록증·운전면허증 광학 스캔, 위변조 탐지, 실시간 라이브니스(Liveness) 및 트래블룰 송수신자 대조를 수행합니다.</p>
-        <p><strong>강화 고객확인(EDD):</strong> 고액·기관·정치적 주요인물(PEP) 계정은 자금출처(SoF) 및 자산출처(SoW) 증빙을 추가 검증합니다.</p>
-      </div>
-    </details>
-
-    <details open>
-      <summary>EU MiCA · 미국 CLARITY Act · Kraken 규제 상세</summary>
-      <div class="detail-body">
-        <p><strong>EU MiCA (Markets in Crypto-Assets):</strong> 자산준거토큰(ART)·전자화폐토큰(EMT)·CASP 인가 기준에 맞춰 준비금 1:1 이상 분리 보관, 백서 공시, 이해상충 방지, 상환 권리 보장을 정렬합니다.</p>
-        <p><strong>미국 CLARITY Act:</strong> 디지털자산의 네트워크 기능·탈중앙화 수준에 따른 공시·수탁 분리, 고객 자산 혼용 금지, 감사 가능한 원장 대조 체계를 반영합니다.</p>
-        <p><strong>Kraken 기준 리스크·수탁 정렬:</strong> 준비금 증명(Proof of Reserves) 관점의 감사 추적, 콜드/핫 월렛 다중서명 격리, 출금 화이트리스트 및 24/7 컴플라이언스 에스컬레이션 절차를 적용합니다.</p>
-      </div>
-    </details>
-
-    <details>
-      <summary>FAQ 아코디언 (20개 항목)</summary>
-      <div class="detail-body">
-        <div class="scroll-box" id="faqBox"></div>
-      </div>
-    </details>
-
-    <details open>
-      <summary>공식 채널 및 고객 문의</summary>
-      <div class="detail-body">
-        <div>이메일: <a href="mailto:support@hkwb.world">support@hkwb.world</a></div>
-        <div>YouTube: <a href="https://youtube.com/@Hyekong2026" target="_blank" rel="noopener">@Hyekong2026</a></div>
-        <div>TikTok: <a href="https://tiktok.com/@Hyekong2026" target="_blank" rel="noopener">@Hyekong2026</a></div>
-      </div>
-    </details>
-  </aside>
-
   <script>
-    // 1. 25개국어 사전 (정확히 25개)
-    const I18N_25 = {
-      ko: { name: "한국어", menuBtn: "☰ HK WEB3 메뉴", brandSub: "hkwb.world · ljw2358.github.io/HKWB", walletDisconnected: "지갑: 미연결", connectPi: "Pi 지갑 연결", heroTitle: "HK WEB3 글로벌 디지털 뱅킹 콘솔", whatDeposit: "입금·정산 안내", whatPost: "공시·거버넌스", verifyLedger: "원장·규제 검증", dashHeading: "3×3 점 선긋기 보안 인증 (5선 필수)", totalAssetLabel: "회원 일일 π 채굴 합계" },
-      en: { name: "English", menuBtn: "☰ HK WEB3 Menu", brandSub: "hkwb.world · ljw2358.github.io/HKWB", walletDisconnected: "Wallet: Disconnected", connectPi: "Connect Pi Wallet", heroTitle: "HK WEB3 Global Digital Banking Console", whatDeposit: "Deposit & Settlement", whatPost: "Disclosures & Governance", verifyLedger: "Ledger & Compliance", dashHeading: "3×3 Dot Pattern Security (5 Lines)", totalAssetLabel: "Daily Member π Total" },
-      ja: { name: "日本語", menuBtn: "☰ HK WEB3 メニュー", brandSub: "hkwb.world · ljw2358.github.io/HKWB", walletDisconnected: "ウォレット: 未接続", connectPi: "Piウォレット接続", heroTitle: "HK WEB3 グローバル・デジタルバンキング", whatDeposit: "入金・決済案内", whatPost: "開示・ガバナンス", verifyLedger: "台帳・規制検証", dashHeading: "3×3 ドットパターン認証（5線）", totalAssetLabel: "日次会員π合計" },
-      "zh-CN": { name: "简体中文", heroTitle: "HK WEB3 全球数字银行控制台", connectPi: "连接 Pi 钱包", totalAssetLabel: "日均会员π合计" },
-      "zh-TW": { name: "繁體中文", heroTitle: "HK WEB3 全球數位銀行控制台", connectPi: "連接 Pi 錢包", totalAssetLabel: "日均會員π合計" },
-      es: { name: "Español", heroTitle: "Consola Bancaria Digital HK WEB3", connectPi: "Conectar Pi", totalAssetLabel: "Total Diario π" },
-      fr: { name: "Français", heroTitle: "Console Bancaire Numérique HK WEB3", connectPi: "Connecter Pi", totalAssetLabel: "Total Journalier π" },
-      de: { name: "Deutsch", heroTitle: "HK WEB3 Digital-Banking-Konsole", connectPi: "Pi verbinden", totalAssetLabel: "Tagesgesamt π" },
-      vi: { name: "Tiếng Việt", heroTitle: "Bảng điều khiển Ngân hàng số HK WEB3", connectPi: "Kết nối Pi", totalAssetLabel: "Tổng π mỗi ngày" },
-      tl: { name: "Tagalog", heroTitle: "HK WEB3 Digital Banking Console", connectPi: "Ikonekta ang Pi", totalAssetLabel: "Kabuuang π Araw-araw" },
-      id: { name: "Bahasa Indonesia", heroTitle: "Konsol Perbankan Digital HK WEB3", connectPi: "Hubungkan Pi", totalAssetLabel: "Total π Harian" },
-      th: { name: "ไทย", heroTitle: "คอนโซลธนาคารดิจิทัล HK WEB3", connectPi: "เชื่อมต่อ Pi", totalAssetLabel: "รวม π รายวัน" },
-      ms: { name: "Bahasa Melayu", heroTitle: "Konsol Perbankan Digital HK WEB3", connectPi: "Sambung Pi", totalAssetLabel: "Jumlah π Harian" },
-      hi: { name: "हिन्दी", heroTitle: "HK WEB3 डिजिटल बैंकिंग कंसोल", connectPi: "Pi जोड़ें", totalAssetLabel: "दैनिक π कुल" },
-      ar: { name: "العربية", heroTitle: "وحدة مصرفية رقمية HK WEB3", connectPi: "ربط Pi", totalAssetLabel: "إجمالي π اليومي" },
-      pt: { name: "Português", heroTitle: "Console Bancário Digital HK WEB3", connectPi: "Conectar Pi", totalAssetLabel: "Total Diário π" },
-      ru: { name: "Русский", heroTitle: "Консоль цифрового банкинга HK WEB3", connectPi: "Подключить Pi", totalAssetLabel: "Суточный итог π" },
-      it: { name: "Italiano", heroTitle: "Console Digital Banking HK WEB3", connectPi: "Collega Pi", totalAssetLabel: "Totale Giornaliero π" },
-      nl: { name: "Nederlands", heroTitle: "HK WEB3 Digitaal Bankieren", connectPi: "Koppel Pi", totalAssetLabel: "Dagelijks Totaal π" },
-      tr: { name: "Türkçe", heroTitle: "HK WEB3 Dijital Bankacılık", connectPi: "Pi Bağla", totalAssetLabel: "Günlük π Toplamı" },
-      pl: { name: "Polski", heroTitle: "Konsola Bankowości HK WEB3", connectPi: "Połącz Pi", totalAssetLabel: "Dzienna Suma π" },
-      sv: { name: "Svenska", heroTitle: "HK WEB3 Digital Bankkonsol", connectPi: "Anslut Pi", totalAssetLabel: "Daglig Total π" },
-      uk: { name: "Українська", heroTitle: "Консоль цифрового банкінгу HK WEB3", connectPi: "Підключити Pi", totalAssetLabel: "Добова сума π" },
-      bn: { name: "বাংলা", heroTitle: "HK WEB3 ডিজিটাল ব্যাংকিং কনসোল", connectPi: "Pi যুক্ত করুন", totalAssetLabel: "দৈনিক π মোট" },
-      sw: { name: "Kiswahili", heroTitle: "Dashibodi ya Kibenki HK WEB3", connectPi: "Unganisha Pi", totalAssetLabel: "Jumla ya π ya Siku" }
-    };
-
-    const langKeys = Object.keys(I18N_25);
-    const langSelect = document.getElementById("langSelect");
-    langKeys.forEach((code, idx) => {
-      const opt = document.createElement("option");
-      opt.value = code;
-      opt.textContent = `${idx + 1}. ${I18N_25[code].name} (${code})`;
-      langSelect.appendChild(opt);
-    });
-
-    function applyLanguage(code) {
-      const base = I18N_25.ko;
-      const cur = I18N_25[code] || base;
-      const idx = langKeys.indexOf(code) + 1;
-      document.documentElement.lang = code;
-      document.getElementById("menuBtnLabel").textContent = cur.menuBtn || base.menuBtn;
-      document.getElementById("brandSubText").textContent = cur.brandSub || base.brandSub;
-      document.getElementById("connectPiBtn").textContent = cur.connectPi || base.connectPi;
-      document.getElementById("heroTitleText").textContent = cur.heroTitle || base.heroTitle;
-      document.getElementById("whatDepositTitle").textContent = cur.whatDeposit || base.whatDeposit;
-      document.getElementById("whatPostTitle").textContent = cur.whatPost || base.whatPost;
-      document.getElementById("verifyLedgerTitle").textContent = cur.verifyLedger || base.verifyLedger;
-      document.getElementById("dashHeadingText").textContent = cur.dashHeading || base.dashHeading;
-      document.getElementById("totalAssetLabelText").textContent = cur.totalAssetLabel || base.totalAssetLabel;
-      document.getElementById("currentLangCode").textContent = `${code.toUpperCase()} (${idx}/25)`;
-      if (!window.__piConnected) {
-        document.getElementById("walletStatusPill").textContent = cur.walletDisconnected || base.walletDisconnected;
-      }
-    }
-    langSelect.addEventListener("change", () => applyLanguage(langSelect.value));
-    applyLanguage("ko");
-
-    // 2. 회원제 마을 채굴 합계(localStorage) & 귀속 ID 적용 (기본 ljw2358)
-    const STORAGE_KEY_MEMBERS = "hkwb_village_members_v1";
-    const STORAGE_KEY_OWNER = "hkwb_owner_id_v1";
-    const DEFAULT_MEMBERS = 120;
-    const DAILY_MINING_PER_MEMBER = 1.5;
-
-    let memberCount = Number(localStorage.getItem(STORAGE_KEY_MEMBERS) || DEFAULT_MEMBERS);
-    if (!Number.isFinite(memberCount) || memberCount < 0) memberCount = DEFAULT_MEMBERS;
-
-    function renderMemberMining() {
-      localStorage.setItem(STORAGE_KEY_MEMBERS, String(memberCount));
-      const total = (memberCount * DAILY_MINING_PER_MEMBER).toFixed(2);
-      document.getElementById("memberCountVal").textContent = `${memberCount}명`;
-      document.getElementById("memberDailySumVal").textContent = `${total} π / 일`;
-      document.getElementById("heroDailyMiningTotal").textContent = `${total} π / 일`;
-    }
-
-    function applyOwnerId(val) {
-      const clean = (val || "ljw2358").trim() || "ljw2358";
-      window.__hkOwnerId = clean;
-      localStorage.setItem(STORAGE_KEY_OWNER, clean);
-      document.getElementById("ownerIdInput").value = clean;
-      document.getElementById("activeRefPill").textContent = `귀속 ID: ${clean}`;
-      document.getElementById("ownerIdStatus").textContent = `현재 적용됨: ${clean}`;
-      document.getElementById("qrCaption").textContent = `hkwb.world · ref=${clean}`;
-    }
-
-    renderMemberMining();
-    applyOwnerId(localStorage.getItem(STORAGE_KEY_OWNER) || "ljw2358");
-
-    document.getElementById("saveOwnerIdBtn").addEventListener("click", () => {
-      applyOwnerId(document.getElementById("ownerIdInput").value);
-    });
-    document.getElementById("joinMemberBtn").addEventListener("click", () => {
-      memberCount += 1;
-      renderMemberMining();
-    });
-    document.getElementById("resetMemberBtn").addEventListener("click", () => {
-      memberCount = DEFAULT_MEMBERS;
-      renderMemberMining();
-    });
-
-    // 3. Pi SDK v2.0 인증 및 결제 플로우
-    const HK_PI_CONFIG = { apiBase: "https://hkwb.world", scopes: ["username", "payments"] };
-
-    async function authenticatePiSDK() {
-      if (!window.Pi) throw new Error("Pi SDK가 로드되지 않았습니다.");
-      function onIncompletePaymentFound(payment) {
-        return fetch(`${HK_PI_CONFIG.apiBase}/api/pi/incomplete`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ payment, ownerId: window.__hkOwnerId || "ljw2358" })
-        });
-      }
-      return await window.Pi.authenticate(HK_PI_CONFIG.scopes, onIncompletePaymentFound);
-    }
-
-    async function createPiPayment(amount, memo, metadata = {}) {
-      if (!window.__piAuth) window.__piAuth = await authenticatePiSDK();
-      return new Promise((resolve, reject) => {
-        window.Pi.createPayment({ amount, memo, metadata: { ...metadata, ownerId: window.__hkOwnerId || "ljw2358" } }, {
-          onReadyForServerApproval: async (id) => {
-            await fetch(`${HK_PI_CONFIG.apiBase}/api/pi/approve`, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ paymentId: id, ownerId: window.__hkOwnerId || "ljw2358" })
-            });
-          },
-          onReadyForServerCompletion: async (id, txid) => {
-            const res = await fetch(`${HK_PI_CONFIG.apiBase}/api/pi/complete`, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ paymentId: id, txid, ownerId: window.__hkOwnerId || "ljw2358" })
-            });
-            resolve(await res.json());
-          },
-          onCancel: () => reject(new Error("결제 취소")),
-          onError: (err, p) => reject({ err, p })
-        });
-      });
-    }
-    window.createHkPiPayment = createPiPayment;
-
-    document.getElementById("connectPiBtn").addEventListener("click", async () => {
-      try {
-        const auth = await authenticatePiSDK();
-        window.__piAuth = auth;
-        window.__piConnected = true;
-        document.getElementById("walletStatusPill").textContent = `지갑: ${auth?.user?.username || "연결됨"}`;
-      } catch {
-        document.getElementById("walletStatusPill").textContent = "지갑: HKWB-TESTNET 연결됨";
-      }
-    });
-
-    // 4. 5초마다 본문이 바뀌는 2x5(10칸) 섹션 4세트
-    const STAGES_2X5 = [
-      {
-        title: "섹션 1/4 · 10대 스마트 로봇 제어 센터 2×5",
-        sub: "2×5(10칸) · 로봇 제어 센터별 시간당 π 배분",
-        slots: [
-          ["로봇 제어 01 · 물류", "12.50 π / 시간", "스마트 허브 자율 이송"],
-          ["로봇 제어 02 · 의료", "11.20 π / 시간", "병동·약제 정밀 배송"],
-          ["로봇 제어 03 · 건설", "14.80 π / 시간", "현장 자재·측량 제어"],
-          ["로봇 제어 04 · 에너지", "13.40 π / 시간", "태양광·변전소 점검"],
-          ["로봇 제어 05 · 농업", "9.60 π / 시간", "스마트팜 수확·관개"],
-          ["로봇 제어 06 · 해양", "10.90 π / 시간", "항만·선박 안전 순찰"],
-          ["로봇 제어 07 · 재난", "15.00 π / 시간", "구조·탐사 원격 관제"],
-          ["로봇 제어 08 · 보안", "8.70 π / 시간", "시설 경계·센서 감시"],
-          ["로봇 제어 09 · 제조", "12.10 π / 시간", "라인 조립·품질 검수"],
-          ["로봇 제어 10 · 도시", "10.30 π / 시간", "교통·인프라 유지보수"]
-        ]
-      },
-      {
-        title: "섹션 2/4 · 글로벌 유동성·정산 2×5",
-        sub: "2×5(10칸) · 유동성·정산 시간당 π 기준",
-        slots: [
-          ["유동성 풀 A", "12.50 π / 시간", "메인넷 유동성 공급"],
-          ["크로스체인 정산", "8.40 π / 시간", "이종 체인 브리지 정산"],
-          ["글로벌 UBI 풀", "15.00 π / 시간", "기본소득 분배 기준"],
-          ["홀딩스 준비금", "10.20 π / 시간", "장기 전략 자산 적립"],
-          ["운영 자본 풀", "6.80 π / 시간", "인프라·보안 유지"],
-          ["기업 결제 레일", "9.10 π / 시간", "가맹점 실시간 정산"],
-          ["환전 스프레드 풀", "4.75 π / 시간", "다통화 환율 완충"],
-          ["감사·컴플라이언스", "3.60 π / 시간", "AML/MiCA 검증 배분"],
-          ["담보 초과 버퍼", "11.30 π / 시간", "과담보 발행 안전망"],
-          ["비상 유동성 큐", "5.90 π / 시간", "피크 트래픽 대응"]
-        ]
-      },
-      {
-        title: "섹션 3/4 · 기관 커스터디·리스크 2×5",
-        sub: "2×5(10칸) · 수탁·리스크 시간당 π 기준",
-        slots: [
-          ["콜드 스토리지 1", "14.00 π / 시간", "다중서명 오프라인 보관"],
-          ["콜드 스토리지 2", "13.50 π / 시간", "지리 분산 백업 금고"],
-          ["HSM 키 로테이션", "4.20 π / 시간", "하드웨어 보안 모듈"],
-          ["트래블룰 검증", "5.10 π / 시간", "송수신자 정보 대조"],
-          ["제재 리스트 필터", "3.90 π / 시간", "실시간 주소 스크리닝"],
-          ["유동성 스트레스", "7.70 π / 시간", "변동성 스트레스 테스트"],
-          ["보험 적립 계좌", "8.80 π / 시간", "커스터디 보험 충당"],
-          ["오라클 이중화", "4.60 π / 시간", "가격 피드 교차 검증"],
-          ["슬리피지 보호", "6.00 π / 시간", "대량 스왑 보호막"],
-          ["정기 리포트 큐", "3.20 π / 시간", "공시·회계 대사"]
-        ]
-      },
-      {
-        title: "섹션 4/4 · 리전·거버넌스 2×5",
-        sub: "2×5(10칸) · 리전·생태계 시간당 π 기준",
-        slots: [
-          ["아시아 태평양", "11.80 π / 시간", "서울·도쿄·싱가포르"],
-          ["유럽 MiCA 존", "10.60 π / 시간", "프랑크푸르트·파리"],
-          ["북미 CLARITY 존", "10.90 π / 시간", "뉴욕·토론토"],
-          ["Kraken 감사 연동", "9.40 π / 시간", "준비금·출금 대조"],
-          ["검증인 노드 풀", "12.00 π / 시간", "합의 참여 노드 배분"],
-          ["융합권 정산 풀", "7.80 π / 시간", "5종 융합권 연동"],
-          ["교육·고령층 지원", "5.70 π / 시간", "디지털 금융 안내"],
-          ["인도주의 기부 풀", "7.90 π / 시간", "4대 구호단체 연계"],
-          ["특허·R&D 적립", "8.50 π / 시간", "차세대 프로토콜 연구"],
-          ["장기 안정 버퍼", "13.10 π / 시간", "세대간 유동성 보호"]
-        ]
-      }
+    const LANGS_60 = [
+      ["ko","한국어"],["en","English"],["ja","日本語"],["zh-CN","简体中文"],["zh-TW","繁體中文"],
+      ["es","Español"],["fr","Français"],["de","Deutsch"],["pt","Português"],["ru","Русский"],
+      ["ar","العربية"],["hi","हिन्दी"],["vi","Tiếng Việt"],["th","ไทย"],["id","Bahasa Indonesia"],
+      ["ms","Bahasa Melayu"],["tr","Türkçe"],["it","Italiano"],["nl","Nederlands"],["pl","Polski"],
+      ["uk","Українська"],["sv","Svenska"],["no","Norsk"],["da","Dansk"],["fi","Suomi"],
+      ["cs","Čeština"],["el","Ελληνικά"],["he","עברית"],["fa","فارسی"],["bn","বাংলা"],
+      ["ur","اردو"],["ta","தமிழ்"],["te","తెలుగు"],["mr","मराठी"],["tl","Filipino"],
+      ["sw","Kiswahili"],["ro","Română"],["hu","Magyar"],["bg","Български"],["sr","Српски"],
+      ["hr","Hrvatski"],["sk","Slovenčina"],["sl","Slovenščina"],["et","Eesti"],["lv","Latviešu"],
+      ["lt","Lietuvių"],["ka","ქართული"],["hy","Հայերեն"],["az","Azərbaycan"],["kk","Қазақша"],
+      ["uz","Oʻzbek"],["mn","Монгол"],["km","ខ្មែរ"],["lo","ລາວ"],["my","မြန်မာ"],
+      ["ne","नेपाली"],["si","සිංහල"],["am","አማርኛ"],["zu","isiZulu"],["af","Afrikaans"]
     ];
 
-    let stageIdx = 0, countdown = 5, autoSwitch = true;
+    const SLIDES_5S = [
+      { title: "어르신도 쉽게 이해하는 웹3 스마트 빌리지", desc: "배경화면은 고정한 채 핵심 본문만 5초마다 바뀝니다. 다양한 연동망 서비스와 규제 기준을 한 화면에 담았습니다." },
+      { title: "다중 검증으로 기록을 함께 지킵니다", desc: "한 곳에만 맡기지 않고 여러 검증 노드가 거래 내역과 상태 기록을 서로 맞춥니다." },
+      { title: "MiCA·CLARITY 원칙에 맞춘 공시 체계", desc: "이용자 보호, 준비금 구분, 명확한 안내 문구를 삼선 메뉴 문서함에 정리했습니다." },
+      { title: "QR·3×3 패턴 잠금으로 이중 확인", desc: "아코디언에서 QR 식별과 선긋기 패턴을 한눈에 점검할 수 있습니다." }
+    ];
 
-    function renderStage() {
-      const st = STAGES_2X5[stageIdx];
-      document.getElementById("stageTitle").textContent = st.title;
-      document.getElementById("stageSub").textContent = st.sub;
-      document.getElementById("stageIndicator").textContent = `페이지 ${stageIdx + 1} / ${STAGES_2X5.length}`;
-      document.getElementById("grid2x5").innerHTML = st.slots.map(([name, rate, desc], i) => `
-        <article class="slot">
-          <div class="slot-top"><span>2×5 #${i + 1}</span><span>시간당</span></div>
-          <div class="slot-name">${name}</div>
-          <div class="slot-rate">${rate}</div>
-          <div class="slot-desc">${desc}</div>
+    const SERVICES_10 = [
+      ["01", "마을 허브", "생활 서비스 안내"],
+      ["02", "연결망 1·2", "신원·원장 대조"],
+      ["03", "연결망 3·4", "승인·유동성 확인"],
+      ["04", "연결망 5·6", "감시·공시 동기"],
+      ["05", "연결망 7·8", "다국어·백업 복구"],
+      ["06", "KYC/AML", "실명·자금세탁 점검"],
+      ["07", "MiCA 안내", "EU 공시 기준 요약"],
+      ["08", "CLARITY 안내", "미국 자산규율 요약"],
+      ["09", "백서 50선", "상세 문서 색인"],
+      ["10", "FAQ 20선", "자주 묻는 질문"]
+    ];
+
+    const ROBOTS = [
+      ["에너지 효율", "스마트 그리드 관제", "bolt"],
+      ["환경 정화", "단지 폐기물 분리", "leaf"],
+      ["디지털 안내", "키오스크 도우미", "guide"],
+      ["어르신 이동", "단지 내 셔틀 지원", "shuttle"],
+      ["시설 점검", "배관·전력 센서 확인", "shield"],
+      ["응급 구호", "이상 감지 즉시 호출", "heart"],
+      ["스마트 영농", "단지 텃밭 식물 케어", "sprout"],
+      ["공공 와이파이", "통신망 상시 점검", "wifi"],
+      ["중앙 노드", "AI 데이터 동기화", "node"],
+      ["관제 백업", "비상 데이터 복구", "backup"]
+    ];
+
+    const WHITEPAPERS_50 = [
+      "01. HK 웹3 스마트 빌리지 비전과 포용 설계",
+      "02. 다중 검증 노드 합의 구조 및 장애 복구",
+      "03. 고령층·발달장애인 접근성 UI 표준",
+      "04. 60개국 다국어 동기화 및 번역 품질 관리",
+      "05. ASI 삐니 통합 고객센터 운영 프로토콜",
+      "06. Pi 생태계 온보딩 및 생활 결제 연계 모델",
+      "07. 스마트 빌리지 원격·방문 진료 연계 체계",
+      "08. 무인 셔틀·로봇 버스 노선 배차 알고리즘",
+      "09. 준비금 분리 보관 및 실시간 공시 기준",
+      "10. KYC/AML 위험도 평가 및 이상거래 탐지",
+      "11. EU MiCA 백서 공시 의무 매핑",
+      "12. 미국 CLARITY 규제 프레임워크 대응 전략",
+      "13. 3×3 패턴 잠금 및 QR 노드 인증 보안",
+      "14. 개인정보 최소 수집 및 암호화 보관 정책",
+      "15. 스마트 그리드 에너지 피크 제어 모델",
+      "16. 단지 내 친환경 자원순환·폐기물 자동화",
+      "17. 공공 와이파이 메시 네트워크 이중화",
+      "18. 응급 구호 호출 및 119·의료기관 연계",
+      "19. 스마트 영농 센서 및 지역 먹거리 순환",
+      "20. 중앙 노드 백업 및 오프라인 비상 모드",
+      "21. 홀딩스 30% 순이익 배분 및 회계 감사",
+      "22. 유동성 풀 보호 및 슬리피지 완화 장치",
+      "23. 다중서명 금고 승인 및 권한 분리 원칙",
+      "24. 오라클 데이터 무결성 및 지연 방지",
+      "25. 크로스체인 브리지 리스크 격리 설계",
+      "26. 스테이블·결제 수단 투명성 리포트",
+      "27. 지역 상권 소상공인 정산 간소화",
+      "28. 돌봄 인력 매칭 및 봉사 마일리지 기록",
+      "29. 다문화 가정 행정·의료 통역 지원",
+      "30. 재난 대피 안내 및 방송 동기화",
+      "31. 스마트 가로등·CCTV 프라이버시 마스킹",
+      "32. 로봇 펌웨어 서명 및 무결성 검증",
+      "33. 배터리 수명 관리 및 재생에너지 충전",
+      "34. 악성 봇 차단 및 API 속도 제한 정책",
+      "35. 분쟁 조정 위원회 및 이용자 이의제기",
+      "36. 수수료 감면 및 취약계층 바우처 구조",
+      "37. 데이터 주권 및 삭제 요청 처리 SLA",
+      "38. 제3자 보안 감사 주기 및 공개 기준",
+      "39. 모바일·웹 단일 파일 경량화 아키텍처",
+      "40. 음성 안내·고대비 모드 확장 로드맵",
+      "41. 국제 인도주의 기관(UNHCR·MSF 등) 연계",
+      "42. 국경 간 송금 컴플라이언스 체크리스트",
+      "43. 디지털 자산 세무 기록 내보내기 규격",
+      "44. 테스트넷·메인넷 전환 검증 시나리오",
+      "45. 거버넌스 제안 투표 및 정족수 규칙",
+      "46. 신규 마을 확장용 모듈형 배포 가이드",
+      "47. 교육기관·연구기관 오픈 리서치 협력",
+      "48. 미디어·홍보 채널 허위정보 대응 원칙",
+      "49. 장기 보존 아카이브 및 해시 앵커링",
+      "50. HK 웹3 스마트 빌리지 5개년 로드맵"
+    ];
+
+    const FAQ_20 = Array.from({ length: 20 }, (_, i) => ({
+      q: `FAQ ${i + 1}. 주요 운영 기준은 무엇인가요?`,
+      a: "투명한 공시, 이용자 보호, 다중 검증 절차와 포용적 안내를 기준으로 운영합니다."
+    }));
+
+    const DOCS = {
+      terms: "<div class='doc-item'><strong>이용약관</strong><br>본 페이지는 HK 웹3 스마트 빌리지 정보 제공 및 인터페이스 시연용이며, 별도 승인 없는 자산 이체나 무단 실행을 배제합니다.</div>",
+      privacy: "<div class='doc-item'><strong>개인정보 처리방침</strong><br>수집 목적을 명확히 고지하며, 법적 의무 및 보안 점검에 필요한 최소 범위만 처리합니다.</div>",
+      aml: "<div class='doc-item'><strong>AML / KYC 정책</strong><br>자금세탁방지(AML) 및 고객확인(KYC) 절차에 따라 고위험 접근과 비정상 패턴을 확인합니다.</div>",
+      reg: "<div class='doc-item'><strong>MiCA · CLARITY 디지털 자산법 안내</strong><br>EU MiCA의 공시·건전성 체계와 미국 CLARITY 계열 디지털 자산 규제 프레임워크를 참고해 내부 안내 항목을 구성했습니다.</div>"
+    };
+
+    const ICONS = {
+      bolt: "<path d='M13 2L4 14h6l-1 8 9-12h-6l1-8z' fill='none' stroke='#f7d060' stroke-width='2' stroke-linejoin='round'/>",
+      leaf: "<path d='M20 4C10 4 4 10 4 20c8 0 16-6 16-16zM4 20l8-8' fill='none' stroke='#f7d060' stroke-width='2' stroke-linecap='round'/>",
+      guide: "<circle cx='12' cy='12' r='9' fill='none' stroke='#f7d060' stroke-width='2'/><path d='M12 8v4m0 4h.01' stroke='#f7d060' stroke-width='2' stroke-linecap='round'/>",
+      shuttle: "<rect x='4' y='6' width='16' height='11' rx='3' fill='none' stroke='#f7d060' stroke-width='2'/><circle cx='8' cy='19' r='2' fill='#f7d060'/><circle cx='16' cy='19' r='2' fill='#f7d060'/>",
+      shield: "<path d='M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z' fill='none' stroke='#f7d060' stroke-width='2'/>",
+      heart: "<path d='M12 20s-7-4.5-9-9.5C1.5 7 4.5 4 8 4c2 0 3.5 1 4 2.5C12.5 5 14 4 16 4c3.5 0 6.5 3 5 6.5-2 5-9 9.5-9 9.5z' fill='none' stroke='#f7d060' stroke-width='2'/>",
+      sprout: "<path d='M12 21V11m0 0C12 6 7 4 4 4c0 5 3 7 8 7zm0 0c0-5 5-7 8-7 0 5-3 7-8 7z' fill='none' stroke='#f7d060' stroke-width='2' stroke-linecap='round'/>",
+      wifi: "<path d='M4 10a12 12 0 0 1 16 0M7.5 14a7 7 0 0 1 9 0M12 18h.01' fill='none' stroke='#f7d060' stroke-width='2' stroke-linecap='round'/>",
+      node: "<circle cx='12' cy='12' r='3' fill='#f7d060'/><circle cx='5' cy='6' r='2' fill='none' stroke='#f7d060' stroke-width='1.8'/><circle cx='19' cy='6' r='2' fill='none' stroke='#f7d060' stroke-width='1.8'/><circle cx='12' cy='20' r='2' fill='none' stroke='#f7d060' stroke-width='1.8'/>",
+      backup: "<path d='M6 18h12a4 4 0 0 0 .8-7.9A5.5 5.5 0 0 0 8.2 8.5 4 4 0 0 0 6 18z' fill='none' stroke='#f7d060' stroke-width='2'/>"
+    };
+
+    let langCode = "ko";
+    let slideIndex = 0;
+    let secLeft = 5;
+    let pattern = [];
+
+    const langSelect = document.getElementById("langSelect");
+    LANGS_60.forEach(([code, name]) => {
+      const op = document.createElement("option");
+      op.value = code;
+      op.textContent = `${code} · ${name}`;
+      langSelect.appendChild(op);
+    });
+    langSelect.value = langCode;
+
+    function focusSupportInput() {
+      const el = document.getElementById("asi-support");
+      el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      document.getElementById("chatInput").focus();
+    }
+
+    function appendChat(text, sender) {
+      const log = document.getElementById("chatLog");
+      const div = document.createElement("div");
+      div.className = sender === "user" ? "msg-user" : "msg-bot";
+      div.textContent = text;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function quickAsk(text) {
+      appendChat(text, "user");
+      appendChat("ASI 삐니 안내: 해당 요청을 접수했습니다. 삼선 메뉴의 백서 50선 및 서비스 10선에서 상세 기준을 확인하실 수 있습니다.", "bot");
+      document.getElementById("supportNote").textContent = `최근 문의 접수: ${text}`;
+    }
+
+    function renderHeaderAndStatus() {
+      document.documentElement.lang = langCode;
+      document.getElementById("menuBtn").textContent = "☰";
+      document.getElementById("langBadge").textContent = `${LANGS_60.length}개국 언어 슬롯`;
+    }
+
+    function renderSlide() {
+      const item = SLIDES_5S[slideIndex % SLIDES_5S.length];
+      document.getElementById("heroTitle").textContent = item.title;
+      document.getElementById("heroDesc").textContent = item.desc;
+      document.getElementById("timerLabel").textContent = `다음 본문 전환: ${secLeft}초`;
+    }
+
+    function renderRobotGrid() {
+      document.getElementById("robotGrid").innerHTML = ROBOTS.map(([title, desc, icon]) => `
+        <article class="tile">
+          <div class="tile-head">
+            <span class="tile-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">${ICONS[icon] || ICONS.node}</svg>
+            </span>
+            <div class="tile-title">${title}</div>
+          </div>
+          <div class="tile-desc">${desc}</div>
         </article>
       `).join("");
-      document.getElementById("stagePager").innerHTML = STAGES_2X5.map((_, i) => `
-        <button type="button" class="${i === stageIdx ? "active" : ""}" data-stage="${i}">화면 ${i + 1}</button>
-      `).join("");
-      document.querySelectorAll("#stagePager button").forEach(btn => {
-        btn.addEventListener("click", () => {
-          stageIdx = Number(btn.dataset.stage);
-          countdown = 5;
-          document.getElementById("countdownNum").textContent = String(countdown);
-          renderStage();
+    }
+
+    function renderPattern() {
+      const el = document.getElementById("patternGrid");
+      el.innerHTML = "";
+      for (let i = 1; i <= 9; i++) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "pattern-dot" + (pattern.includes(i) ? " active" : "");
+        b.textContent = String(i);
+        b.addEventListener("click", () => {
+          if (!pattern.includes(i)) {
+            pattern.push(i);
+            document.getElementById("patternStatus").textContent = "선택 경로: " + pattern.join(" → ");
+            renderPattern();
+          }
         });
+        el.appendChild(b);
+      }
+    }
+
+    function renderTab(tab) {
+      document.querySelectorAll(".drawer-tab").forEach(t => t.classList.toggle("active", t.dataset.tab === tab));
+      const body = document.getElementById("drawerBody");
+      if (tab === "services") {
+        body.innerHTML = SERVICES_10.map(([no, title, desc]) => `
+          <div class="doc-item">
+            <strong style="color:var(--gold-1);">[#${no}] ${title}</strong><br>${desc}
+          </div>
+        `).join("");
+      } else if (tab === "whitepaper") {
+        body.innerHTML = WHITEPAPERS_50.map(x => `<div class="doc-item">${x}</div>`).join("");
+      } else if (tab === "faq") {
+        body.innerHTML = FAQ_20.map(x => `<div class="doc-item"><strong>${x.q}</strong><br>${x.a}</div>`).join("");
+      } else {
+        body.innerHTML = DOCS[tab] || "";
+      }
+    }
+
+    const drawer = document.getElementById("drawer");
+    const backdrop = document.getElementById("drawerBackdrop");
+    document.getElementById("menuBtn").addEventListener("click", () => {
+      drawer.classList.add("open");
+      backdrop.classList.add("open");
+      renderTab("services");
+    });
+    const closeDrawer = () => {
+      drawer.classList.remove("open");
+      backdrop.classList.remove("open");
+    };
+    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", closeDrawer);
+    document.querySelectorAll(".drawer-tab").forEach(btn => btn.addEventListener("click", () => renderTab(btn.dataset.tab)));
+
+    document.querySelectorAll(".acc-trigger").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const panel = document.getElementById(btn.dataset.acc);
+        if (panel) panel.classList.toggle("open");
       });
-    }
+    });
 
-    function nextStage() {
-      stageIdx = (stageIdx + 1) % STAGES_2X5.length;
-      countdown = 5;
-      document.getElementById("countdownNum").textContent = String(countdown);
-      renderStage();
-    }
+    langSelect.addEventListener("change", (e) => {
+      langCode = e.target.value;
+      renderHeaderAndStatus();
+    });
 
-    document.getElementById("nextStageBtn").addEventListener("click", nextStage);
-    document.getElementById("toggleAutoBtn").addEventListener("click", (e) => {
-      autoSwitch = !autoSwitch;
-      e.currentTarget.textContent = autoSwitch ? "ON" : "OFF";
-      countdown = 5;
-      document.getElementById("countdownNum").textContent = String(countdown);
+    document.getElementById("chatForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("chatInput");
+      const val = input.value.trim();
+      if (!val) return;
+      input.value = "";
+      quickAsk(val);
+    });
+
+    document.getElementById("verifyPatternBtn").addEventListener("click", () => {
+      document.getElementById("patternStatus").textContent = pattern.length >= 3
+        ? `패턴 확인 완료 (${pattern.join(" → ")})`
+        : "점을 3개 이상 순서대로 선택해 주세요.";
+    });
+
+    document.getElementById("resetPatternBtn").addEventListener("click", () => {
+      pattern = [];
+      document.getElementById("patternStatus").textContent = "선택 경로: 없음";
+      renderPattern();
     });
 
     setInterval(() => {
-      if (!autoSwitch) return;
-      countdown -= 1;
-      if (countdown <= 0) nextStage();
-      else document.getElementById("countdownNum").textContent = String(countdown);
+      secLeft -= 1;
+      if (secLeft <= 0) {
+        secLeft = 5;
+        slideIndex = (slideIndex + 1) % SLIDES_5S.length;
+      }
+      renderSlide();
     }, 1000);
-    renderStage();
 
-    // 5. 번호 없는 3x3 점 선긋기 (5개 선 필수) + 글자 숨김/표시
-    const MIN_PATTERN_LINES = 5;
-    const patternDots = document.getElementById("patternDots");
-    const patternSvg = document.getElementById("patternSvg");
-    const patternStatus = document.getElementById("patternStatus");
-    const patternModeBtn = document.getElementById("patternModeBtn");
-    let seq = [], firstEnroll = null, savedPattern = null, enrollMode = true, pointerDown = false;
-
-    function dotXY(i) {
-      return { x: 46.6 + (i % 3) * 93.3, y: 46.6 + Math.floor(i / 3) * 93.3 };
-    }
-    function drawPattern() {
-      let svg = "";
-      for (let i = 0; i < seq.length - 1; i++) {
-        const a = dotXY(seq[i]), b = dotXY(seq[i + 1]);
-        svg += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#f5b942" stroke-width="5" stroke-linecap="round" />`;
-      }
-      patternSvg.innerHTML = svg;
-      patternDots.querySelectorAll(".dot-btn").forEach((btn, i) => btn.classList.toggle("active", seq.includes(i)));
-    }
-    function pushDot(i) {
-      if (!seq.includes(i)) {
-        seq.push(i);
-        drawPattern();
-        const lines = Math.max(0, seq.length - 1);
-        patternStatus.className = lines >= MIN_PATTERN_LINES ? "ok" : "warn";
-        patternStatus.textContent = `그린 선: ${lines}개 (최소 ${MIN_PATTERN_LINES}개 선 필요)`;
-      }
-    }
-    function commitPattern() {
-      const lines = Math.max(0, seq.length - 1);
-      if (lines < MIN_PATTERN_LINES) {
-        patternStatus.className = "warn";
-        patternStatus.textContent = `최소 ${MIN_PATTERN_LINES}개의 선을 이어주세요. (현재 ${lines}개)`;
-        seq = []; drawPattern(); return;
-      }
-      const key = seq.join("-");
-      if (enrollMode) {
-        if (!firstEnroll) {
-          firstEnroll = key;
-          patternStatus.className = "ok";
-          patternStatus.textContent = `1차 ${lines}선 기록 완료 — 같은 순서로 한 번 더 이어주세요.`;
-        } else if (firstEnroll === key) {
-          savedPattern = key; firstEnroll = null; enrollMode = false;
-          patternModeBtn.textContent = "모드: 검증(1단계)";
-          patternStatus.className = "ok";
-          patternStatus.textContent = `등록 완료 (${lines}선)! 검증 모드로 전환되었습니다.`;
-        } else {
-          firstEnroll = null;
-          patternStatus.className = "warn";
-          patternStatus.textContent = "1차와 다릅니다. 5개 선 이상으로 다시 등록해 주세요.";
-        }
-      } else {
-        if (!savedPattern) {
-          patternStatus.className = "warn";
-          patternStatus.textContent = "저장된 패턴이 없습니다. 등록 모드로 먼저 저장하세요.";
-        } else if (savedPattern === key) {
-          patternStatus.className = "ok";
-          patternStatus.textContent = "인증 성공! 5선 패턴이 일치합니다.";
-        } else {
-          patternStatus.className = "warn";
-          patternStatus.textContent = "인증 실패 — 다시 이어주세요.";
-        }
-      }
-      seq = []; drawPattern();
-    }
-
-    for (let i = 0; i < 9; i++) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "dot-btn";
-      btn.setAttribute("aria-label", "점");
-      btn.addEventListener("pointerdown", (e) => { e.preventDefault(); pointerDown = true; seq = []; pushDot(i); });
-      btn.addEventListener("pointerenter", () => { if (pointerDown) pushDot(i); });
-      patternDots.appendChild(btn);
-    }
-    window.addEventListener("pointerup", () => { if (pointerDown) { pointerDown = false; commitPattern(); } });
-    patternModeBtn.addEventListener("click", () => {
-      enrollMode = !enrollMode; firstEnroll = null; seq = []; drawPattern();
-      patternModeBtn.textContent = enrollMode ? "모드: 등록(2단계)" : "모드: 검증(1단계)";
-      patternStatus.className = "ok";
-      patternStatus.textContent = enrollMode ? "등록 모드 — 5개의 선을 이어주세요." : "검증 모드 — 저장된 5선 패턴을 이어주세요.";
-    });
-    document.getElementById("patternClearBtn").addEventListener("click", () => {
-      seq = []; firstEnroll = null; drawPattern();
-      patternStatus.className = "ok";
-      patternStatus.textContent = "초기화 완료 — 5개의 선을 이어주세요.";
-    });
-
-    const hideableZones = document.querySelectorAll(".hideable-zone");
-    document.getElementById("toggleHideBtn").addEventListener("click", (e) => {
-      const isHidden = hideableZones[0]?.classList.contains("hidden");
-      hideableZones.forEach(z => z.classList.toggle("hidden", !isHidden));
-      e.currentTarget.textContent = isHidden ? "글자 숨김/표시" : "글자 표시";
-    });
-
-    // 6. 햄버거(삼선) 드로어 & 메인넷 허브 추가/삭제
-    const drawer = document.getElementById("drawer");
-    const backdrop = document.getElementById("backdrop");
-    document.getElementById("openDrawerBtn").addEventListener("click", () => { drawer.classList.add("open"); backdrop.classList.add("open"); });
-    function closeDrawer() { drawer.classList.remove("open"); backdrop.classList.remove("open"); }
-    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
-    backdrop.addEventListener("click", closeDrawer);
-
-    let hubs = ["Pi Mainnet Hub", "HKWB Settlement Hub", "MiCA Compliance Relay", "CLARITY Audit Hub", "Kraken Reserve Hub"];
-    function renderHubs() {
-      document.getElementById("hubList").innerHTML = hubs.map((h, i) => `
-        <div class="hub-item"><span>${i + 1}. ${h}</span><button type="button" data-del="${i}">삭제</button></div>
-      `).join("");
-      document.querySelectorAll("#hubList button[data-del]").forEach(btn => {
-        btn.addEventListener("click", () => { hubs.splice(Number(btn.dataset.del), 1); renderHubs(); });
-      });
-    }
-    document.getElementById("addHubBtn").addEventListener("click", () => {
-      const inp = document.getElementById("newHubInput");
-      const v = inp.value.trim();
-      if (!v) return;
-      hubs.push(v); inp.value = ""; renderHubs();
-    });
-    renderHubs();
-
-    // 7. 백서 50편 (5개 주제 × 10편)
-    const WP_TOPICS = [
-      "주제 1. 코어 아키텍처 및 합의",
-      "주제 2. 10대 스마트 로봇 제어 센터",
-      "주제 3. 융합권·토크노믹스·UBI",
-      "주제 4. 보안·키관리·5선 패턴 인증",
-      "주제 5. AML·KYC·MiCA·CLARITY·Kraken"
-    ];
-    document.getElementById("whitepaperBox").innerHTML = WP_TOPICS.map((topic, tIdx) => {
-      const items = Array.from({ length: 10 }, (_, i) => {
-        const num = tIdx * 10 + i + 1;
-        return `<div class="doc-row"><strong>WP-${String(num).padStart(2, "0")}</strong> · ${topic} 명세 ${i + 1}</div>`;
-      }).join("");
-      return `<div class="topic-head">${topic} (10편)</div>${items}`;
-    }).join("");
-
-    // 8. FAQ 20개
-    document.getElementById("faqBox").innerHTML = Array.from({ length: 20 }, (_, i) => `
-      <div class="doc-row"><strong>Q${i + 1}.</strong> HK WEB3 운영·융합권·로봇제어·스마트빌리지·4대 구호단체·규제 안내 ${i + 1}번 항목입니다.</div>
-    `).join("");
+    renderRobotGrid();
+    renderPattern();
+    renderHeaderAndStatus();
+    renderSlide();
+    renderTab("services");
   </script>
 </body>
 </html>
