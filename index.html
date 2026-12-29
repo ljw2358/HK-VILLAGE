@@ -130,7 +130,6 @@
       padding: 10px 12px;
     }
     .price { font-size: 17px; font-weight: 800; color: #fff; }
-    .score { font-size: 13px; font-weight: 700; color: var(--warn); }
     .actions { display: flex; gap: 8px; margin-top: auto; }
     button {
       cursor: pointer;
@@ -258,8 +257,8 @@
 
     <div class="kpi-bar">
       <div class="kpi">
-        <div class="label" id="uiDashHeading">총 점수 (100점 만점)</div>
-        <div class="val ok" id="kpiScore">0점</div>
+        <div class="label" id="uiDashHeading">제어 상태</div>
+        <div class="val ok" id="kpiStatus">정상</div>
       </div>
       <div class="kpi">
         <div class="label">활성 서비스</div>
@@ -389,7 +388,7 @@
         whatDeposit: "예치 안내",
         whatPost: "기록 안내",
         verifyLedger: "원장 검증",
-        dashHeading: "총 점수 (100점 만점)",
+        dashHeading: "제어 상태",
         totalAssetLabel: "누적 결제 파이(Pi)"
       },
       en: {
@@ -403,7 +402,7 @@
         whatDeposit: "Deposit Guide",
         whatPost: "Ledger Guide",
         verifyLedger: "Verify Ledger",
-        dashHeading: "Score (Out of 100)",
+        dashHeading: "Control Status",
         totalAssetLabel: "Total Pi Settled"
       },
       ja: {
@@ -417,7 +416,7 @@
         whatDeposit: "預入案内",
         whatPost: "記録案内",
         verifyLedger: "台帳検証",
-        dashHeading: "合計スコア (100点満点)",
+        dashHeading: "制御状態",
         totalAssetLabel: "累計決済 Pi"
       },
       "zh-CN": {
@@ -431,7 +430,7 @@
         whatDeposit: "质押说明",
         whatPost: "记录说明",
         verifyLedger: "账本校验",
-        dashHeading: "总分 (满分 100 分)",
+        dashHeading: "控制状态",
         totalAssetLabel: "累计结算 Pi"
       },
       "zh-TW": {
@@ -445,7 +444,7 @@
         whatDeposit: "質押說明",
         whatPost: "紀錄說明",
         verifyLedger: "帳本驗證",
-        dashHeading: "總分 (滿分 100 分)",
+        dashHeading: "控制狀態",
         totalAssetLabel: "累計結算 Pi"
       },
       es: {
@@ -459,7 +458,7 @@
         whatDeposit: "Guía de depósito",
         whatPost: "Guía de registro",
         verifyLedger: "Verificar libro",
-        dashHeading: "Puntuación (sobre 100)",
+        dashHeading: "Estado de control",
         totalAssetLabel: "Total Pi liquidado"
       },
       fr: {
@@ -473,7 +472,7 @@
         whatDeposit: "Guide dépôt",
         whatPost: "Guide journal",
         verifyLedger: "Vérifier registre",
-        dashHeading: "Score (sur 100)",
+        dashHeading: "État du contrôle",
         totalAssetLabel: "Total Pi réglé"
       },
       de: {
@@ -487,7 +486,7 @@
         whatDeposit: "Einzahlungshinweis",
         whatPost: "Protokollhinweis",
         verifyLedger: "Ledger prüfen",
-        dashHeading: "Gesamtpunktzahl (von 100)",
+        dashHeading: "Steuerstatus",
         totalAssetLabel: "Summe Pi abgerechnet"
       },
       it: {
@@ -501,7 +500,7 @@
         whatDeposit: "Guida deposito",
         whatPost: "Guida registro",
         verifyLedger: "Verifica registro",
-        dashHeading: "Punteggio (su 100)",
+        dashHeading: "Stato controllo",
         totalAssetLabel: "Totale Pi liquidato"
       },
       pt: {
@@ -515,7 +514,7 @@
         whatDeposit: "Guia de depósito",
         whatPost: "Guia de registro",
         verifyLedger: "Verificar razão",
-        dashHeading: "Pontuação (de 100)",
+        dashHeading: "Status de controle",
         totalAssetLabel: "Total Pi liquidado"
       },
       ru: {
@@ -529,7 +528,7 @@
         whatDeposit: "Депозит",
         whatPost: "Журнал",
         verifyLedger: "Проверка реестра",
-        dashHeading: "Итог (из 100)",
+        dashHeading: "Статус контроля",
         totalAssetLabel: "Всего Pi списано"
       },
       ar: {
@@ -543,7 +542,7 @@
         whatDeposit: "دليل الإيداع",
         whatPost: "دليل السجل",
         verifyLedger: "التحقق من السجل",
-        dashHeading: "النتيجة (من 100)",
+        dashHeading: "حالة التحكم",
         totalAssetLabel: "إجمالي Pi المسوى"
       },
       hi: {
@@ -557,7 +556,7 @@
         whatDeposit: "जमा मार्गदर्शिका",
         whatPost: "लॉग मार्गदर्शिका",
         verifyLedger: "लेज़र सत्यापन",
-        dashHeading: "कुल अंक (100 में से)",
+        dashHeading: "नियंत्रण स्थिति",
         totalAssetLabel: "कुल Pi भुगतान"
       },
       vi: {
@@ -571,7 +570,7 @@
         whatDeposit: "Hướng dẫn ký quỹ",
         whatPost: "Hướng dẫn ghi nhận",
         verifyLedger: "Xác minh sổ cái",
-        dashHeading: "Tổng điểm (trên 100)",
+        dashHeading: "Trạng thái điều khiển",
         totalAssetLabel: "Tổng Pi đã thanh toán"
       },
       th: {
@@ -585,7 +584,7 @@
         whatDeposit: "คู่มือฝากสินทรัพย์",
         whatPost: "คู่มือบันทึก",
         verifyLedger: "ตรวจสอบบัญชีแยกประเภท",
-        dashHeading: "คะแนนรวม (เต็ม 100)",
+        dashHeading: "สถานะการควบคุม",
         totalAssetLabel: "Pi ที่ชำระสะสม"
       },
       id: {
@@ -599,7 +598,7 @@
         whatDeposit: "Panduan deposit",
         whatPost: "Panduan catatan",
         verifyLedger: "Verifikasi buku besar",
-        dashHeading: "Skor (dari 100)",
+        dashHeading: "Status kontrol",
         totalAssetLabel: "Total Pi terselesaikan"
       },
       ms: {
@@ -613,7 +612,7 @@
         whatDeposit: "Panduan deposit",
         whatPost: "Panduan rekod",
         verifyLedger: "Sahkan lejar",
-        dashHeading: "Skor (daripada 100)",
+        dashHeading: "Status kawalan",
         totalAssetLabel: "Jumlah Pi selesai"
       },
       tr: {
@@ -627,7 +626,7 @@
         whatDeposit: "Yatırım rehberi",
         whatPost: "Kayıt rehberi",
         verifyLedger: "Defteri doğrula",
-        dashHeading: "Puan (100 üzerinden)",
+        dashHeading: "Kontrol durumu",
         totalAssetLabel: "Toplam Pi ödemesi"
       },
       nl: {
@@ -641,7 +640,7 @@
         whatDeposit: "Stortingsgids",
         whatPost: "Logboekgids",
         verifyLedger: "Grootboek verifiëren",
-        dashHeading: "Score (van 100)",
+        dashHeading: "Controlestatus",
         totalAssetLabel: "Totaal Pi verrekend"
       },
       pl: {
@@ -655,7 +654,7 @@
         whatDeposit: "Przewodnik depozytu",
         whatPost: "Przewodnik wpisów",
         verifyLedger: "Weryfikuj księgę",
-        dashHeading: "Wynik (na 100)",
+        dashHeading: "Status sterowania",
         totalAssetLabel: "Suma rozliczonego Pi"
       },
       sv: {
@@ -669,7 +668,7 @@
         whatDeposit: "Insättningsguide",
         whatPost: "Loggguide",
         verifyLedger: "Verifiera liggare",
-        dashHeading: "Poäng (av 100)",
+        dashHeading: "Kontrollstatus",
         totalAssetLabel: "Totalt Pi reglerat"
       },
       no: {
@@ -683,7 +682,7 @@
         whatDeposit: "Innskuddsguide",
         whatPost: "Logg-guide",
         verifyLedger: "Verifiser reskontro",
-        dashHeading: "Poengsum (av 100)",
+        dashHeading: "Kontrollstatus",
         totalAssetLabel: "Totalt Pi oppgjort"
       },
       da: {
@@ -697,7 +696,7 @@
         whatDeposit: "Indskudsguide",
         whatPost: "Logguide",
         verifyLedger: "Bekræft hovedbog",
-        dashHeading: "Score (ud af 100)",
+        dashHeading: "Kontrolstatus",
         totalAssetLabel: "Samlet Pi afregnet"
       },
       fi: {
@@ -711,7 +710,7 @@
         whatDeposit: "Talletusopas",
         whatPost: "Lokiopas",
         verifyLedger: "Vahvista kirjanpito",
-        dashHeading: "Pisteet (100:sta)",
+        dashHeading: "Hallintatila",
         totalAssetLabel: "Yhteensä Pi selvitetty"
       },
       el: {
@@ -725,7 +724,7 @@
         whatDeposit: "Οδηγός κατάθεσης",
         whatPost: "Οδηγός καταγραφής",
         verifyLedger: "Επαλήθευση καθολικού",
-        dashHeading: "Βαθμολογία (στα 100)",
+        dashHeading: "Κατάσταση ελέγχου",
         totalAssetLabel: "Σύνολο Pi εκκαθάρισης"
       }
     };
@@ -801,13 +800,13 @@
     }, 5000);
 
     const SERVICES = [
-      { id: "emergency", name: "응급 구조", weight: 20, piFee: 1.8, active: false, score: 0, metric: "이상 감지 즉시 호출 · SLA 30초 이내" },
-      { id: "senior", name: "어르신 이동", weight: 15, piFee: 1.8, active: false, score: 0, metric: "배차 대기 단축 · 안전사고 0건" },
-      { id: "energy", name: "에너지 효율", weight: 15, piFee: 2.0, active: false, score: 0, metric: "피크 부하 절감 · 이상 소비 차단" },
-      { id: "facility", name: "시설 점검", weight: 15, piFee: 2.0, active: false, score: 0, metric: "정기 점검 이행 · 결함 조기 탐지" },
-      { id: "park", name: "공원 및 아파트 경로당 관제", weight: 15, piFee: 1.8, active: false, score: 0, metric: "센서·CCTV 99.5% · 취약시간 대응" },
-      { id: "env", name: "환경 정화", weight: 10, piFee: 1.8, active: false, score: 0, metric: "청결·공기질 개선 · 민원 재발 방지" },
-      { id: "agri", name: "스마트 영농", weight: 10, piFee: 2.0, active: false, score: 0, metric: "온·습도 제어 · 자동 명령 성공률" }
+      { id: "emergency", name: "응급 구조", piFee: 1.8, active: false, metric: "이상 감지 즉시 호출 · SLA 30초 이내" },
+      { id: "senior", name: "어르신 이동", piFee: 1.8, active: false, metric: "배차 대기 단축 · 안전사고 0건" },
+      { id: "energy", name: "에너지 효율", piFee: 2.0, active: false, metric: "피크 부하 절감 · 이상 소비 차단" },
+      { id: "facility", name: "시설 점검", piFee: 2.0, active: false, metric: "정기 점검 이행 · 결함 조기 탐지" },
+      { id: "park", name: "공원 및 아파트 경로당 관제", piFee: 1.8, active: false, metric: "센서·CCTV 99.5% · 취약시간 대응" },
+      { id: "env", name: "환경 정화", piFee: 1.8, active: false, metric: "청결·공기질 개선 · 민원 재발 방지" },
+      { id: "agri", name: "스마트 영농", piFee: 2.0, active: false, metric: "온·습도 제어 · 자동 명령 성공률" }
     ];
 
     let totalPiSpent = 0;
@@ -850,7 +849,6 @@
       closePattern();
       if (!svc) return;
       svc.active = true;
-      svc.score = Math.max(svc.score, Math.round(svc.weight * 0.9));
       totalPiSpent += svc.piFee;
       addLog(`${svc.name} 스마트키 승인 완료 → 즉시 가동 (${svc.piFee.toFixed(2)} π 차감)`, "ok");
       pendingId = null;
@@ -881,7 +879,6 @@
           <div class="metric">${s.metric}</div>
           <div class="price-row">
             <span class="price">${s.piFee.toFixed(2)} π</span>
-            <span class="score">배점 ${s.weight}점 (현재 ${s.score}점)</span>
           </div>
           <div class="actions">
             ${s.active
@@ -897,10 +894,9 @@
 
     function updateKPIs() {
       const activeList = SERVICES.filter((s) => s.active);
-      const totalScore = SERVICES.reduce((acc, s) => acc + s.score, 0);
       const perSec = activeList.reduce((acc, s) => acc + (s.piFee * 0.001), 0);
 
-      document.getElementById("kpiScore").textContent = `${totalScore}점`;
+      document.getElementById("kpiStatus").textContent = activeList.length > 0 ? "가동 중" : "정상";
       document.getElementById("kpiActive").textContent = `${activeList.length} / ${SERVICES.length}`;
       document.getElementById("kpiCost").textContent = `${totalPiSpent.toFixed(2)} π`;
       document.getElementById("activeRobotCount").textContent = `${activeList.length} 대`;
@@ -912,7 +908,7 @@
       if (!svc) return;
       pendingId = id;
       document.getElementById("patternTitle").textContent = `${svc.name} 스마트키 승인`;
-      document.getElementById("patternFeeHint").textContent = `승인 금액: ${svc.piFee.toFixed(2)} π · 배점 ${svc.weight}점`;
+      document.getElementById("patternFeeHint").textContent = `승인 금액: ${svc.piFee.toFixed(2)} π`;
       createPatternGrid();
       patternModal.classList.add("open");
     };
@@ -961,8 +957,10 @@
     renderLangGroups();
     populateLanguages();
     applyLanguage("ko");
-    addLog("HK Web3 스마트 빌리지 제어 센터 초기화 완료 (25개국어 적용).");
+    addLog("HK Web3 스마트 빌리지 제어 센터 초기화 완료.");
     renderServices();
   </script>
 </body>
 </html>
+
+
