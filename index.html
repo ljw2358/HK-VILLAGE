@@ -38,11 +38,7 @@
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; }
     .hk-logo {
       display: inline-flex;
       align-items: center;
@@ -100,10 +96,11 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
     .robot-name { font-size: 13px; color: var(--muted); }
     .robot-price { font-size: 20px; font-weight: 800; color: #fff; }
+    .robot-rate { font-size: 13px; color: var(--accent); font-weight: 700; }
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -148,6 +145,15 @@
     summary { cursor: pointer; font-weight: 700; }
     .wp-list { margin: 10px 0 0; padding-left: 18px; font-size: 13px; }
     .wp-list li { margin-bottom: 6px; }
+    .faq-item {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+    }
+    .faq-q { font-weight: 700; font-size: 13.5px; color: #fff; }
+    .faq-a { margin-top: 4px; font-size: 13px; color: var(--muted); }
     .badge {
       display: inline-block;
       padding: 2px 8px;
@@ -207,8 +213,8 @@
 
   <main id="top">
     <section>
-      <h2>스마트 로봇 라인업 (2×5 가격 그리드)</h2>
-      <p class="muted">가로 5열 × 세로 2줄 구성입니다. 카드에는 가격만 표기했습니다. (중도해지 2%, AI 상한 4% 이하)</p>
+      <h2>스마트 로봇 라인업 (2×5 가격 · 시간당 π 사용료)</h2>
+      <p class="muted">가로 5열 × 세로 2줄 구성입니다. 카드별 기준가와 시간당 사용료(π/시간)를 함께 표시했습니다. (중도해지 2%, AI 상한 4% 이하)</p>
       <div id="robotGrid" class="grid-2x5"></div>
     </section>
 
@@ -248,6 +254,12 @@
         <span class="muted" id="cycleStatus">현재 테마: 1/5</span>
       </div>
       <div id="whitepaperContainer"></div>
+    </section>
+
+    <section>
+      <h2>자주 묻는 질문 (FAQ 20선)</h2>
+      <p class="muted">로봇 시간당 과금, 소유권·이메일 등록, 패턴 보안, 규제 및 정산 규칙을 정리했습니다.</p>
+      <div id="faqContainer"></div>
     </section>
 
     <section>
@@ -292,7 +304,18 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const PRICES = ["1.8 π", "2.4 π", "3.1 π", "3.6 π", "4.2 π", "4.8 π", "5.5 π", "6.2 π", "7.0 π", "8.4 π"];
+    const ROBOTS = [
+      { name: "HK SMART #1 · 홈 케어", price: "1.8 π", hourly: "0.02 π/시간" },
+      { name: "HK SMART #2 · 패트롤", price: "2.4 π", hourly: "0.03 π/시간" },
+      { name: "HK SMART #3 · 물류 보조", price: "3.1 π", hourly: "0.04 π/시간" },
+      { name: "HK SMART #4 · 그린 에너지", price: "3.6 π", hourly: "0.05 π/시간" },
+      { name: "HK SMART #5 · 메디컬 서포트", price: "4.2 π", hourly: "0.06 π/시간" },
+      { name: "HK SMART #6 · 팜 가드", price: "4.8 π", hourly: "0.07 π/시간" },
+      { name: "HK SMART #7 · 텍타일 어시스트", price: "5.5 π", hourly: "0.09 π/시간" },
+      { name: "HK SMART #8 · 인더스트리얼 암", price: "6.2 π", hourly: "0.11 π/시간" },
+      { name: "HK SMART #9 · 센트리 코어", price: "7.0 π", hourly: "0.13 π/시간" },
+      { name: "HK SMART #10 · 마스터 노드", price: "8.4 π", hourly: "0.15 π/시간" }
+    ];
 
     const THEMES = [
       {
@@ -313,7 +336,7 @@
       {
         title: "테마 2 (11~20): 핵심 뱅킹·로봇 정산 메커니즘",
         items: [
-          "11. 스마트 로봇 단위 가격 기반 즉시 정산 구조",
+          "11. 스마트 로봇 단위 가격 및 시간당(π/시간) 정산 구조",
           "12. 에스크로형 결제 상태 머신 및 분쟁 예방",
           "13. 다중 서명·승인 임계치 기반 출금 통제",
           "14. 유동성 풀 완충 계층과 슬리피지 보호",
@@ -372,11 +395,38 @@
       }
     ];
 
+    const FAQ_20 = [
+      ["Q01. 로봇 시간당 사용료는 어떻게 계산되나요?", "HK SMART #1(0.02 π/시간)부터 #10(0.15 π/시간)까지 가동 등급별 기준 단가가 적용됩니다."],
+      ["Q02. 대기 상태에서도 시간당 요금이 청구되나요?", "둘러보기 모드에서는 청구되지 않으며, 실거래 모드에서 활성 세션 기준으로만 집계됩니다."],
+      ["Q03. 소유권과 이메일은 왜 입력하나요?", "기기 권한 확인, AS 접수, 보안 경보 및 규정상 안내 수신을 위해 필요합니다."],
+      ["Q04. 3×3 패턴에 숫자가 없는 이유는 무엇인가요?", "시각적 간섭을 줄이고 점 위치 기반 인증만 남기기 위해 숫자 표기를 제거했습니다."],
+      ["Q05. 최초 패턴 등록은 몇 번 확인하나요?", "오입력 방지를 위해 최초 등록 시 2회 확인 후 저장하며, 이후에는 1회 인증합니다."],
+      ["Q06. PIN 번호는 평문으로 저장되나요?", "아니요. 브라우저 Web Crypto API로 SHA-256 해시 처리 후 로컬 원장 갱신에 활용합니다."],
+      ["Q07. 중도해지 수수료는 얼마인가요?", "약정 중도해지 기준 2%가 적용되며, AI 리스크 상한은 4% 이하로 제한됩니다."],
+      ["Q08. 순이익 30:30:30 구조는 무엇인가요?", "글로벌 UBI 30%, HK홀딩스 30%, 운영자금 30% 배분 원칙을 의미합니다."],
+      ["Q09. 백서 50선은 어떻게 구성되어 있나요?", "5개 대주제(열린 금융·정산·보안·생태계·규제)당 10개씩 총 50개 항목으로 구성됩니다."],
+      ["Q10. 5초 순환 버튼은 무엇을 하나요?", "백서 5개 테마를 5초 간격으로 차례로 펼쳐 미리볼 수 있게 합니다."],
+      ["Q11. KYC/AML은 어떤 기준을 따르나요?", "크라켄 기준 단계별 본인확인(기초·신분증·EDD·KYB), 제재·PEP 스크리닝, 트래블 룰을 반영합니다."],
+      ["Q12. EU MiCA 핵심 조항은 무엇이 포함되나요?", "자본건전성(Art. 67), 기록보존(Art. 68), 자산분리(Art. 70), 민원 SLA(Art. 71)를 안내합니다."],
+      ["Q13. EU AMLR 트래블 룰 기준은 어떻게 되나요?", "2027-07-10 전면 시행 기준 €1,000 트래블 룰 정렬을 목표로 합니다."],
+      ["Q14. 미국 CLARITY Act는 현재 확정법인가요?", "제안/계류 맥락을 명시하며 SEC·CFTC 관할 구분과 BSA·1099-DA 호환 로깅을 준비합니다."],
+      ["Q15. 기록 보존 기간은 얼마나 되나요?", "규제 및 감사 요건에 맞춰 5~7년 아카이브 정책을 기준으로 삼습니다."],
+      ["Q16. 원장 해시 버튼은 무엇을 기록하나요?", "현재 모드, 언어, 타임스탬프를 체이닝한 SHA-256 다이제스트를 갱신합니다."],
+      ["Q17. GitHub Pages에 바로 올릴 수 있나요?", "외부 의존성이 없는 단일 index.html이므로 그대로 저장소에 붙여넣어 배포할 수 있습니다."],
+      ["Q18. 여러 대의 로봇을 동시에 묶을 수 있나요?", "2×5 라인업에서 원하는 기기를 선택해 운영 정책을 일괄 적용할 수 있습니다."],
+      ["Q19. AS 및 고객센터 문의 채널은 어디인가요?", "하단 HK 고객센터(ASI 삐니) 및 support@hkwb.world로 접수할 수 있습니다."],
+      ["Q20. 공식 채널은 어디서 확인하나요?", "YouTube @Hyekong2026 및 TikTok @hyekong2025 채널을 안내합니다."]
+    ];
+
     const robotGrid = document.getElementById("robotGrid");
-    PRICES.forEach((price, idx) => {
+    ROBOTS.forEach((r) => {
       const card = document.createElement("div");
       card.className = "robot-card";
-      card.innerHTML = `<div class="robot-name">HK SMART #${idx + 1}</div><div class="robot-price">${price}</div>`;
+      card.innerHTML = `
+        <div class="robot-name">${r.name}</div>
+        <div class="robot-price">${r.price}</div>
+        <div class="robot-rate">${r.hourly}</div>
+      `;
       robotGrid.appendChild(card);
     });
 
@@ -461,6 +511,14 @@
       `;
       wpContainer.appendChild(det);
       return det;
+    });
+
+    const faqContainer = document.getElementById("faqContainer");
+    FAQ_20.forEach(([q, a]) => {
+      const div = document.createElement("div");
+      div.className = "faq-item";
+      div.innerHTML = `<div class="faq-q">${q}</div><div class="faq-a">${a}</div>`;
+      faqContainer.appendChild(div);
     });
 
     let cycleTimer = null;
