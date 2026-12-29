@@ -39,28 +39,10 @@
       justify-content: space-between;
       gap: 16px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .brand-title {
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-    .brand-sub {
-      font-size: 12px;
-      color: var(--accent);
-      min-height: 19px;
-      transition: opacity 0.25s ease;
-    }
-    .lang-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 12px; color: var(--accent); min-height: 19px; transition: opacity 0.25s ease; }
+    .lang-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .lang-bar select,
     .lang-bar input {
       background: var(--panel);
@@ -70,26 +52,18 @@
       padding: 8px 12px;
       font-size: 13px;
     }
-    .kpi-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .kpi-bar { display: flex; flex-wrap: wrap; gap: 10px; }
     .kpi {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 8px 14px;
-      min-width: 124px;
+      min-width: 128px;
     }
     .kpi .label { font-size: 11px; color: var(--muted); }
     .kpi .val { font-size: 16px; font-weight: 700; color: var(--accent); }
     .kpi .val.ok { color: var(--accent-2); }
-    .hero {
-      max-width: 1320px;
-      margin: 20px auto 0;
-      padding: 0 24px;
-    }
+    .hero { max-width: 1320px; margin: 20px auto 0; padding: 0 24px; }
     .hero-card {
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(18, 26, 48, 0.95));
       border: 1px solid var(--border);
@@ -101,20 +75,9 @@
       justify-content: space-between;
       gap: 16px;
     }
-    .hero-card h1 {
-      margin: 0 0 6px;
-      font-size: 22px;
-    }
-    .hero-card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .hero-card h1 { margin: 0 0 6px; font-size: 22px; }
+    .hero-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     main {
       max-width: 1320px;
       margin: 0 auto;
@@ -123,9 +86,7 @@
       grid-template-columns: 2fr 1fr;
       gap: 20px;
     }
-    @media (max-width: 980px) {
-      main { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 980px) { main { grid-template-columns: 1fr; } }
     .section-title {
       font-size: 16px;
       font-weight: 700;
@@ -134,11 +95,7 @@
       align-items: center;
       justify-content: space-between;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-      gap: 14px;
-    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 14px; }
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -151,12 +108,7 @@
     }
     .card:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, 0.5); }
     .card.active { border-color: var(--accent-2); box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.25); }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .badge {
       font-size: 11px;
       font-weight: 600;
@@ -166,10 +118,7 @@
       color: var(--accent);
       white-space: nowrap;
     }
-    .badge.active {
-      background: rgba(34, 197, 94, 0.18);
-      color: var(--accent-2);
-    }
+    .badge.active { background: rgba(34, 197, 94, 0.18); color: var(--accent-2); }
     .service-name { font-size: 16px; font-weight: 700; }
     .metric { font-size: 12px; color: var(--muted); }
     .price-row {
@@ -182,11 +131,7 @@
     }
     .price { font-size: 17px; font-weight: 800; color: #fff; }
     .score { font-size: 13px; font-weight: 700; color: var(--warn); }
-    .actions {
-      display: flex;
-      gap: 8px;
-      margin-top: auto;
-    }
+    .actions { display: flex; gap: 8px; margin-top: auto; }
     button {
       cursor: pointer;
       border: none;
@@ -197,11 +142,7 @@
       transition: opacity 0.15s ease;
     }
     button:hover { opacity: 0.92; }
-    .btn-approve {
-      flex: 1;
-      background: var(--accent);
-      color: #061326;
-    }
+    .btn-approve { flex: 1; background: var(--accent); color: #061326; }
     .btn-stop {
       background: rgba(239, 68, 68, 0.18);
       color: #fca5a5;
@@ -212,23 +153,14 @@
       color: var(--text);
       border: 1px solid var(--border);
     }
-    .side {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+    .side { display: flex; flex-direction: column; gap: 16px; }
     .panel {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
     }
-    .billing-box {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 13px;
-    }
+    .billing-box { display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
     .billing-line {
       display: flex;
       justify-content: space-between;
@@ -258,18 +190,8 @@
       padding: 14px 16px;
       margin-top: 14px;
     }
-    details.policy-box summary {
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 14px;
-      color: var(--text);
-    }
-    details.policy-box .content {
-      margin-top: 12px;
-      color: var(--muted);
-      font-size: 13.5px;
-      line-height: 1.65;
-    }
+    details.policy-box summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--text); }
+    details.policy-box .content { margin-top: 12px; color: var(--muted); font-size: 13.5px; line-height: 1.65; }
     details.policy-box p { margin: 0 0 10px 0; }
     .pattern-overlay {
       position: fixed;
@@ -309,10 +231,7 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .pattern-dot.active {
-      background: var(--accent);
-      transform: scale(1.15);
-    }
+    .pattern-dot.active { background: var(--accent); transform: scale(1.15); }
     .btn-cancel { background: var(--panel-2); color: var(--text); }
     .btn-confirm { background: var(--accent-2); color: #052e16; }
   </style>
@@ -332,8 +251,8 @@
     </div>
 
     <div class="lang-bar">
-      <input type="search" id="langSearch" placeholder="50개국어 검색 (예: 일본, 독일, 스페인)" aria-label="언어 검색" />
-      <select id="langSelect" aria-label="50개국어 선택"></select>
+      <input type="search" id="langSearch" placeholder="25개국어 검색 (예: 일본, 독일, 스페인)" aria-label="언어 검색" />
+      <select id="langSelect" aria-label="25개국어 선택"></select>
       <button class="btn-secondary" id="walletBtn">지갑 미연결</button>
     </div>
 
@@ -361,7 +280,7 @@
     <div class="hero-card">
       <div>
         <h1 id="uiHeroTitle">어르신도 쉽게 이해하는 웹3 주제 빌리지</h1>
-        <p id="uiHeroDesc">파이(Pi) 코인 기준 과금 및 3x3 선 긋기 패턴 승인으로 7대 로봇 서비스를 즉시 가동합니다.</p>
+        <p id="uiHeroDesc">파이(Pi) 코인 기준 과금 및 3x3 선 긋기 스마트키 승인으로 7대 로봇 서비스를 즉시 가동합니다.</p>
       </div>
       <div class="hero-actions">
         <button class="btn-approve" id="uiConnectPi">지갑 연결 및 승인</button>
@@ -375,7 +294,7 @@
   <main>
     <section>
       <div class="section-title">
-        <span>7대 로봇 서비스 (클릭 → 3x3 패턴 승인 → 즉시 가동)</span>
+        <span>7대 로봇 서비스 (클릭 → 3x3 스마트키 선 긋기 → 즉시 가동)</span>
         <span id="activeLangBadge" style="font-size:12px; color:var(--accent);">현재 언어: 한국어 (ko)</span>
       </div>
       <div class="grid" id="serviceGrid"></div>
@@ -383,16 +302,16 @@
       <details class="policy-box" open>
         <summary>[#06] KYC/AML 실명자금세탁 점검 · 크라켄 표준 적용 안내</summary>
         <div class="content">
-          <p><strong>엄격한 신원 확인(KYC) 및 글로벌 라이선스:</strong> 본 시스템은 크라켄(Kraken) 수준의 보안 및 자금세탁방지(AML) 체계를 따르며, FinCEN MSB 및 주요 관할권 라이선스 기준에 부합하는 실명 확인을 수행합니다.</p>
-          <p><strong>계정 등급별 검증 및 데이터 대조:</strong> 개인 일반, 한도 상향, 법인 계정을 구분하여 정부 발행 신분증, 실거주지 증빙, 납세자 식별 정보 및 필요 시 생체 인증을 대조합니다.</p>
-          <p><strong>실시간 이상 거래 모니터링:</strong> 온체인 트랜잭션과 오프체인 결제 로그를 교차 검증하고, 이상 징후 감지 시 즉시 거래를 제한해 컴플라이언스 검토로 전환합니다.</p>
+          <p><strong>엄격한 신원 확인(KYC) 및 글로벌 라이선스:</strong> 본 시스템은 크라켄(Kraken) 수준의 보안 및 자금세탁방지(AML) 체계를 계승하여 FinCEN MSB 및 주요 관할권 라이선스 기준에 부합하는 실명 인증을 수행합니다.</p>
+          <p><strong>계정 등급별 검증 및 데이터 대조:</strong> 개인 일반, 한도 상향, 법인 계정을 구분하여 정부 발행 신분증, 실거주지 증빙, 납세자 식별 정보 및 생체 인증을 대조합니다.</p>
+          <p><strong>실시간 이상 거래 모니터링:</strong> 온체인 트랜잭션과 오프체인 결제 로그를 교차 검증하고, 이상 징후 감지 시 즉시 거래를 동결해 컴플라이언스 검토로 전환합니다.</p>
         </div>
       </details>
 
       <details class="policy-box">
         <summary>[#07] 유럽 MiCA 규제 대응 핵심 · EU 공시 기준 요약</summary>
         <div class="content">
-          <p><strong>CASP 인가 및 단일 패스포팅:</strong> EU MiCA 체계에 따라 인가 요건과 역권유(Reverse Solicitation) 제한 기준을 준수하며, 27개 EU/EEA 회원국 대상 공시 및 거버넌스 기준을 반영합니다.</p>
+          <p><strong>CASP 인가 및 단일 패스포팅:</strong> EU MiCA 체계에 따라 인가 요건과 역권유(Reverse Solicitation) 제한 기준을 준수하며, EU/EEA 27개 회원국 대상 공시 및 거버넌스 기준을 반영합니다.</p>
           <p><strong>자산 분리 보관 및 일일 대사:</strong> 고객 자산과 운영 자금을 분리 보관하고 일일 대사(Daily Reconciliation) 및 민원 처리·기록 보존 기준을 적용합니다.</p>
         </div>
       </details>
@@ -400,15 +319,15 @@
       <details class="policy-box">
         <summary>[#08] CLARITY 안내 · 미국 암호자산 규율 및 자산 보관 기준 요약</summary>
         <div class="content">
-          <p><strong>자산 분류 및 수탁 기준:</strong> SEC·CFTC 규제 동향과 수탁 거버넌스 기준을 반영해 다중 키 공동 승인(Multi-sig) 및 독립 보안 점검 체계를 유지합니다.</p>
+          <p><strong>자산 분류 및 수탁 기준:</strong> SEC·CFTC 규제 동향과 수탁 거버넌스 기준을 반영해 다중 키 공동 승인(Multi-sig) 및 연례 독립 보안 점검 체계를 유지합니다.</p>
         </div>
       </details>
 
       <details class="policy-box">
         <summary>[#09] 고정 유지 항목 (AML · KYC · MiCA · CLARITY · 패스워드 · FAQ)</summary>
         <div class="content">
-          <p><strong>패스워드 및 보안 키:</strong> FIDO2 패스키, 타임락, 3x3 패턴 승인을 병행하며 기존 정책 구조를 그대로 유지합니다.</p>
-          <p><strong>FAQ:</strong> 서비스 승인은 3x3 선 긋기로 처리되며, 중지 시 추가 누적 차감이 멈춥니다.</p>
+          <p><strong>패스워드 및 스마트키:</strong> 3x3 선 긋기 패턴 스마트키와 패스키 승인을 병행하며 기존 정책 구조를 그대로 유지합니다.</p>
+          <p><strong>FAQ:</strong> 서비스 승인은 3x3 스마트키 선 긋기로 처리되며, 중지 시 추가 누적 차감이 멈춥니다.</p>
         </div>
       </details>
     </section>
@@ -417,23 +336,16 @@
       <div class="panel">
         <div class="section-title"><span>Pi 결제 및 과금 요약</span></div>
         <div class="billing-box">
-          <div class="billing-line">
-            <span>정산 기준</span>
-            <strong>파이(Pi) 실시간 차감</strong>
-          </div>
-          <div class="billing-line">
-            <span>대표 단가</span>
-            <strong>1.80 π / 2.00 π</strong>
-          </div>
-          <div class="billing-line">
-            <span>활성 로봇 수</span>
-            <strong id="activeRobotCount">0 대</strong>
-          </div>
-          <div class="billing-line">
-            <span>추정 초당 소모 Pi</span>
-            <strong id="perSecondPi">0.000 π/s</strong>
-          </div>
+          <div class="billing-line"><span>정산 기준</span><strong>파이(Pi) 실시간 차감</strong></div>
+          <div class="billing-line"><span>대표 단가</span><strong>1.80 π / 2.00 π</strong></div>
+          <div class="billing-line"><span>활성 로봇 수</span><strong id="activeRobotCount">0 대</strong></div>
+          <div class="billing-line"><span>추정 초당 소모 Pi</span><strong id="perSecondPi">0.000 π/s</strong></div>
         </div>
+      </div>
+
+      <div class="panel">
+        <div class="section-title"><span>25개국어 5개 묶음 그룹</span></div>
+        <div class="log" id="langGroups"></div>
       </div>
 
       <div class="panel">
@@ -445,7 +357,7 @@
 
   <div class="pattern-overlay" id="patternModal" role="dialog" aria-modal="true">
     <div class="pattern-card">
-      <h3 id="patternTitle">보안 승인 (3x3 선 긋기 패턴)</h3>
+      <h3 id="patternTitle">스마트키 승인 (3x3 선 긋기)</h3>
       <p id="patternFeeHint" style="margin: 6px 0; color: var(--accent); font-size: 13px; font-weight: 700;"></p>
       <p style="margin: 0; color: var(--muted); font-size: 13px;">점을 이어 그린 뒤 패턴 제출을 누르세요.</p>
       <div class="pattern-grid" id="patternGrid"></div>
@@ -457,17 +369,12 @@
   </div>
 
   <script>
-    const LANGUAGES_50 = [
+    const LANGUAGES_25 = [
       ["ko", "한국어"], ["en", "English"], ["ja", "日本語"], ["zh-CN", "简体中文"], ["zh-TW", "繁體中文"],
       ["es", "Español"], ["fr", "Français"], ["de", "Deutsch"], ["it", "Italiano"], ["pt", "Português"],
       ["ru", "Русский"], ["ar", "العربية"], ["hi", "हिन्दी"], ["vi", "Tiếng Việt"], ["th", "ไทย"],
       ["id", "Bahasa Indonesia"], ["ms", "Bahasa Melayu"], ["tr", "Türkçe"], ["nl", "Nederlands"], ["pl", "Polski"],
-      ["sv", "Svenska"], ["no", "Norsk"], ["da", "Dansk"], ["fi", "Suomi"], ["el", "Ελληνικά"],
-      ["cs", "Čeština"], ["hu", "Magyar"], ["ro", "Română"], ["uk", "Українська"], ["he", "עברית"],
-      ["fa", "فارسی"], ["bn", "বাংলা"], ["ta", "தமிழ்"], ["te", "తెలుగు"], ["mr", "मराठी"],
-      ["ur", "اردو"], ["tl", "Filipino"], ["sw", "Kiswahili"], ["af", "Afrikaans"], ["bg", "Български"],
-      ["hr", "Hrvatski"], ["sk", "Slovenčina"], ["sl", "Slovenščina"], ["sr", "Српски"], ["lt", "Lietuvių"],
-      ["lv", "Latviešu"], ["et", "Eesti"], ["ca", "Català"], ["kk", "Қазақша"], ["mn", "Монгол"]
+      ["sv", "Svenska"], ["no", "Norsk"], ["da", "Dansk"], ["fi", "Suomi"], ["el", "Ελληνικά"]
     ];
 
     const I18N_OVERRIDES = {
@@ -478,7 +385,7 @@
         walletConnected: "지갑 연결됨",
         connectPi: "지갑 연결 및 승인",
         heroTitle: "어르신도 쉽게 이해하는 웹3 주제 빌리지",
-        heroDesc: "파이(Pi) 코인 기준 과금 및 3x3 선 긋기 패턴 승인으로 7대 로봇 서비스를 즉시 가동합니다.",
+        heroDesc: "파이(Pi) 코인 기준 과금 및 3x3 선 긋기 스마트키 승인으로 7대 로봇 서비스를 즉시 가동합니다.",
         whatDeposit: "예치 안내",
         whatPost: "기록 안내",
         verifyLedger: "원장 검증",
@@ -492,7 +399,7 @@
         walletConnected: "Wallet Connected",
         connectPi: "Connect & Approve",
         heroTitle: "Web3 Theme Village Made Easy",
-        heroDesc: "Pay with Pi and approve via 3x3 pattern to activate 7 robot services immediately.",
+        heroDesc: "Pay with Pi and approve via 3x3 smart-key pattern to activate 7 robot services immediately.",
         whatDeposit: "Deposit Guide",
         whatPost: "Ledger Guide",
         verifyLedger: "Verify Ledger",
@@ -506,27 +413,346 @@
         walletConnected: "ウォレット接続済み",
         connectPi: "接続して承認",
         heroTitle: "わかりやすいWeb3テーマビレッジ",
-        heroDesc: "Piコイン決済と3x3パターン承認で、7大ロボットサービスを即時稼働します。",
+        heroDesc: "Piコイン決済と3x3スマートキー承認で、7大ロボットサービスを即時稼働します。",
         whatDeposit: "預入案内",
         whatPost: "記録案内",
         verifyLedger: "台帳検証",
         dashHeading: "合計スコア (100点満点)",
         totalAssetLabel: "累計決済 Pi"
+      },
+      "zh-CN": {
+        menuBtn: "HK Web3 智能村 · 控制中心",
+        brandSub: "老年人也能轻松理解的 Web3 主题村",
+        walletDisconnected: "钱包未连接",
+        walletConnected: "钱包已连接",
+        connectPi: "连接并授权",
+        heroTitle: "轻松理解的 Web3 主题村",
+        heroDesc: "通过 Pi 币计费与 3x3 智能密钥手势审批，立即启动 7 大机器人服务。",
+        whatDeposit: "质押说明",
+        whatPost: "记录说明",
+        verifyLedger: "账本校验",
+        dashHeading: "总分 (满分 100 分)",
+        totalAssetLabel: "累计结算 Pi"
+      },
+      "zh-TW": {
+        menuBtn: "HK Web3 智慧村 · 控制中心",
+        brandSub: "長者也能輕鬆理解的 Web3 主題村",
+        walletDisconnected: "錢包未連線",
+        walletConnected: "錢包已連線",
+        connectPi: "連線並核准",
+        heroTitle: "輕鬆理解的 Web3 主題村",
+        heroDesc: "透過 Pi 幣計費與 3x3 智慧金鑰手勢核准，立即啟動 7 大機器人服務。",
+        whatDeposit: "質押說明",
+        whatPost: "紀錄說明",
+        verifyLedger: "帳本驗證",
+        dashHeading: "總分 (滿分 100 分)",
+        totalAssetLabel: "累計結算 Pi"
+      },
+      es: {
+        menuBtn: "HK Web3 Smart Village · Centro de Control",
+        brandSub: "Aldea temática Web3 fácil para mayores",
+        walletDisconnected: "Billetera desconectada",
+        walletConnected: "Billetera conectada",
+        connectPi: "Conectar y aprobar",
+        heroTitle: "Aldea temática Web3 sencilla",
+        heroDesc: "Paga con Pi y aprueba con patrón 3x3 para activar 7 servicios robóticos al instante.",
+        whatDeposit: "Guía de depósito",
+        whatPost: "Guía de registro",
+        verifyLedger: "Verificar libro",
+        dashHeading: "Puntuación (sobre 100)",
+        totalAssetLabel: "Total Pi liquidado"
+      },
+      fr: {
+        menuBtn: "HK Web3 Smart Village · Centre de contrôle",
+        brandSub: "Village thématique Web3 simple pour seniors",
+        walletDisconnected: "Portefeuille déconnecté",
+        walletConnected: "Portefeuille connecté",
+        connectPi: "Connecter et approuver",
+        heroTitle: "Village thématique Web3 accessible",
+        heroDesc: "Payez en Pi et validez par motif 3x3 pour activer 7 services robotiques aussitôt.",
+        whatDeposit: "Guide dépôt",
+        whatPost: "Guide journal",
+        verifyLedger: "Vérifier registre",
+        dashHeading: "Score (sur 100)",
+        totalAssetLabel: "Total Pi réglé"
+      },
+      de: {
+        menuBtn: "HK Web3 Smart Village · Leitstelle",
+        brandSub: "Web3-Themen Dorf für Senioren",
+        walletDisconnected: "Wallet getrennt",
+        walletConnected: "Wallet verbunden",
+        connectPi: "Verbinden & freigeben",
+        heroTitle: "Web3-Themen Dorf leicht erklärt",
+        heroDesc: "Mit Pi bezahlen und per 3x3-Smart-Key-Muster 7 Roboter-Dienste sofort starten.",
+        whatDeposit: "Einzahlungshinweis",
+        whatPost: "Protokollhinweis",
+        verifyLedger: "Ledger prüfen",
+        dashHeading: "Gesamtpunktzahl (von 100)",
+        totalAssetLabel: "Summe Pi abgerechnet"
+      },
+      it: {
+        menuBtn: "HK Web3 Smart Village · Centro di controllo",
+        brandSub: "Villaggio tematico Web3 semplice per anziani",
+        walletDisconnected: "Wallet scollegato",
+        walletConnected: "Wallet collegato",
+        connectPi: "Connetti e approva",
+        heroTitle: "Villaggio tematico Web3 intuitivo",
+        heroDesc: "Paga in Pi e approva con pattern 3x3 per avviare subito 7 servizi robotici.",
+        whatDeposit: "Guida deposito",
+        whatPost: "Guida registro",
+        verifyLedger: "Verifica registro",
+        dashHeading: "Punteggio (su 100)",
+        totalAssetLabel: "Totale Pi liquidato"
+      },
+      pt: {
+        menuBtn: "HK Web3 Smart Village · Central de Controle",
+        brandSub: "Vila temática Web3 simples para idosos",
+        walletDisconnected: "Carteira desconectada",
+        walletConnected: "Carteira conectada",
+        connectPi: "Conectar e aprovar",
+        heroTitle: "Vila temática Web3 descomplicada",
+        heroDesc: "Pague em Pi e aprove com padrão 3x3 para ativar 7 serviços robóticos na hora.",
+        whatDeposit: "Guia de depósito",
+        whatPost: "Guia de registro",
+        verifyLedger: "Verificar razão",
+        dashHeading: "Pontuação (de 100)",
+        totalAssetLabel: "Total Pi liquidado"
+      },
+      ru: {
+        menuBtn: "HK Web3 Smart Village · Центр управления",
+        brandSub: "Тематическая деревня Web3 для пожилых",
+        walletDisconnected: "Кошелёк не подключён",
+        walletConnected: "Кошелёк подключён",
+        connectPi: "Подключить и одобрить",
+        heroTitle: "Понятная деревня Web3",
+        heroDesc: "Оплата в Pi и подтверждение ключом 3x3 для мгновенного запуска 7 роботов.",
+        whatDeposit: "Депозит",
+        whatPost: "Журнал",
+        verifyLedger: "Проверка реестра",
+        dashHeading: "Итог (из 100)",
+        totalAssetLabel: "Всего Pi списано"
+      },
+      ar: {
+        menuBtn: "HK Web3 Smart Village · مركز التحكم",
+        brandSub: "قرية Web3 سهلة لكبار السن",
+        walletDisconnected: "المحفظة غير متصلة",
+        walletConnected: "المحفظة متصلة",
+        connectPi: "اتصال وموافقة",
+        heroTitle: "قرية Web3 سهلة الفهم",
+        heroDesc: "ادفع بعملة Pi ووافق بنمط 3x3 لتشغيل 7 خدمات روبوتية فورًا.",
+        whatDeposit: "دليل الإيداع",
+        whatPost: "دليل السجل",
+        verifyLedger: "التحقق من السجل",
+        dashHeading: "النتيجة (من 100)",
+        totalAssetLabel: "إجمالي Pi المسوى"
+      },
+      hi: {
+        menuBtn: "HK Web3 Smart Village · नियंत्रण केंद्र",
+        brandSub: "बुजुर्गों के लिए आसान Web3 विलेज",
+        walletDisconnected: "वॉलेट डिस्कनेक्ट",
+        walletConnected: "वॉलेट कनेक्टेड",
+        connectPi: "कनेक्ट और स्वीकृत करें",
+        heroTitle: "आसान Web3 थीम विलेज",
+        heroDesc: "Pi भुगतान और 3x3 स्मार्ट-की पैटर्न से 7 रोबोट सेवाएँ तुरंत चलाएँ।",
+        whatDeposit: "जमा मार्गदर्शिका",
+        whatPost: "लॉग मार्गदर्शिका",
+        verifyLedger: "लेज़र सत्यापन",
+        dashHeading: "कुल अंक (100 में से)",
+        totalAssetLabel: "कुल Pi भुगतान"
+      },
+      vi: {
+        menuBtn: "HK Web3 Smart Village · Trung tâm điều khiển",
+        brandSub: "Làng chủ đề Web3 dễ hiểu cho người lớn tuổi",
+        walletDisconnected: "Chưa kết nối ví",
+        walletConnected: "Đã kết nối ví",
+        connectPi: "Kết nối & phê duyệt",
+        heroTitle: "Làng Web3 dễ hiểu",
+        heroDesc: "Thanh toán Pi và duyệt mẫu 3x3 để kích hoạt ngay 7 dịch vụ robot.",
+        whatDeposit: "Hướng dẫn ký quỹ",
+        whatPost: "Hướng dẫn ghi nhận",
+        verifyLedger: "Xác minh sổ cái",
+        dashHeading: "Tổng điểm (trên 100)",
+        totalAssetLabel: "Tổng Pi đã thanh toán"
+      },
+      th: {
+        menuBtn: "HK Web3 Smart Village · ศูนย์ควบคุม",
+        brandSub: "หมู่บ้าน Web3 เข้าใจง่ายสำหรับผู้สูงอายุ",
+        walletDisconnected: "ยังไม่เชื่อมต่อกระเป๋า",
+        walletConnected: "เชื่อมต่อกระเป๋าแล้ว",
+        connectPi: "เชื่อมต่อและอนุมัติ",
+        heroTitle: "หมู่บ้าน Web3 เข้าใจง่าย",
+        heroDesc: "ชำระด้วย Pi และอนุมัติด้วยลายเส้น 3x3 เพื่อเปิดใช้ 7 บริการหุ่นยนต์ทันที",
+        whatDeposit: "คู่มือฝากสินทรัพย์",
+        whatPost: "คู่มือบันทึก",
+        verifyLedger: "ตรวจสอบบัญชีแยกประเภท",
+        dashHeading: "คะแนนรวม (เต็ม 100)",
+        totalAssetLabel: "Pi ที่ชำระสะสม"
+      },
+      id: {
+        menuBtn: "HK Web3 Smart Village · Pusat Kendali",
+        brandSub: "Desa Web3 mudah dipahami lansia",
+        walletDisconnected: "Dompet terputus",
+        walletConnected: "Dompet terhubung",
+        connectPi: "Hubungkan & setujui",
+        heroTitle: "Desa Web3 mudah dipahami",
+        heroDesc: "Bayar dengan Pi dan setujui pola 3x3 untuk mengaktifkan 7 layanan robot.",
+        whatDeposit: "Panduan deposit",
+        whatPost: "Panduan catatan",
+        verifyLedger: "Verifikasi buku besar",
+        dashHeading: "Skor (dari 100)",
+        totalAssetLabel: "Total Pi terselesaikan"
+      },
+      ms: {
+        menuBtn: "HK Web3 Smart Village · Pusat Kawalan",
+        brandSub: "Kampung Web3 mudah difahami warga emas",
+        walletDisconnected: "Dompet terputus",
+        walletConnected: "Dompet bersambung",
+        connectPi: "Sambung & luluskan",
+        heroTitle: "Kampung Web3 mudah difahami",
+        heroDesc: "Bayar guna Pi dan luluskan corak 3x3 untuk aktifkan 7 servis robot segera.",
+        whatDeposit: "Panduan deposit",
+        whatPost: "Panduan rekod",
+        verifyLedger: "Sahkan lejar",
+        dashHeading: "Skor (daripada 100)",
+        totalAssetLabel: "Jumlah Pi selesai"
+      },
+      tr: {
+        menuBtn: "HK Web3 Smart Village · Kontrol Merkezi",
+        brandSub: "Yaşlılar için kolay Web3 tema köyü",
+        walletDisconnected: "Cüzdan bağlı değil",
+        walletConnected: "Cüzdan bağlı",
+        connectPi: "Bağlan ve onayla",
+        heroTitle: "Kolay Web3 tema köyü",
+        heroDesc: "Pi ile ödeyin ve 3x3 desenle 7 robot hizmetini hemen başlatın.",
+        whatDeposit: "Yatırım rehberi",
+        whatPost: "Kayıt rehberi",
+        verifyLedger: "Defteri doğrula",
+        dashHeading: "Puan (100 üzerinden)",
+        totalAssetLabel: "Toplam Pi ödemesi"
+      },
+      nl: {
+        menuBtn: "HK Web3 Smart Village · Controlecentrum",
+        brandSub: "Web3-themadrop eenvoudig voor ouderen",
+        walletDisconnected: "Wallet niet verbonden",
+        walletConnected: "Wallet verbonden",
+        connectPi: "Verbinden & goedkeuren",
+        heroTitle: "Web3-themadrop eenvoudig",
+        heroDesc: "Betaal met Pi en keur goed via 3x3-patroon om 7 robotdiensten te starten.",
+        whatDeposit: "Stortingsgids",
+        whatPost: "Logboekgids",
+        verifyLedger: "Grootboek verifiëren",
+        dashHeading: "Score (van 100)",
+        totalAssetLabel: "Totaal Pi verrekend"
+      },
+      pl: {
+        menuBtn: "HK Web3 Smart Village · Centrum sterowania",
+        brandSub: "Wioska Web3 przyjazna seniorom",
+        walletDisconnected: "Portfel rozłączony",
+        walletConnected: "Portfel połączony",
+        connectPi: "Połącz i zatwierdź",
+        heroTitle: "Wioska Web3 bez barier",
+        heroDesc: "Płać w Pi i zatwierdzaj wzorem 3x3, aby uruchomić 7 usług robotów.",
+        whatDeposit: "Przewodnik depozytu",
+        whatPost: "Przewodnik wpisów",
+        verifyLedger: "Weryfikuj księgę",
+        dashHeading: "Wynik (na 100)",
+        totalAssetLabel: "Suma rozliczonego Pi"
+      },
+      sv: {
+        menuBtn: "HK Web3 Smart Village · Kontrollcenter",
+        brandSub: "Web3-temaby enkel för seniorer",
+        walletDisconnected: "Plånbok frånkopplad",
+        walletConnected: "Plånbok ansluten",
+        connectPi: "Anslut & godkänn",
+        heroTitle: "Web3-temaby på ett enkelt sätt",
+        heroDesc: "Betala med Pi och godkänn med 3x3-mönster för att starta 7 robottjänster.",
+        whatDeposit: "Insättningsguide",
+        whatPost: "Loggguide",
+        verifyLedger: "Verifiera liggare",
+        dashHeading: "Poäng (av 100)",
+        totalAssetLabel: "Totalt Pi reglerat"
+      },
+      no: {
+        menuBtn: "HK Web3 Smart Village · Kontrollsenter",
+        brandSub: "Web3-temalandsby enkel for eldre",
+        walletDisconnected: "Lommebok frakoblet",
+        walletConnected: "Lommebok tilkoblet",
+        connectPi: "Koble til & godkjenn",
+        heroTitle: "Web3-temalandsby gjort enkelt",
+        heroDesc: "Betal med Pi og godkjenn med 3x3-mønster for å starte 7 robottjenester.",
+        whatDeposit: "Innskuddsguide",
+        whatPost: "Logg-guide",
+        verifyLedger: "Verifiser reskontro",
+        dashHeading: "Poengsum (av 100)",
+        totalAssetLabel: "Totalt Pi oppgjort"
+      },
+      da: {
+        menuBtn: "HK Web3 Smart Village · Kontrolcenter",
+        brandSub: "Web3-temaby nem for ældre",
+        walletDisconnected: "Pung afbrudt",
+        walletConnected: "Pung tilsluttet",
+        connectPi: "Tilslut & godkend",
+        heroTitle: "Web3-temaby på enkel vis",
+        heroDesc: "Betal med Pi og godkend med 3x3-mønster for at starte 7 robottjenester.",
+        whatDeposit: "Indskudsguide",
+        whatPost: "Logguide",
+        verifyLedger: "Bekræft hovedbog",
+        dashHeading: "Score (ud af 100)",
+        totalAssetLabel: "Samlet Pi afregnet"
+      },
+      fi: {
+        menuBtn: "HK Web3 Smart Village · Hallintakeskus",
+        brandSub: "Web3-teemakylä selkeästi senioreille",
+        walletDisconnected: "Lompakko ei yhdistetty",
+        walletConnected: "Lompakko yhdistetty",
+        connectPi: "Yhdistä ja hyväksy",
+        heroTitle: "Selkeä Web3-teemakylä",
+        heroDesc: "Maksa Pi:llä ja hyväksy 3x3-kuviolla käynnistääksesi 7 robottipalvelua.",
+        whatDeposit: "Talletusopas",
+        whatPost: "Lokiopas",
+        verifyLedger: "Vahvista kirjanpito",
+        dashHeading: "Pisteet (100:sta)",
+        totalAssetLabel: "Yhteensä Pi selvitetty"
+      },
+      el: {
+        menuBtn: "HK Web3 Smart Village · Κέντρο ελέγχου",
+        brandSub: "Θεματικό χωριό Web3 απλό για ηλικιωμένους",
+        walletDisconnected: "Πορτοφόλι αποσυνδεδεμένο",
+        walletConnected: "Πορτοφόλι συνδεδεμένο",
+        connectPi: "Σύνδεση & έγκριση",
+        heroTitle: "Θεματικό χωριό Web3 με απλότητα",
+        heroDesc: "Πληρώστε με Pi και εγκρίνετε με μοτίβο 3x3 για άμεση εκκίνηση 7 υπηρεσιών.",
+        whatDeposit: "Οδηγός κατάθεσης",
+        whatPost: "Οδηγός καταγραφής",
+        verifyLedger: "Επαλήθευση καθολικού",
+        dashHeading: "Βαθμολογία (στα 100)",
+        totalAssetLabel: "Σύνολο Pi εκκαθάρισης"
       }
     };
 
     const langSelect = document.getElementById("langSelect");
     const langSearch = document.getElementById("langSearch");
     const activeLangBadge = document.getElementById("activeLangBadge");
+    const langGroupsEl = document.getElementById("langGroups");
     let currentLang = "ko";
     let walletConnected = false;
 
+    function renderLangGroups() {
+      const groups = [];
+      for (let i = 0; i < LANGUAGES_25.length; i += 5) {
+        const chunk = LANGUAGES_25.slice(i, i + 5);
+        const labels = chunk.map(([c, n]) => `${n}(${c})`).join(" · ");
+        groups.push(`<div class="log-item"><strong>그룹 ${i / 5 + 1}</strong>: ${labels}</div>`);
+      }
+      langGroupsEl.innerHTML = groups.join("");
+    }
+
     function populateLanguages(filter = "") {
       const q = filter.trim().toLowerCase();
-      const filtered = LANGUAGES_50.filter(([code, label]) =>
+      const filtered = LANGUAGES_25.filter(([code, label]) =>
         code.toLowerCase().includes(q) || label.toLowerCase().includes(q)
       );
-      const list = filtered.length ? filtered : LANGUAGES_50;
+      const list = filtered.length ? filtered : LANGUAGES_25;
       langSelect.innerHTML = list
         .map(([code, label]) => `<option value="${code}">${label} (${code})</option>`)
         .join("");
@@ -548,20 +774,20 @@
       document.getElementById("uiDashHeading").textContent = pack.dashHeading;
       document.getElementById("uiTotalAssetLabel").textContent = pack.totalAssetLabel;
       document.getElementById("walletBtn").textContent = walletConnected ? pack.walletConnected : pack.walletDisconnected;
-      const found = LANGUAGES_50.find(([c]) => c === code);
+      const found = LANGUAGES_25.find(([c]) => c === code);
       activeLangBadge.textContent = `현재 언어: ${found ? found[1] : code} (${code})`;
     }
 
     langSearch.addEventListener("input", (e) => populateLanguages(e.target.value));
     langSelect.addEventListener("change", (e) => {
       applyLanguage(e.target.value);
-      addLog(`언어가 ${e.target.value} (50개국어 팩)으로 전환되었습니다.`);
+      addLog(`언어가 ${e.target.value} (25개국어 팩)으로 전환되었습니다.`);
     });
 
     const BANNERS = [
       "어르신도 쉽게 이해하는 웹3 주제 빌리지",
       "다중 검증 기록을 함께 지킵니다",
-      "3x3 패턴 승인 후 즉시 가동 · 파이(Pi) 1.80π / 2.00π 기준"
+      "3x3 스마트키 승인 후 즉시 가동 · 파이(Pi) 1.80π / 2.00π 기준"
     ];
     let bannerIdx = 0;
     const bannerEl = document.getElementById("bannerText");
@@ -598,13 +824,8 @@
       patternState.forEach((_, idx) => {
         const dot = document.createElement("div");
         dot.className = "pattern-dot";
-        dot.addEventListener("pointerdown", (e) => {
-          e.preventDefault();
-          toggleDot(idx);
-        });
-        dot.addEventListener("pointerenter", (e) => {
-          if (e.buttons === 1) toggleDot(idx);
-        });
+        dot.addEventListener("pointerdown", (e) => { e.preventDefault(); toggleDot(idx); });
+        dot.addEventListener("pointerenter", (e) => { if (e.buttons === 1) toggleDot(idx); });
         patternGrid.appendChild(dot);
       });
     }
@@ -631,7 +852,7 @@
       svc.active = true;
       svc.score = Math.max(svc.score, Math.round(svc.weight * 0.9));
       totalPiSpent += svc.piFee;
-      addLog(`${svc.name} 패턴 승인 완료 → 즉시 가동 (${svc.piFee.toFixed(2)} π 차감)`, "ok");
+      addLog(`${svc.name} 스마트키 승인 완료 → 즉시 가동 (${svc.piFee.toFixed(2)} π 차감)`, "ok");
       pendingId = null;
       renderServices();
     }
@@ -665,7 +886,7 @@
           <div class="actions">
             ${s.active
               ? `<button class="btn-stop" onclick="stopService('${s.id}')">중지</button>`
-              : `<button class="btn-approve" onclick="openPatternModal('${s.id}')">패턴 승인 및 사용</button>`
+              : `<button class="btn-approve" onclick="openPatternModal('${s.id}')">스마트키 승인 및 사용</button>`
             }
           </div>
         `;
@@ -690,7 +911,7 @@
       const svc = SERVICES.find((s) => s.id === id);
       if (!svc) return;
       pendingId = id;
-      document.getElementById("patternTitle").textContent = `${svc.name} 패턴 승인`;
+      document.getElementById("patternTitle").textContent = `${svc.name} 스마트키 승인`;
       document.getElementById("patternFeeHint").textContent = `승인 금액: ${svc.piFee.toFixed(2)} π · 배점 ${svc.weight}점`;
       createPatternGrid();
       patternModal.classList.add("open");
@@ -721,7 +942,7 @@
     });
 
     document.getElementById("uiWhatPost").addEventListener("click", () => {
-      addLog("기록 안내: 패턴 승인 기록 및 다중 검증 로그가 보존됩니다.");
+      addLog("기록 안내: 스마트키 패턴 승인 기록 및 다중 검증 로그가 보존됩니다.");
     });
 
     document.getElementById("uiVerifyLedger").addEventListener("click", () => {
@@ -737,11 +958,11 @@
       }
     }, 5000);
 
+    renderLangGroups();
     populateLanguages();
     applyLanguage("ko");
-    addLog("HK Web3 스마트 빌리지 제어 센터 초기화 완료. 3x3 패턴으로 서비스를 승인하세요.");
+    addLog("HK Web3 스마트 빌리지 제어 센터 초기화 완료 (25개국어 적용).");
     renderServices();
   </script>
 </body>
 </html>
-
