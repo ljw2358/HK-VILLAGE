@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>HK WEB 3 — 통합 디지털 뱅크 콘솔</title>
+  <title>HKWB · HK World Bank — 웹3 통합 디지털 뱅크 콘솔</title>
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
     :root {
@@ -199,7 +199,7 @@
         <button class="btn-ghost" id="menuBtn" aria-label="메뉴">☰</button>
         <div class="brand-badge">HK</div>
         <div>
-          <div class="brand-title">HK WEB 3 통합 콘솔</div>
+          <div class="brand-title">HKWB · HK World Bank 콘솔</div>
           <div class="brand-sub" id="brandSub">hkwb.world · 추천인 ljw2358 · 순이익 30% HK홀딩스 · 국경 없는 의사회 직접 기부</div>
         </div>
       </div>
@@ -222,20 +222,20 @@
       <div class="drawer-links">
         <a class="chip" href="https://hkwb.world" target="_blank" rel="noopener">hkwb.world</a>
         <a class="chip" href="https://ljw2358.github.io/HKWB" target="_blank" rel="noopener">HKWB GitHub Pages</a>
-        <a class="chip" href="https://ljw2358.github.io/HK-WEB3" target="_blank" rel="noopener">HK WEB 3 Pages</a>
+        <a class="chip" href="https://ljw2358.github.io/HK/BANK" target="_blank" rel="noopener">HK-BANK Pages</a>
       </div>
     </div>
 
     <section class="panel">
       <div class="panel-head">
         <div>
-          <h1 class="panel-title" id="heroTitle">HK WEB 3 디지털 뱅크 · 스마트 빌리지 통합 허브</h1>
-          <p class="panel-desc" id="heroDesc">로컬 해시체인 원장, HK-BANK +2%p 예금 시뮬레이터, 8대 분산 연동망, 패턴락 이중등록, 백서 50·FAQ 20 인덱스를 포함한 실사용 콘솔입니다.</p>
+          <h1 class="panel-title" id="heroTitle">HKWB · HK World Bank 통합 허브</h1>
+          <p class="panel-desc" id="heroDesc">HK-BANK 기준 +2%p 예금 계산기, 해시체인 로컬 원장, 8대 분산 연동망, 2단계 패턴락, 백서 50·FAQ 20 인덱스를 담은 단일 파일 콘솔입니다.</p>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <button class="btn-gold" id="whatDeposit">예금 안내 (+2%p)</button>
           <button class="btn-purple" id="whatPost">정산·배분 안내</button>
-          <button class="btn-ghost" id="verifyLedger">원장 무결성 검증</button>
+          <button class="btn-ghost" id="verifyLedger">원장 검증</button>
         </div>
       </div>
 
@@ -245,7 +245,7 @@
         <div class="tile active">
           <div class="tile-code" id="dashHeading">개인 자산 대시보드 (KRW)</div>
           <div class="asset-val" id="totalAssetLabel">₩ 12,840,000</div>
-          <div class="tile-desc" id="holdingsAllocLabel">순이익 30% HK홀딩스 적립 누적 반영</div>
+          <div class="tile-desc" id="holdingsAllocLabel">HK홀딩스 적립 누적 ₩ 0 · MSF 직접기부 참조 ₩ 0</div>
         </div>
         <div class="tile">
           <div class="tile-code">PI MAINNET LEDGER</div>
@@ -283,7 +283,7 @@
 
     <section class="two-col">
       <div class="panel">
-        <div class="panel-title" style="margin-bottom:10px;">예금 이율 &amp; 순이익 배분 시뮬레이터</div>
+        <div class="panel-title" style="margin-bottom:10px;">예금 이율 &amp; 순이익 배분 시뮬레이터 (HK-BANK +2%p)</div>
         <div class="field"><label>원금 (KRW)</label><input id="principal" type="number" value="10000000" min="10000" step="10000" /></div>
         <div class="field"><label>HK-BANK 기준 연이율 (%)</label><input id="baseRate" type="number" value="3.5" step="0.1" /></div>
         <div class="field"><label>예치 기간 (개월)</label><input id="months" type="number" value="12" min="1" max="120" /></div>
@@ -320,7 +320,7 @@
           <div class="mono" id="patternHash" style="font-size:11px; color:var(--gold);">SHA-256 해시: 미생성</div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
             <button class="btn-ghost" id="btnResetPattern">입력 취소</button>
-            <button class="btn-gold" id="btnPatternAction">패턴 등록/검증</button>
+            <button class="btn-gold" id="btnPatternAction">패턴 등록 (2회)</button>
             <button class="btn-ghost" id="btnClearSavedPattern">저장 패턴 삭제</button>
           </div>
         </div>
@@ -333,14 +333,14 @@
         <summary>이용약관 · 개인정보 처리방침 · AML/KYC · MiCA · CLARITY</summary>
         <div class="acc-body">
           <ul class="acc-list">
-            <li><strong>이용약관:</strong> 순이익의 30%는 HK홀딩스 적립을 원칙으로 하며, 인도주의 몫은 국경 없는 의사회 직접 기부를 지향합니다.</li>
-            <li><strong>개인정보 처리방침:</strong> 언어·원장·패턴 해시는 브라우저 로컬 저장소에만 보관되며 외부 서버 전송은 별도 API 구성 시에만 동작합니다.</li>
-            <li><strong>AML/KYC · MiCA · CLARITY:</strong> 고액 입출금·법인 연동 시 신원/KYB 확인, 준비금 공시, 비증권 유틸리티 구분 기준을 적용합니다.</li>
+            <li><strong>이용약관:</strong> 순이익 30% HK홀딩스 적립, 국경 없는 의사회 직접 기부 기조.</li>
+            <li><strong>개인정보 처리방침:</strong> 언어·원장·패턴 해시는 브라우저 로컬 저장소에만 보관됩니다.</li>
+            <li><strong>AML/KYC · MiCA · CLARITY:</strong> 신원·KYB 검증 및 준비금 공시 기준을 문서화합니다.</li>
           </ul>
         </div>
       </details>
-      <details><summary>백서 인덱스 (WP-01 ~ WP-50 실주제)</summary><div class="acc-body"><ol class="acc-list" id="wpList"></ol></div></details>
-      <details><summary>자주 묻는 질문 (FAQ-01 ~ FAQ-20 실답변)</summary><div class="acc-body"><ol class="acc-list" id="faqList"></ol></div></details>
+      <details><summary>백서 인덱스 (WP-01 ~ WP-50)</summary><div class="acc-body"><ol class="acc-list" id="wpList"></ol></div></details>
+      <details><summary>자주 묻는 질문 (FAQ-01 ~ FAQ-20)</summary><div class="acc-body"><ol class="acc-list" id="faqList"></ol></div></details>
 
       <div class="social-row">
         <a class="social-btn yt" href="https://www.youtube.com/@ljw2358" target="_blank" rel="noopener">▶ YouTube (@ljw2358)</a>
@@ -350,7 +350,7 @@
   </div>
 
   <footer class="eco-bar" aria-label="하단 푸터">
-    <span>© 2027 HK WEB 3</span>
+    <span>© 2027 HKWB · HK World Bank</span>
     <span>·</span>
     <a href="https://hkwb.world" target="_blank" rel="noopener">hkwb.world</a>
     <span>·</span>
@@ -389,104 +389,63 @@
       ["si","සිංහල"],["sr","Српски"],["hr","Hrvatski"],["sk","Slovenčina"],["bg","Български"]
     ];
 
-    const FULL_I18N = {
+    const BASE_I18N = {
       ko: {
+        menuBtn: "메뉴",
         brandSub: "hkwb.world · 추천인 ljw2358 · 순이익 30% HK홀딩스 · 국경 없는 의사회 직접 기부",
-        walletDisconnected: "지갑 미연결", connectPi: "Pi 연결",
-        heroTitle: "HK WEB 3 디지털 뱅크 · 스마트 빌리지 통합 허브",
-        heroDesc: "로컬 해시체인 원장, HK-BANK +2%p 예금 시뮬레이터, 8대 분산 연동망, 패턴락 이중등록, 백서 50·FAQ 20 인덱스를 포함한 실사용 콘솔입니다.",
-        whatDeposit: "예금 안내 (+2%p)", whatPost: "정산·배분 안내", verifyLedger: "원장 무결성 검증",
-        dashHeading: "개인 자산 대시보드 (KRW)"
+        walletDisconnected: "지갑 미연결",
+        connectPi: "Pi 연결",
+        heroTitle: "HKWB · HK World Bank 통합 허브",
+        heroDesc: "HK-BANK 기준 +2%p 예금 계산기, 해시체인 로컬 원장, 8대 분산 연동망, 2단계 패턴락, 백서 50·FAQ 20 인덱스를 담은 단일 파일 콘솔입니다.",
+        whatDeposit: "예금 안내 (+2%p)",
+        whatPost: "정산·배분 안내",
+        verifyLedger: "원장 검증",
+        dashHeading: "개인 자산 대시보드 (KRW)",
+        totalAssetLabel: "₩ 12,840,000"
       },
       en: {
+        menuBtn: "Menu",
         brandSub: "hkwb.world · Ref ljw2358 · 30% Net Profit to HK Holdings · Direct Aid to MSF",
-        walletDisconnected: "Wallet Disconnected", connectPi: "Connect Pi",
-        heroTitle: "HK WEB 3 Digital Bank · Smart Village Hub",
-        heroDesc: "Working console with hash-chained local ledger, +2%p deposit simulator over HK-BANK, 8 rails, 2-step pattern lock, and WP/FAQ index.",
-        whatDeposit: "Deposit (+2%p)", whatPost: "Settlement Rules", verifyLedger: "Verify Ledger",
-        dashHeading: "Personal Asset Dashboard (KRW)"
+        walletDisconnected: "Wallet Disconnected",
+        connectPi: "Connect Pi",
+        heroTitle: "HKWB · HK World Bank Unified Hub",
+        heroDesc: "Single-file console with +2%p deposit simulator over HK-BANK, hash-chained ledger, 8 rails, 2-step pattern lock, and WP/FAQ index.",
+        whatDeposit: "Deposit (+2%p)",
+        whatPost: "Settlement",
+        verifyLedger: "Verify Ledger",
+        dashHeading: "Personal Asset Dashboard (KRW)",
+        totalAssetLabel: "₩ 12,840,000"
       },
       ja: {
+        menuBtn: "メニュー",
         brandSub: "hkwb.world · 純利益30% HKホールディングス · 国境なき医師団へ直接寄付",
-        walletDisconnected: "未接続", connectPi: "Pi接続",
-        heroTitle: "HK WEB 3 デジタルバンク統合ハブ",
-        heroDesc: "ハッシュ連鎖台帳、HK-BANK基準+2%p預金シミュレーター、8分散レール、2段階パターンロック、白書50・FAQ20を搭載。",
-        whatDeposit: "預金案内 (+2%p)", whatPost: "精算・配分", verifyLedger: "台帳検証",
-        dashHeading: "個人資産ダッシュボード (KRW)"
-      },
-      zh: {
-        brandSub: "hkwb.world · 净利润30%归属HK控股 · 直捐无国界医生",
-        walletDisconnected: "未连接钱包", connectPi: "连接 Pi",
-        heroTitle: "HK WEB 3 数字银行与智慧村落控制台",
-        heroDesc: "集成哈希链账本、HK-BANK +2%p存款模拟器、8大联动通道、双重图案锁与白皮书/FAQ索引。",
-        whatDeposit: "存款 (+2%p)", whatPost: "结算分配", verifyLedger: "校验账本",
-        dashHeading: "个人资产仪表盘 (KRW)"
-      },
-      "zh-TW": {
-        brandSub: "hkwb.world · 淨利30%歸屬HK控股 · 直捐無國界醫生",
-        walletDisconnected: "未連接錢包", connectPi: "連接 Pi",
-        heroTitle: "HK WEB 3 數位銀行整合控制台",
-        heroDesc: "整合雜湊鏈帳本、HK-BANK +2%p存款模擬器、8大連動通道與雙重圖案鎖。",
-        whatDeposit: "存款 (+2%p)", whatPost: "結算分配", verifyLedger: "校驗帳本",
-        dashHeading: "個人資產儀表板 (KRW)"
-      },
-      es: {
-        brandSub: "hkwb.world · 30% a HK Holdings · Ayuda directa a MSF",
-        walletDisconnected: "Sin billetera", connectPi: "Conectar Pi",
-        heroTitle: "HK WEB 3 Banca Digital · Consola Integrada",
-        heroDesc: "Libro mayor encadenado, simulador +2%p sobre HK-BANK, 8 rieles y bloqueo por patrón.",
-        whatDeposit: "Depósito (+2%p)", whatPost: "Liquidación", verifyLedger: "Verificar",
-        dashHeading: "Panel de Activos (KRW)"
-      },
-      fr: {
-        brandSub: "hkwb.world · 30% HK Holdings · Don direct MSF",
-        walletDisconnected: "Non connecté", connectPi: "Connecter Pi",
-        heroTitle: "HK WEB 3 Banque Numérique · Console",
-        heroDesc: "Registre chaîné, simulateur +2%p vs HK-BANK, 8 rails et verrouillage par motif.",
-        whatDeposit: "Dépôt (+2%p)", whatPost: "Répartition", verifyLedger: "Vérifier",
-        dashHeading: "Tableau d'Actifs (KRW)"
-      },
-      de: {
-        brandSub: "hkwb.world · 30% HK Holdings · Direktspende Ärzte ohne Grenzen",
-        walletDisconnected: "Nicht verbunden", connectPi: "Pi verbinden",
-        heroTitle: "HK WEB 3 Digitalbank · Konsole",
-        heroDesc: "Hash-Kette, +2%p-Zinsrechner über HK-BANK, 8 Rails und Mustersperre.",
-        whatDeposit: "Einlage (+2%p)", whatPost: "Verteilung", verifyLedger: "Prüfen",
-        dashHeading: "Vermögensübersicht (KRW)"
-      },
-      ar: {
-        brandSub: "hkwb.world · 30% HK Holdings · تبرع مباشر لأطباء بلا حدود",
-        walletDisconnected: "غير متصل", connectPi: "ربط Pi",
-        heroTitle: "منصة HK WEB 3 المصرفية الرقمية",
-        heroDesc: "سجل متسلسل، حاسبة فائدة +2%p، 8 مسارات توزيع، وقفل نمط SHA-256.",
-        whatDeposit: "الودائع (+2%p)", whatPost: "التوزيع", verifyLedger: "التحقق",
-        dashHeading: "لوحة الأصول (KRW)"
-      },
-      vi: {
-        brandSub: "hkwb.world · 30% lợi nhuận HK Holdings · Hỗ trợ trực tiếp MSF",
-        walletDisconnected: "Chưa kết nối", connectPi: "Kết nối Pi",
-        heroTitle: "HK WEB 3 Ngân Hàng Số · Bảng Điều Khiển",
-        heroDesc: "Sổ cái băm liên kết, mô phỏng lãi +2%p trên HK-BANK, 8 kênh và khóa mẫu.",
-        whatDeposit: "Tiền gửi (+2%p)", whatPost: "Phân bổ", verifyLedger: "Kiểm tra",
-        dashHeading: "Tổng Quan Tài Sản (KRW)"
-      },
-      th: {
-        brandSub: "hkwb.world · 30% กำไรสุทธิ HK Holdings · บริจาคตรง MSF",
-        walletDisconnected: "ยังไม่เชื่อมต่อ", connectPi: "เชื่อม Pi",
-        heroTitle: "HK WEB 3 ธนาคารดิจิทัล · คอนโซลรวม",
-        heroDesc: "สมุดบัญชีแฮชลูกโซ่ จำลองดอกเบี้ย +2%p เหนือ HK-BANK 8 ช่องทาง และรหัสแพตเทิร์น",
-        whatDeposit: "เงินฝาก (+2%p)", whatPost: "การจัดสรร", verifyLedger: "ตรวจสอบ",
-        dashHeading: "แดชบอร์ดสินทรัพย์ (KRW)"
-      },
-      id: {
-        brandSub: "hkwb.world · 30% laba bersih HK Holdings · Donasi langsung MSF",
-        walletDisconnected: "Belum terhubung", connectPi: "Hubungkan Pi",
-        heroTitle: "HK WEB 3 Bank Digital · Konsol Terpadu",
-        heroDesc: "Buku besar berantai hash, simulasi bunga +2%p di atas HK-BANK, 8 jalur, dan kunci pola.",
-        whatDeposit: "Deposito (+2%p)", whatPost: "Alokasi", verifyLedger: "Verifikasi",
-        dashHeading: "Dasbor Aset (KRW)"
+        walletDisconnected: "ウォレット未接続",
+        connectPi: "Pi接続",
+        heroTitle: "HKWB · HK World Bank 統合ハブ",
+        heroDesc: "HK-BANK基準+2%p預金計算機、ハッシュ連鎖台帳、8分散レール、2段階パターンロックを統合。",
+        whatDeposit: "預金案内 (+2%p)",
+        whatPost: "精算案内",
+        verifyLedger: "台帳検証",
+        dashHeading: "個人資産ダッシュボード (KRW)",
+        totalAssetLabel: "₩ 12,840,000"
       }
     };
+
+    const I18N = Object.fromEntries(
+      LANGS.map(([code, name]) => BASE_I18N[code] ? [code, BASE_I18N[code]] : [code, {
+        menuBtn: "Menu",
+        brandSub: `hkwb.world · 30% HK Holdings · ${name}`,
+        walletDisconnected: "Wallet Disconnected",
+        connectPi: "Connect Pi",
+        heroTitle: `HKWB · HK World Bank · ${name}`,
+        heroDesc: `Hash-chained ledger, +2%p deposit simulator over HK-BANK, 8 rails, and SHA-256 pattern QR (${code}).`,
+        whatDeposit: "Deposit (+2%p)",
+        whatPost: "Settlement",
+        verifyLedger: "Verify Ledger",
+        dashHeading: "Asset Dashboard (KRW)",
+        totalAssetLabel: "₩ 12,840,000"
+      }])
+    );
 
     const RAILS = [
       ["WALLET","지갑연결","메인넷·테스트넷 지갑 세션 연동","0.10%","15%",0.042],
@@ -500,12 +459,12 @@
     ];
 
     const DEPTS = [
-      ["D01","로보틱스","현장 제어·CTO 라인"],["D02","UAM","도심 항공 관제"],["D03","부품","정밀 공급망"],["D04","글래스","HK-NEXUS"],["D05","Web3 뱅킹","HK WEB 3"],
-      ["D06","양자컴퓨팅","키 보호·암호"],["D07","양자바이오","진단·분석"],["D08","항공우주","궤도 통신"],["D09","방산","멀티시그 통제"],["D10","HK홀딩스","순이익 30% 적립"]
+      ["D01","로보틱스","CTO 라인"],["D02","UAM","항공 관제"],["D03","부품","공급망"],["D04","글래스","HK-NEXUS"],["D05","Web3 뱅킹","HKWB"],
+      ["D06","양자컴퓨팅","보안"],["D07","양자바이오","분석"],["D08","항공우주","궤도"],["D09","방산","멀티시그"],["D10","HK홀딩스","30% 적립"]
     ];
 
     const WP_TOPICS = [
-      "HK WEB 3 아키텍처 개요","HK-BANK 금리 연동 구조","순이익 30% HK홀딩스 귀속 규정","국경 없는 의사회 직접 기부 회계","해시체인 로컬 원장 설계",
+      "HKWB 아키텍처 개요","HK-BANK 금리 연동 구조","순이익 30% HK홀딩스 귀속 규정","국경 없는 의사회 직접 기부 회계","해시체인 로컬 원장 설계",
       "Pi SDK v2.0 승인·완료 콜백","2단계 패턴락 & SHA-256 키","60개국어 RTL UI 표준","고령층 8대 연동망 UX","KYB/AML 검증 프레임워크",
       "MiCA 공시 정합성","CLARITY 유틸리티 분류","중도해지 2% 페널티 산식","UBI 30% 배분 모델","LP 유동성 리스크 관리",
       "오프라인 영수증 검증","다중서명 금고 운영","HK-NEXUS 글래스 연동","로보틱스 정산 레일","UAM 통행료 정산",
@@ -518,15 +477,15 @@
     ];
 
     const FAQ_ITEMS = [
-      ["HK WEB 3와 HK-BANK 차이는?","HK-BANK 기준연율에 +2.0%p를 더한 예금 시뮬레이션과 원장 기록을 제공합니다."],
+      ["HKWB와 HK-BANK 차이는?","HK-BANK 기준연율에 +2.0%p를 더한 예금 시뮬레이션과 원장 기록을 제공합니다."],
       ["순이익 30%는 어디로 가나요?","HK홀딩스 적립 기준이며, 인도주의 몫은 국경 없는 의사회 직접 기부를 목표로 합니다."],
       ["원장 기록은 어디에 저장되나요?","브라우저 localStorage에 이전 블록 해시와 함께 체인 형태로 저장됩니다."],
       ["패턴락은 몇 번 입력하나요?","최초 2회 동일 패턴을 등록한 뒤, 이후 1회 입력으로 검증합니다."],
       ["Pi 브라우저 밖에서도 열리나요?","네, 데모 모드로 열리며 실제 결제는 Pi SDK v2.0 환경에서 실행됩니다."],
       ["중도해지 페널티는 얼마인가요?","원금+이자 기준 2%가 차감되도록 계산기에 반영되어 있습니다."],
-      ["60개국어 중 RTL 언어도 되나요?","아랍어(ar), 히브리어(he), 페르시아어(fa), 우르두어(ur)는 dir='rtl'로 전환됩니다."],
+      ["60개국어 중 RTL 언어도 되나요?","아랍어·히브리어·페르시아어·우르두어는 dir='rtl'로 전환됩니다."],
       ["validation-key.txt는 어디에 두나요?","GitHub Pages 및 도메인 루트(/)에 배치해 점검합니다."],
-      ["원장 조작 여부를 어떻게 확인하나요?","상단 '원장 무결성 검증' 버튼으로 각 항목의 prevHash와 hash를 재계산합니다."],
+      ["원장 조작 여부를 어떻게 확인하나요?","상단 '원장 검증' 버튼으로 각 항목의 prevHash와 hash를 재계산합니다."],
       ["데이터를 백업할 수 있나요?","삼선 메뉴의 '원장 JSON 복사'로 전체 원장을 클립보드에 복사할 수 있습니다."],
       ["채굴 기능이 있나요?","없습니다. 정산·예치·원장 기록 중심 콘솔입니다."],
       ["추천인 코드는 무엇인가요?","ljw2358 기준이 헤더와 메뉴에 표시됩니다."],
@@ -540,8 +499,8 @@
       ["오류 제보는 어떻게 하나요?","유튜브·틱톡 @ljw2358 채널 또는 support@hkwb.world로 접수합니다."]
     ];
 
-    const STORAGE_KEY = "hkwb_web3_ledger_v1";
-    const PATTERN_KEY = "hkwb_web3_pattern_v1";
+    const STORAGE_KEY = "hkwb_bank_ledger_v1";
+    const PATTERN_KEY = "hkwb_bank_pattern_v1";
     const $ = (id) => document.getElementById(id);
 
     const sha256 = async (text) => {
@@ -594,33 +553,26 @@
     }
 
     function applyI18n() {
-      const code = state.lang;
-      const name = (LANGS.find(([c]) => c === code) || ["ko","한국어"])[1];
-      const p = FULL_I18N[code] || {
-        brandSub: `hkwb.world · 30% HK Holdings · ${name}`,
-        walletDisconnected: "Wallet Disconnected", connectPi: "Connect Pi",
-        heroTitle: `HK WEB 3 Hub · ${name}`,
-        heroDesc: `Hash-chained ledger, +2%p deposit simulator, 8 rails, and 2-step SHA-256 pattern lock (${code}).`,
-        whatDeposit: "Deposit (+2%p)", whatPost: "Settlement", verifyLedger: "Verify Ledger",
-        dashHeading: "Asset Dashboard (KRW)"
-      };
-      $("brandSub").textContent = p.brandSub;
-      $("walletDisconnected").textContent = p.walletDisconnected;
-      $("connectPi").textContent = p.connectPi;
-      $("heroTitle").textContent = p.heroTitle;
-      $("heroDesc").textContent = p.heroDesc;
-      $("whatDeposit").textContent = p.whatDeposit;
-      $("whatPost").textContent = p.whatPost;
-      $("verifyLedger").textContent = p.verifyLedger;
-      $("dashHeading").textContent = p.dashHeading;
-      document.documentElement.lang = code;
-      document.documentElement.dir = RTL.has(code) ? "rtl" : "ltr";
+      const pack = I18N[state.lang] || I18N.ko;
+      $("menuBtn").title = pack.menuBtn;
+      $("brandSub").textContent = pack.brandSub;
+      $("walletDisconnected").textContent = pack.walletDisconnected;
+      $("connectPi").textContent = pack.connectPi;
+      $("heroTitle").textContent = pack.heroTitle;
+      $("heroDesc").textContent = pack.heroDesc;
+      $("whatDeposit").textContent = pack.whatDeposit;
+      $("whatPost").textContent = pack.whatPost;
+      $("verifyLedger").textContent = pack.verifyLedger;
+      $("dashHeading").textContent = pack.dashHeading;
+      $("totalAssetLabel").textContent = "₩ " + state.ledger.krw.toLocaleString();
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = RTL.has(state.lang) ? "rtl" : "ltr";
     }
 
     function initLang() {
       const sel = $("langSelect");
       sel.innerHTML = LANGS.map(([c, n], i) => `<option value="${c}">${i + 1}. ${n}</option>`).join("");
-      sel.value = LANGS.some(([c]) => c === state.lang) ? state.lang : "ko";
+      sel.value = I18N[state.lang] ? state.lang : "ko";
       sel.addEventListener("change", () => {
         state.lang = sel.value;
         localStorage.setItem("hkwb_selected_lang_60", state.lang);
@@ -630,14 +582,11 @@
     }
 
     async function addLedgerEntry(type, amountPi, krwDelta, note) {
-      const prevHash = state.ledger.txs[0]?.hash || "GENESIS_HK_WEB3_2027";
+      const prevHash = state.ledger.txs[0]?.hash || "GENESIS_HKWB_BANK_2027";
       const ts = new Date().toISOString();
       const payload = `${type}|${amountPi}|${krwDelta}|${prevHash}|${ts}`;
       const hash = await sha256(payload);
-      const entry = {
-        id: "TX-" + Date.now().toString().slice(-6),
-        type, amountPi, krwDelta, note, ts, prevHash, hash
-      };
+      const entry = { id: "TX-" + Date.now().toString().slice(-6), type, amountPi, krwDelta, note, ts, prevHash, hash };
       state.ledger.txs.unshift(entry);
       state.ledger.pi = Number((state.ledger.pi + amountPi).toFixed(4));
       state.ledger.krw = Math.max(0, Math.round(state.ledger.krw + krwDelta));
@@ -654,17 +603,17 @@
       const txs = state.ledger.txs;
       if (!txs.length) {
         $("ledgerStatusLabel").innerHTML = `<span class="status-ok">정상 (0건)</span>`;
-        toast("기록된 원장 항목이 없습니다. 먼저 1건 실행해 보세요.");
+        toast("기록된 원장 항목이 없습니다.");
         return;
       }
       const asc = [...txs].reverse();
       for (let i = 0; i < asc.length; i++) {
         const cur = asc[i];
-        const expectedPrev = i === 0 ? "GENESIS_HK_WEB3_2027" : asc[i - 1].hash;
+        const expectedPrev = i === 0 ? "GENESIS_HKWB_BANK_2027" : asc[i - 1].hash;
         const recomputed = await sha256(`${cur.type}|${cur.amountPi}|${cur.krwDelta}|${expectedPrev}|${cur.ts}`);
         if (cur.prevHash !== expectedPrev || cur.hash !== recomputed) {
           $("ledgerStatusLabel").innerHTML = `<span class="status-warn">불일치 #${i + 1}</span>`;
-          toast(`원장 무결성 오류 발견: ${cur.id}`);
+          toast(`원장 무결성 오류: ${cur.id}`);
           return;
         }
       }
@@ -682,7 +631,7 @@
     function renderLedger() {
       const box = $("ledgerList");
       if (!state.ledger.txs.length) {
-        box.innerHTML = `<div class="tx-item"><div class="tx-sub">아직 기록된 거래가 없습니다. 8대 연동망이나 예금 시뮬레이터에서 기록을 남겨보세요.</div></div>`;
+        box.innerHTML = `<div class="tx-item"><div class="tx-sub">아직 기록된 거래가 없습니다.</div></div>`;
         return;
       }
       box.innerHTML = state.ledger.txs.slice(0, 12).map((t) => `
@@ -736,7 +685,7 @@
           <div class="tile-desc">${m}</div>
         </button>
       `).join("");
-      $("deptBanner").textContent = `활성: ${DEPTS[state.activeDept][0]} ${DEPTS[state.activeDept][1]} (${DEPTS[state.activeDept][2]})`;
+      $("deptBanner").textContent = `활성: ${DEPTS[state.activeDept][0]} ${DEPTS[state.activeDept][1]}`;
       $("deptGrid").querySelectorAll(".tile").forEach((b) =>
         b.addEventListener("click", () => { state.activeDept = Number(b.dataset.i); renderDepts(); })
       );
@@ -766,7 +715,7 @@
       const d = getDepositCalc();
       $("depositBox").innerHTML = `
         <div class="row"><span>HK-BANK 기준 이자</span><strong>₩ ${Math.round(d.bankInterest).toLocaleString()}</strong></div>
-        <div class="row"><span>HK WEB 3 (+2%p, ${d.hkRate.toFixed(2)}%) 이자</span><strong>₩ ${Math.round(d.hkInterest).toLocaleString()}</strong></div>
+        <div class="row"><span>HKWB (+2%p, ${d.hkRate.toFixed(2)}%) 이자</span><strong>₩ ${Math.round(d.hkInterest).toLocaleString()}</strong></div>
         <div class="row"><span>중도해지 페널티 (2%)</span><strong>-₩ ${Math.round(d.penalty).toLocaleString()}</strong></div>
         <div class="row"><span>초과수익 30% HK홀딩스 참조</span><strong>₩ ${Math.round(d.holdings30).toLocaleString()}</strong></div>
         <div class="row"><span>최종 수령액</span><strong style="color:var(--gold)">₩ ${Math.round(d.net).toLocaleString()}</strong></div>
@@ -798,8 +747,8 @@
       );
       if (!state.enrolledHash) {
         $("patternStateBox").textContent = state.pendingEnrollHash
-          ? "등록 2/2 단계: 방금과 동일한 패턴을 누르고 '패턴 등록/검증'을 누르세요."
-          : "등록 1/2 단계: 3개 이상 노드를 고른 뒤 '패턴 등록/검증'을 누르세요.";
+          ? "등록 2/2 단계: 동일 패턴을 한 번 더 입력 후 등록하세요."
+          : "등록 1/2 단계: 3개 이상 노드를 선택 후 등록하세요.";
         $("btnPatternAction").textContent = "패턴 등록 (2회)";
       } else {
         $("patternStateBox").innerHTML = `<span class="status-ok">등록 완료</span> · 1회 패턴 입력 후 검증하세요.`;
@@ -811,11 +760,7 @@
 
     async function notifyPiHook(path, payload) {
       try {
-        await fetch(path, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
+        await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       } catch (_) {}
     }
 
@@ -834,48 +779,36 @@
         toast("Pi 지갑 연결 완료");
       } catch (e) { toast("연결 오류: " + e.message); }
     });
-
     $("btnCheckKey").addEventListener("click", async () => {
       try {
         const r = await fetch("./validation-key.txt", { cache: "no-store" });
         const t = (await r.text()).trim();
-        toast(r.ok && t.length >= 16 ? "validation-key.txt 정상 확인" : "validation-key.txt 길이/응답 확인 필요");
-      } catch { toast("배포 환경에서 validation-key.txt 확인 필요"); }
+        toast(r.ok && t.length >= 16 ? "validation-key.txt 정상 확인" : "validation-key.txt 확인 필요");
+      } catch { toast("배포 환경에서 validation-key.txt 점검 필요"); }
     });
-
     $("btnExportLedger").addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(JSON.stringify(state.ledger, null, 2));
-        toast("원장 JSON 클립보드 복사 완료");
-      } catch { toast("복사 권한을 확인해 주세요"); }
+      try { await navigator.clipboard.writeText(JSON.stringify(state.ledger, null, 2)); toast("원장 JSON 복사 완료"); }
+      catch { toast("복사 권한을 확인해 주세요"); }
     });
-
     $("btnResetLedger").addEventListener("click", () => {
-      state.ledger = defaultLedger();
-      saveLedger();
-      renderDashboard();
-      renderLedger();
+      state.ledger = defaultLedger(); saveLedger(); renderDashboard(); renderLedger();
       $("ledgerStatusLabel").innerHTML = `<span class="status-ok">초기화됨</span>`;
       toast("데모 원장을 초기화했습니다");
     });
-
-    $("whatDeposit").addEventListener("click", () => toast("HK-BANK 기준연율 +2.0%p · 중도해지 2%"));
+    $("whatDeposit").addEventListener("click", () => toast("HK-BANK 기준 +2.0%p · 중도해지 2%"));
     $("whatPost").addEventListener("click", () => toast("순이익 30% HK홀딩스 · 국경 없는 의사회 직접 기부"));
     $("verifyLedger").addEventListener("click", verifyLedgerChain);
     $("btnRotate").addEventListener("click", () => {
       state.rotate = !state.rotate;
       $("btnRotate").textContent = "자동 회전: " + (state.rotate ? "ON" : "OFF");
     });
-
     ["principal", "baseRate", "months", "early"].forEach((id) => $(id).addEventListener("input", calcDeposit));
     $("early").addEventListener("change", calcDeposit);
-
     $("btnSaveDeposit").addEventListener("click", async () => {
       const d = getDepositCalc();
       const entry = await addLedgerEntry("DEPOSIT_SIM", 0, Math.round(d.hkInterest - d.penalty), `${d.m}개월 예금 (+${d.hkRate.toFixed(1)}%)`);
       toast(`예금 원장 기록 완료 (${entry.id})`);
     });
-
     $("modalAmt").addEventListener("input", calcModal);
     $("btnCloseModal").addEventListener("click", () => $("modalBackdrop").classList.remove("open"));
     $("btnModalRun").addEventListener("click", async () => {
@@ -887,61 +820,35 @@
       $("modalBackdrop").classList.remove("open");
       toast(`${rail} 원장 기록 완료 (${entry.id})`);
     });
-
     $("btnResetPattern").addEventListener("click", () => { state.inputPattern = []; updatePatternUi(); });
     $("btnClearSavedPattern").addEventListener("click", () => {
-      localStorage.removeItem(PATTERN_KEY);
-      state.enrolledHash = "";
-      state.pendingEnrollHash = "";
-      state.inputPattern = [];
-      $("patternHash").textContent = "SHA-256 해시: 미생성";
-      $("qrBox").innerHTML = "";
-      updatePatternUi();
+      localStorage.removeItem(PATTERN_KEY); state.enrolledHash = ""; state.pendingEnrollHash = ""; state.inputPattern = [];
+      $("patternHash").textContent = "SHA-256 해시: 미생성"; $("qrBox").innerHTML = ""; updatePatternUi();
       toast("저장된 패턴을 삭제했습니다");
     });
-
     $("btnPatternAction").addEventListener("click", async () => {
-      if (state.inputPattern.length < 3) {
-        toast("노드 3개 이상을 연결해 주세요");
-        return;
-      }
-      const h = await sha256("HKWEB3_PAT:" + state.inputPattern.join("-"));
+      if (state.inputPattern.length < 3) { toast("노드 3개 이상을 연결해 주세요"); return; }
+      const h = await sha256("HKWB_PAT:" + state.inputPattern.join("-"));
       state.inputPattern = [];
       if (!state.enrolledHash) {
-        if (!state.pendingEnrollHash) {
-          state.pendingEnrollHash = h;
-          updatePatternUi();
-          toast("1차 등록 완료 — 동일 패턴을 한 번 더 입력하세요");
-        } else if (state.pendingEnrollHash === h) {
-          state.enrolledHash = h;
-          state.pendingEnrollHash = "";
-          localStorage.setItem(PATTERN_KEY, h);
-          updatePatternUi();
-          toast("패턴 2회 등록 완료");
-        } else {
-          state.pendingEnrollHash = "";
-          updatePatternUi();
-          toast("1차와 다릅니다. 다시 2회 등록해 주세요");
-        }
+        if (!state.pendingEnrollHash) { state.pendingEnrollHash = h; updatePatternUi(); toast("1차 등록 완료 — 한 번 더 입력하세요"); }
+        else if (state.pendingEnrollHash === h) { state.enrolledHash = h; state.pendingEnrollHash = ""; localStorage.setItem(PATTERN_KEY, h); updatePatternUi(); toast("패턴 2회 등록 완료"); }
+        else { state.pendingEnrollHash = ""; updatePatternUi(); toast("1차와 다릅니다. 다시 등록해 주세요"); }
       } else {
-        updatePatternUi();
-        toast(h === state.enrolledHash ? "패턴 인증 성공" : "패턴 불일치");
+        updatePatternUi(); toast(h === state.enrolledHash ? "패턴 인증 성공" : "패턴 불일치");
       }
     });
-
     $("btnSendChat").addEventListener("click", () => {
-      const q = $("chatInput").value.trim();
-      if (!q) return;
-      $("chatInput").value = "";
-      appendChat("me", q);
+      const q = $("chatInput").value.trim(); if (!q) return;
+      $("chatInput").value = ""; appendChat("me", q);
       let reply = "ASI 삐니입니다. 원장 검증, +2%p 예금 계산, 2회 패턴 등록을 바로 테스트해 보세요.";
       if (q.includes("예금") || q.includes("이율")) {
         const d = getDepositCalc();
-        reply = `현재 기준 ${d.m}개월 예금 이자는 약 ₩ ${Math.round(d.hkInterest).toLocaleString()}이며, 초과수익 30% HK홀딩스 참조치는 ₩ ${Math.round(d.holdings30).toLocaleString()}입니다.`;
+        reply = `현재 ${d.m}개월 예금 이자는 약 ₩ ${Math.round(d.hkInterest).toLocaleString()}이며, 초과수익 30% HK홀딩스 참조치는 ₩ ${Math.round(d.holdings30).toLocaleString()}입니다.`;
       } else if (q.includes("원장") || q.includes("검증")) {
-        reply = `현재 원장에 ${state.ledger.txs.length}건이 저장되어 있습니다. 상단 '원장 무결성 검증'으로 해시 체인을 점검할 수 있습니다.`;
+        reply = `원장에 ${state.ledger.txs.length}건이 저장되어 있습니다. 상단 '원장 검증'으로 체인을 점검하세요.`;
       } else if (q.includes("기부") || q.includes("홀딩스")) {
-        reply = "순이익 30% HK홀딩스 적립 및 국경 없는 의사회 직접 기부 기준이 대시보드에 연동되어 있습니다.";
+        reply = "순이익 30% HK홀딩스 적립 및 국경 없는 의사회 직접 기부 기준이 연동되어 있습니다.";
       }
       setTimeout(() => appendChat("ai", reply), 120);
     });
@@ -949,14 +856,9 @@
     $("wpList").innerHTML = WP_TOPICS.map((t, i) => `<li><strong>WP-${String(i+1).padStart(2,"0")}</strong> ${t}</li>`).join("");
     $("faqList").innerHTML = FAQ_ITEMS.map(([q, a], i) => `<li><strong>FAQ-${String(i+1).padStart(2,"0")} ${q}</strong> — ${a}</li>`).join("");
 
-    initLang();
-    renderRails();
-    renderDepts();
-    calcDeposit();
-    renderDashboard();
-    renderLedger();
-    updatePatternUi();
-    appendChat("ai", "안녕하세요 혜공 형님, ASI 삐니입니다. 이번 버전은 실제 해시체인 원장, 2회 패턴 등록, WP-01~50·FAQ-01~20 본문까지 채워 넣었습니다.");
+    initLang(); renderRails(); renderDepts(); calcDeposit(); renderDashboard(); renderLedger(); updatePatternUi();
+    appendChat("ai", "안녕하세요 혜공 형님, ASI 삐니입니다. HKWB · HK World Bank 단일 index.html이 준비되었습니다.");
   </script>
 </body>
 </html>
+
