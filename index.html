@@ -30,7 +30,7 @@
       font-size: var(--font-base);
       line-height: 1.65;
       overflow-x: clip;
-      padding-bottom: 56px;
+      padding-bottom: 60px;
     }
     body.xl-font { --font-base: 22px; }
     .wrap { width: 100%; max-width: 1160px; margin: 0 auto; padding: 14px; }
@@ -39,14 +39,14 @@
       padding: 18px; border: 2px solid var(--line); border-radius: 20px;
       background: linear-gradient(135deg, rgba(44, 20, 90, 0.98), rgba(12, 8, 24, 0.99));
     }
-    .brand h1 { margin: 0; font-size: calc(var(--font-base) * 1.38); color: var(--gold); letter-spacing: -0.02em; }
-    .brand p { margin: 6px 0 0; font-size: calc(var(--font-base) * 0.84); color: var(--muted); }
+    .brand h1 { margin: 0; font-size: calc(var(--font-base) * 1.36); color: var(--gold); letter-spacing: -0.02em; }
+    .brand p { margin: 6px 0 0; font-size: calc(var(--font-base) * 0.82); color: var(--muted); word-break: break-all; }
     .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     select, button, input {
       background: #140d28; color: var(--text); border: 1.5px solid var(--line);
-      border-radius: 12px; padding: 11px 14px; font-size: calc(var(--font-base) * 0.88);
+      border-radius: 12px; padding: 11px 14px; font-size: calc(var(--font-base) * 0.86);
     }
-    button { cursor: pointer; font-weight: 800; background: linear-gradient(135deg, var(--purple), var(--purple-2)); min-height: 48px; }
+    button { cursor: pointer; font-weight: 800; background: linear-gradient(135deg, var(--purple), var(--purple-2)); min-height: 46px; }
     button.gold { background: linear-gradient(135deg, var(--gold), var(--gold-dim)); color: #160f02; border-color: #fff0b3; }
     button.ghost { background: rgba(20, 13, 40, 0.95); }
     button:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -54,9 +54,9 @@
       margin-top: 14px; padding: 22px; border-radius: 20px; border: 2px solid var(--line);
       background: linear-gradient(135deg, rgba(109, 40, 217, 0.34), rgba(243, 208, 107, 0.16) 60%, rgba(15, 9, 30, 0.98));
     }
-    .hero h2 { margin: 0 0 10px; font-size: calc(var(--font-base) * 1.42); color: var(--gold); line-height: 1.35; }
-    .hero p { margin: 0; font-size: calc(var(--font-base) * 1.0); color: var(--text); }
-    .hero .sub { margin-top: 10px; font-size: calc(var(--font-base) * 0.84); color: var(--muted); word-break: break-all; }
+    .hero h2 { margin: 0 0 10px; font-size: calc(var(--font-base) * 1.38); color: var(--gold); line-height: 1.35; }
+    .hero p { margin: 0; font-size: calc(var(--font-base) * 0.98); color: var(--text); }
+    .hero .sub { margin-top: 10px; font-size: calc(var(--font-base) * 0.82); color: var(--muted); word-break: break-all; }
     .card {
       background: var(--card); border: 1.5px solid var(--line-soft);
       border-radius: 18px; padding: 18px; margin-top: 14px;
@@ -65,22 +65,22 @@
     .grid-2 .card { margin-top: 0; }
     .card-title {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      margin: 0 0 14px; font-size: calc(var(--font-base) * 1.12); font-weight: 800; color: var(--gold); flex-wrap: wrap;
+      margin: 0 0 14px; font-size: calc(var(--font-base) * 1.1); font-weight: 800; color: var(--gold); flex-wrap: wrap;
     }
     .pill {
-      font-size: calc(var(--font-base) * 0.78); padding: 5px 12px; border-radius: 999px;
+      font-size: calc(var(--font-base) * 0.76); padding: 5px 12px; border-radius: 999px;
       border: 1px solid var(--line); background: rgba(255, 224, 125, 0.14); color: var(--gold); white-space: nowrap;
     }
     .kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
     .kpi { padding: 14px; border-radius: 14px; background: rgba(11, 7, 22, 0.95); border: 1.5px solid rgba(243, 208, 107, 0.35); }
-    .kpi .lbl { font-size: calc(var(--font-base) * 0.82); color: var(--muted); }
-    .kpi .val { font-size: calc(var(--font-base) * 1.18); font-weight: 900; color: var(--gold); margin-top: 6px; }
+    .kpi .lbl { font-size: calc(var(--font-base) * 0.8); color: var(--muted); }
+    .kpi .val { font-size: calc(var(--font-base) * 1.16); font-weight: 900; color: var(--gold); margin-top: 6px; }
     .live-banner {
       padding: 14px 16px; border-radius: 14px; margin-bottom: 12px;
       background: linear-gradient(135deg, rgba(109, 40, 217, 0.28), rgba(14, 9, 28, 0.98));
       border: 1.5px solid var(--line);
     }
-    .live-banner ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: calc(var(--font-base) * 0.84); }
+    .live-banner ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: calc(var(--font-base) * 0.82); }
     .dept-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
     .dept-item {
       padding: 14px; border-radius: 14px; border: 1.5px solid rgba(168, 85, 247, 0.42);
@@ -91,40 +91,40 @@
       box-shadow: 0 0 0 2px rgba(255, 224, 125, 0.45);
       background: linear-gradient(160deg, rgba(88, 28, 135, 0.62), rgba(20, 12, 38, 0.98));
     }
-    .dept-item strong { display: block; color: var(--gold); font-size: calc(var(--font-base) * 0.96); }
-    .dept-item span { color: var(--muted); font-size: calc(var(--font-base) * 0.82); display: block; margin-top: 4px; }
-    .dept-item em { color: #fde68a; font-style: normal; font-size: calc(var(--font-base) * 0.78); display: block; margin-top: 6px; }
+    .dept-item strong { display: block; color: var(--gold); font-size: calc(var(--font-base) * 0.94); }
+    .dept-item span { color: var(--muted); font-size: calc(var(--font-base) * 0.8); display: block; margin-top: 4px; }
+    .dept-item em { color: #fde68a; font-style: normal; font-size: calc(var(--font-base) * 0.76); display: block; margin-top: 6px; }
     .rails-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
     .rail-item {
       padding: 14px; border-radius: 14px; border: 1.5px solid rgba(243, 208, 107, 0.35);
       background: rgba(12, 8, 25, 0.95); cursor: pointer;
     }
     .rail-item.active { border-color: var(--gold); }
-    .rail-item strong { display: block; color: var(--gold); font-size: calc(var(--font-base) * 0.95); }
-    .rail-item span { display: block; color: var(--muted); font-size: calc(var(--font-base) * 0.82); margin-top: 6px; }
+    .rail-item strong { display: block; color: var(--gold); font-size: calc(var(--font-base) * 0.94); }
+    .rail-item span { display: block; color: var(--muted); font-size: calc(var(--font-base) * 0.8); margin-top: 6px; }
     .tier-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
     .tier { padding: 16px; border-radius: 14px; border: 2px solid var(--line); background: rgba(12, 8, 25, 0.95); cursor: pointer; }
     .tier.selected { border-color: var(--gold); background: rgba(109, 40, 217, 0.38); }
     .tier strong { display: block; color: var(--gold); }
-    .tier .amt { font-size: calc(var(--font-base) * 1.15); font-weight: 900; margin: 6px 0; }
+    .tier .amt { font-size: calc(var(--font-base) * 1.12); font-weight: 900; margin: 6px 0; }
     .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
     .field-lbl { display: block; font-size: calc(var(--font-base) * 0.82); color: var(--muted); margin-bottom: 4px; }
     .security-grid { display: grid; grid-template-columns: 230px 1fr; gap: 14px; align-items: start; }
     .pattern-canvas { width: 230px; height: 230px; border-radius: 14px; border: 2px solid var(--line); background: #0b0717; touch-action: none; display: block; }
     .log-box {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: calc(var(--font-base) * 0.78);
-      line-height: 1.56; max-height: 220px; overflow-y: auto; padding: 12px; border-radius: 14px;
+      line-height: 1.56; max-height: 240px; overflow-y: auto; padding: 12px; border-radius: 14px;
       background: #05030b; border: 1px solid rgba(255,255,255,0.16); color: #e2e8f0; white-space: pre-wrap; word-break: break-word;
     }
     .chat-log {
-      max-height: 210px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
+      max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
       margin-bottom: 10px; padding: 12px; border-radius: 14px; background: #0a0616;
       border: 1px solid rgba(168, 85, 247, 0.35); font-size: calc(var(--font-base) * 0.86);
     }
     .msg-user { align-self: flex-end; background: rgba(109, 40, 217, 0.6); padding: 9px 13px; border-radius: 12px; }
     .msg-ai { align-self: flex-start; background: rgba(255, 224, 125, 0.16); border: 1px solid var(--line); padding: 9px 13px; border-radius: 12px; }
     details.acc { border: 1.5px solid rgba(243, 208, 107, 0.38); border-radius: 14px; background: rgba(11, 7, 22, 0.94); margin-bottom: 12px; overflow: hidden; }
-    details.acc summary { cursor: pointer; padding: 14px 16px; font-size: calc(var(--font-base) * 1.02); font-weight: 800; color: var(--gold); list-style: none; }
+    details.acc summary { cursor: pointer; padding: 14px 16px; font-size: calc(var(--font-base) * 1.0); font-weight: 800; color: var(--gold); list-style: none; }
     details.acc .acc-body { padding: 0 16px 16px; font-size: calc(var(--font-base) * 0.86); color: var(--muted); }
     .legal-grid, .wp-grid, .faq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .doc-box { padding: 13px; border-radius: 12px; background: rgba(18, 12, 35, 0.95); border: 1px solid rgba(168, 85, 247, 0.32); }
@@ -160,7 +160,7 @@
 
     <section class="hero">
       <h2 id="t_hero_title">HK-WEB3 스마트빌리지: 기본소득 공유 &amp; 우대예금 +2.0%p</h2>
-      <p id="t_hero_desc">채굴 기능 없이 8대 연동망과 10대 로봇·운영 라인업(2×5·5초 순환)이 현장 수익을 만들고 기본소득(UBI), 30:30:30 원장, HK-BANK 기준 +2.0%p 예금 시뮬레이션을 연결합니다.</p>
+      <p id="t_hero_desc">채굴 기능 없이 8대 분산 연동망과 10대 로봇·운영 라인업(2×5·5초 순환)이 현장 수익을 만들고 기본소득(UBI), 30:30:30 원장, HK-BANK 기준 +2.0%p 예금 시뮬레이션을 연결합니다.</p>
       <div class="sub" id="t_wallet_bar">지갑: 미연결 · LP: GDDXKZGAX77BE4J3DELSOXNEPR6NUBCVRJSSYY5I2Q4SJXZ5TNUUPJQC · 중도해지 2% · 채굴 비활성화</div>
     </section>
 
@@ -293,7 +293,7 @@
 
   <script>
     (() => {
-      const STORAGE_KEY = "HK_WEB3_COMPLETE_V1";
+      const STORAGE_KEY = "HK_WEB3_COMPLETE_V2";
       const LP_WALLET = "GDDXKZGAX77BE4J3DELSOXNEPR6NUBCVRJSSYY5I2Q4SJXZ5TNUUPJQC";
       const LANG_META = [
         ["ko","한국어"],["en","English"],["ja","日本語"],["tl","Tagalog"],["zh","中文(简体)"],["zh-TW","中文(繁體)"],["es","Español"],["fr","Français"],["de","Deutsch"],["it","Italiano"],
@@ -312,7 +312,7 @@
           ? "HK-WEB3 스마트빌리지: 기본소득 공유 & 우대예금 +2.0%p"
           : `HK-WEB3 Smart Village (${name})`,
         heroDesc: code === "ko"
-          ? "채굴 기능 없이 8대 연동망과 10대 로봇·운영 라인업(2×5·5초 순환)이 현장 수익을 만들고 기본소득(UBI), 30:30:30 원장, HK-BANK 기준 +2.0%p 예금 시뮬레이션을 연결합니다."
+          ? "채굴 기능 없이 8대 분산 연동망과 10대 로봇·운영 라인업(2×5·5초 순환)이 현장 수익을 만들고 기본소득(UBI), 30:30:30 원장, HK-BANK 기준 +2.0%p 예금 시뮬레이션을 연결합니다."
           : `${name} console: 8 rails, 10 robot lines (2×5·5s), 30:30:30 ledger, +2.0%p deposit simulation.`
       }]));
       const DEPTS = [
@@ -582,7 +582,7 @@
       $("docFilter").addEventListener("input", (e) => renderDocs(e.target.value));
 
       const pushChat = (t, w) => { const d = document.createElement("div"); d.className = w === "user" ? "msg-user" : "msg-ai"; d.textContent = t; $("chatLog").appendChild(d); $("chatLog").scrollTop = $("chatLog").scrollHeight; };
-      pushChat("안녕하세요 혜공 형님, ASI 삐니입니다. HK-WEB3 단일 index.html 전체 코드를 다시 정리해 드렸습니다.", "ai");
+      pushChat("안녕하세요 혜공 형님, ASI 삐니입니다. HK-WEB3 단일 index.html 전체 코드를 준비했습니다.", "ai");
       $("btnSendChat").addEventListener("click", () => {
         const q = $("chatInput").value.trim(); if (!q) return;
         pushChat(q, "user"); $("chatInput").value = ""; $("docFilter").value = q; renderDocs(q);
